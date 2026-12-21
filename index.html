@@ -1,0 +1,2871 @@
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D84315" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sanatan Saathi" />
+  <meta name="description" content="Sanatan Saathi (सनातन साथी) — 108-count Rudraksha Mala Jaap with cross-platform haptics, Vedic mantras, 19 Aartis, Shri Ram Shalaka Prashnavali, Hanuman Chalisa, Durga Chalisa, and Sadhana Log." />
+  <title>Sanatan Saathi — सनातन साथी</title>
+
+  <!-- Dynamic Inline PWA Manifest -->
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- Google Fonts: Inter, Noto Sans Devanagari & Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            saffron: { 50: '#FFF3E0', 100: '#FFE0B2', 500: '#E65100', 600: '#D84315', 700: '#BF360C' },
+            gold: { 400: '#D4AF37', 500: '#C89B3C', 600: '#A67C2E' },
+            maroon: { 700: '#7B1E1E', 800: '#6D1B1B', 900: '#4A1010' },
+            ivory: { 50: '#FFFDF9', 100: '#FFF9F2', 200: '#F5E9D9' },
+            brahma: { 900: '#120F16', 800: '#1C1722', 700: '#272030' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            devanagari: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-dev {
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    @keyframes aartiOrbit {
+      0% { transform: rotate(0deg) translateX(46px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(46px) rotate(-360deg); }
+    }
+    .animate-aarti-orbit { animation: aartiOrbit 5.5s linear infinite; }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.95; }
+      50% { transform: scale(1.12) translateY(-1px); opacity: 1; }
+    }
+    .animate-flame { animation: flameFlicker 0.65s ease-in-out infinite; transform-origin: center bottom; }
+    /* Visually hidden native iOS Safari Taptic Switch (NOT display:none so WebKit renders it) */
+    #iosHapticSwitch {
+      position: fixed;
+      top: -120px;
+      left: -120px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+    }
+    @keyframes beadPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    .animate-bead-tap { animation: beadPulse 0.16s ease-out; }
+    @keyframes glowComplete {
+      0% { box-shadow: 0 0 0 0 rgba(216, 67, 21, 0.65); }
+      70% { box-shadow: 0 0 0 24px rgba(216, 67, 21, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(216, 67, 21, 0); }
+    }
+    .animate-mala-complete { animation: glowComplete 0.9s ease-out 2; }
+    /* Ram Shalaka 15x15 Grid & Highlights */
+    .shalaka-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .shalaka-cell {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(9px, 2.3vw, 13px);
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shalaka-cell:active { transform: scale(0.9); }
+    .shalaka-cell-origin {
+      background-color: #B91C1C !important;
+      color: #FFFBF2 !important;
+      box-shadow: 0 0 0 2px #F59E0B, 0 0 10px rgba(245, 158, 11, 0.85);
+      transform: scale(1.12);
+      z-index: 10;
+    }
+    .shalaka-cell-path {
+      background-color: #F59E0B !important;
+      color: #3B0F0F !important;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+      font-weight: 700;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(200, 155, 60, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="bg-ivory-100 text-stone-800 dark:bg-brahma-900 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-saffron-500 selection:text-white">
+
+  <!-- Native iOS Safari Taptic Engine Switch -->
+  <input type="checkbox" id="iosHapticSwitch" switch aria-hidden="true" tabindex="-1" />
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-ivory-50/95 dark:bg-brahma-800/95 backdrop-blur-md border-b border-gold-500/25 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-saffron-600 to-maroon-800 flex items-center justify-center shadow-md text-ivory-50 font-dev text-xl font-bold select-none">
+          ॐ
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-maroon-800 dark:text-gold-400 leading-tight">Sanatan Saathi</h1>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400 leading-tight font-dev">सनातन साथी • Jaap, Aarti, Shalaka &amp; Granth</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="header-today-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-saffron-50 dark:bg-brahma-700 border border-gold-500/30 text-xs font-semibold text-saffron-700 dark:text-gold-400">
+          <span>📿</span>
+          <span id="header-malas-count">0 Malas</span>
+        </div>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+          class="p-2 rounded-xl bg-ivory-200/70 dark:bg-brahma-700 text-maroon-800 dark:text-gold-400 hover:bg-gold-500/20 transition-colors">
+          <span id="theme-icon" class="block w-5 h-5"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 pt-3 pb-24">
+
+    <!-- ==================== TAB 1: MALA JAAP ==================== -->
+    <section id="tab-jaap" class="tab-section space-y-3.5">
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-ivory-200/80 dark:bg-brahma-800 border border-gold-500/25 shadow-sm">
+        <button id="mode-single-btn" onclick="setJaapMode('single')" class="py-2 px-3 rounded-xl text-xs font-bold transition-all">
+          Single Mantra
+        </button>
+        <button id="mode-sanatan-btn" onclick="setJaapMode('sanatan')" class="py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+          <span>🕉️</span>
+          <span>Sanatan Jaap (5)</span>
+        </button>
+      </div>
+
+      <!-- Sanatan Jaap 5-Step Panchadevata Tracker -->
+      <div id="sanatan-tracker-panel" class="hidden rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/35 p-3.5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider font-bold text-saffron-700 dark:text-gold-400">Sanatan Jaap • Panchadevata</p>
+            <p id="sanatan-progress-text" class="text-xs font-semibold text-stone-700 dark:text-stone-200">Mantra 1 of 5 • 0/5 Completed</p>
+          </div>
+          <div class="flex items-center gap-1 bg-ivory-200/70 dark:bg-brahma-700 p-1 rounded-xl">
+            <span class="text-[10px] font-semibold text-stone-500 dark:text-stone-400 px-1.5">Beads:</span>
+            <button onclick="setSanatanTarget(108)" data-target="108" class="sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold transition">108</button>
+            <button onclick="setSanatanTarget(54)" data-target="54" class="sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold transition">54</button>
+            <button onclick="setSanatanTarget(21)" data-target="21" class="sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold transition">21</button>
+            <button onclick="setSanatanTarget(11)" data-target="11" class="sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold transition">11</button>
+          </div>
+        </div>
+        <div id="sanatan-steps-row" class="grid grid-cols-5 gap-1.5"></div>
+        <div id="sanatan-complete-banner" class="hidden rounded-xl bg-gradient-to-r from-saffron-600 to-maroon-800 text-ivory-50 p-3 flex flex-wrap items-center justify-between gap-2 shadow-md border border-gold-400/50">
+          <div>
+            <p class="text-xs font-bold text-gold-400">🙏 Sanatan Jaap Sampoorna! (5/5)</p>
+            <p class="text-[11px] text-ivory-100/90">All 5 Panchadevata mantras completed and logged.</p>
+          </div>
+          <button onclick="resetSanatanJaap()" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-maroon-900 text-xs font-bold shadow transition active:scale-95">
+            Start Fresh Sanatan Jaap
+          </button>
+        </div>
+      </div>
+
+      <!-- Deity Darshan Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-maroon-900 via-maroon-800 to-saffron-700 text-ivory-50 p-3.5 shadow-md border border-gold-500/40">
+        <div class="flex items-center gap-3.5">
+          <div class="relative shrink-0">
+            <div id="deity-visual-container" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-ivory-100/15 border-2 border-gold-400/70 flex items-center justify-center overflow-hidden shadow-inner"></div>
+            <button onclick="triggerPhotoUpload()" title="Change Deity Photo"
+              class="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-gold-500 hover:bg-gold-400 text-maroon-900 flex items-center justify-center shadow-md border border-ivory-50 transition-transform active:scale-90">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+            <input type="file" id="deity-photo-input" accept="image/*" class="hidden" onchange="handleDeityPhotoUpload(event)" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Ishta Darshan</span>
+              <div class="flex items-center gap-1.5">
+                <button id="reset-photo-btn" onclick="resetDeityPhoto()" class="hidden text-[11px] px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-ivory-100 transition">Reset SVG</button>
+                <button onclick="switchTab('mantras')" class="text-[11px] px-2.5 py-0.5 rounded-lg bg-gold-500/25 hover:bg-gold-500/40 text-gold-400 font-medium border border-gold-400/30 transition">Change Mantra</button>
+              </div>
+            </div>
+            <h2 id="active-mantra-title" class="text-base sm:text-lg font-bold truncate mt-0.5">गणेश मंत्र</h2>
+            <p id="active-deity-name" class="text-xs text-ivory-200/85">Deity: Lord Ganesha</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Mantra Strip -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0 flex-1">
+            <p id="active-mantra-dev" class="font-dev text-base sm:text-lg font-semibold text-maroon-800 dark:text-gold-400 leading-relaxed"></p>
+            <p id="active-mantra-pron" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 italic leading-snug"></p>
+          </div>
+          <button onclick="speakActiveMantra()" title="Listen to Pronunciation"
+            class="shrink-0 flex flex-col items-center justify-center px-3 py-2 rounded-xl bg-saffron-50 dark:bg-brahma-700 text-saffron-700 dark:text-gold-400 hover:bg-saffron-100 border border-saffron-500/20 transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/></svg>
+            <span class="text-[10px] font-semibold mt-0.5">Listen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive 108-Bead Mala Ring & Center Tap Area -->
+      <div class="rounded-3xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-4 sm:p-6 shadow-sm flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-xs font-medium text-stone-500 dark:text-stone-400 mb-2">
+          <span class="px-2.5 py-1 rounded-full bg-ivory-200/70 dark:bg-brahma-700 text-maroon-800 dark:text-gold-400 font-semibold">
+            Session Malas: <strong id="session-malas-display">0</strong>
+          </span>
+          <span class="text-[11px] hidden sm:inline">Tip: Press <kbd class="px-1.5 py-0.5 rounded bg-stone-200 dark:bg-brahma-700 font-mono">Space</kbd> to count</span>
+          <span class="px-2.5 py-1 rounded-full bg-ivory-200/70 dark:bg-brahma-700 text-stone-700 dark:text-stone-200">
+            Quarter: <strong id="quarter-display">1 / 4</strong>
+          </span>
+        </div>
+
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-1 select-none">
+          <svg id="mala-svg" viewBox="0 0 300 300" class="w-full h-full drop-shadow-sm">
+            <circle cx="150" cy="150" r="126" fill="none" stroke="currentColor" class="text-gold-500/20" stroke-width="6" />
+            <g id="mala-beads-group"></g>
+            <!-- Meru Crown Bead -->
+            <g transform="translate(150, 14)">
+              <circle cx="0" cy="0" r="9" fill="#D84315" stroke="#C89B3C" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="3" fill="#FFF9F2" />
+            </g>
+          </svg>
+
+          <!-- Eyes-Closed Friendly Tap Area as <label for="iosHapticSwitch"> -->
+          <label id="jaap-tap-btn" for="iosHapticSwitch" role="button" tabindex="0" onclick="incrementBead()" aria-label="Count Bead"
+            class="absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-saffron-600 to-maroon-800 hover:from-saffron-500 hover:to-maroon-700 text-ivory-50 shadow-xl border-4 border-gold-400/70 flex flex-col items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold-400/50 transition-transform active:scale-95 select-none">
+            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold pointer-events-none">Tap to Chant</span>
+            <div class="flex items-baseline gap-1 mt-1 pointer-events-none">
+              <span id="current-bead-count" class="text-5xl sm:text-6xl font-bold tabular-nums leading-none">0</span>
+            </div>
+            <span id="target-bead-label" class="text-xs text-ivory-200/80 font-medium mt-1 pointer-events-none">of 108 Beads</span>
+          </label>
+        </div>
+
+        <!-- Quick Controls Bar -->
+        <div class="w-full grid grid-cols-5 gap-2 mt-4 pt-3 border-t border-gold-500/15">
+          <button onclick="undoBead()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-ivory-200/60 dark:bg-brahma-700 hover:bg-ivory-200 text-stone-700 dark:text-stone-200 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
+            <span class="text-[10px] font-semibold mt-1">Undo -1</span>
+          </button>
+          <button onclick="confirmResetMala()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-ivory-200/60 dark:bg-brahma-700 hover:bg-ivory-200 text-stone-700 dark:text-stone-200 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span class="text-[10px] font-semibold mt-1">Reset</span>
+          </button>
+          <button onclick="savePartialSession()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-saffron-50 dark:bg-saffron-700/25 hover:bg-saffron-100 text-saffron-700 dark:text-gold-400 border border-saffron-500/25 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-[10px] font-semibold mt-1">Save Log</span>
+          </button>
+          <button id="haptics-toggle-btn" onclick="toggleHaptics()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span id="haptics-label" class="text-[10px] font-semibold mt-1">Haptics</span>
+          </button>
+          <button id="sound-toggle-btn" onclick="toggleSound()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M12 6v12m-4-8v4"/></svg>
+            <span id="sound-label" class="text-[10px] font-semibold mt-1">Sound</span>
+          </button>
+        </div>
+
+        <!-- Haptics Test & Diagnostics Panel -->
+        <div class="w-full mt-3 pt-3 border-t border-gold-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-start gap-2 min-w-0 flex-1">
+            <span id="haptics-diag-dot" class="mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <p id="haptics-diag-text" class="text-[11px] text-stone-600 dark:text-stone-300 leading-snug">Checking device haptics support...</p>
+          </div>
+          <label id="test-haptics-btn" for="iosHapticSwitch" role="button" tabindex="0" onclick="testHaptics()"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-ivory-200/80 dark:bg-brahma-700 hover:bg-gold-500/20 text-maroon-800 dark:text-gold-400 text-[11px] font-semibold border border-gold-500/30 cursor-pointer transition active:scale-95 select-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Test Haptics</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VEDIC MANTRAS ==================== -->
+    <section id="tab-mantras" class="tab-section hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-maroon-800 dark:text-gold-400">Vedic Mantras</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Select a mantra for Jaap or listen to its pronunciation</p>
+        </div>
+        <button onclick="openMantraModal()" class="px-3.5 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-sm transition active:scale-95 flex items-center gap-1">
+          <span>+</span> Add Mantra
+        </button>
+      </div>
+
+      <!-- Quick-Start Sanatan Jaap Card -->
+      <div class="rounded-2xl bg-gradient-to-r from-maroon-900 via-maroon-800 to-saffron-700 text-ivory-50 p-4 shadow-md border border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-block text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-400 border border-gold-400/30">Panchadevata Sequence</span>
+          <h3 class="text-base font-bold">Sanatan Jaap (5 Sacred Mantras)</h3>
+          <p class="text-xs text-ivory-200/90 leading-snug">Ganesh • Shiv • Vishnu (Namo Bhagavate) • Durga (Navarna) • Surya</p>
+        </div>
+        <button onclick="startSanatanJaapFromMantras()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-maroon-900 text-xs font-bold shadow-md transition active:scale-95">
+          Start 5-Mantra Sanatan Jaap →
+        </button>
+      </div>
+
+      <div id="mantras-list" class="grid grid-cols-1 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: AARTI SANGRAH ==================== -->
+    <section id="tab-aarti" class="tab-section hidden space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-maroon-800 dark:text-gold-400 font-dev">आरती संग्रह</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">19 Complete Aartis • Interactive Worship &amp; Pujan Vidhi</p>
+        </div>
+        <button onclick="openAartiModal()" class="px-3 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+          + Add Aarti
+        </button>
+      </div>
+
+      <!-- Sub-View Switcher -->
+      <div class="grid grid-cols-2 p-1 rounded-2xl bg-ivory-200/80 dark:bg-brahma-800 border border-gold-500/25 shadow-sm">
+        <button id="aarti-sub-list-btn" onclick="setAartiSubView('list')" class="py-2 px-3 rounded-xl text-xs font-bold transition-all">
+          🪔 आरती संग्रह (19)
+        </button>
+        <button id="aarti-sub-vidhi-btn" onclick="setAartiSubView('vidhi')" class="py-2 px-3 rounded-xl text-xs font-bold transition-all">
+          📖 आरती व पूजन विधि
+        </button>
+      </div>
+
+      <!-- SUB-VIEW A: AARTI COLLECTION & READER -->
+      <div id="aarti-view-list" class="space-y-3">
+        <div id="aarti-browser" class="space-y-3">
+          <div id="aarti-cat-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-2.5 flex flex-wrap items-center gap-2 shadow-sm">
+            <div class="relative flex-1 min-w-[160px]">
+              <input type="text" id="aarti-search-input" oninput="renderAartiBrowser()" placeholder="Search Aarti (e.g., गणेश, शिव, अम्बे, सूर्य, हनुमान)..."
+                class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/25 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+              <svg class="w-4 h-4 text-stone-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <span id="aarti-count-badge" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 px-2">19 Aartis</span>
+          </div>
+          <div id="aarti-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Aarti Reader & Interactive Worship Mode -->
+        <div id="aarti-reader" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="closeAartiReader()" class="px-3 py-1.5 rounded-xl bg-ivory-200/80 dark:bg-brahma-700 text-maroon-800 dark:text-gold-400 text-xs font-bold hover:bg-gold-500/20 transition flex items-center gap-1">
+              ← All Aartis
+            </button>
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center rounded-xl bg-ivory-200/70 dark:bg-brahma-700 p-0.5">
+                <button onclick="adjustAartiFont(-1)" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white/60 dark:hover:bg-brahma-800">A-</button>
+                <button onclick="adjustAartiFont(1)" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white/60 dark:hover:bg-brahma-800">A+</button>
+              </div>
+              <div class="flex items-center rounded-xl bg-ivory-200/70 dark:bg-brahma-700 p-0.5 text-xs font-semibold">
+                <button id="aarti-mode-card-btn" onclick="setAartiViewMode('card')" class="px-2.5 py-1 rounded-lg transition">Cards</button>
+                <button id="aarti-mode-table-btn" onclick="setAartiViewMode('table')" class="px-2.5 py-1 rounded-lg transition">Table</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-maroon-900 via-maroon-800 to-saffron-700 text-ivory-50 p-4 shadow-md border border-gold-500/40 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span id="reader-aarti-cat" class="text-[10px] uppercase tracking-wider font-bold text-gold-400">आरती</span>
+                <h3 id="reader-aarti-title" class="font-dev text-lg sm:text-xl font-bold leading-snug mt-0.5"></h3>
+              </div>
+              <div id="reader-deity-svg" class="w-14 h-14 rounded-2xl bg-ivory-100/15 border border-gold-400/60 flex items-center justify-center shrink-0"></div>
+            </div>
+
+            <!-- Interactive Animated Panch-Pradeep Thali Stage -->
+            <div id="aarti-thali-stage" class="hidden relative h-36 rounded-2xl bg-black/25 border border-gold-400/30 flex items-center justify-center overflow-hidden touch-none select-none">
+              <div id="stage-deity-center" class="w-20 h-20 rounded-full bg-ivory-100/10 border-2 border-gold-400/50 flex items-center justify-center shadow-inner"></div>
+              <div id="aarti-thali-orbiter" class="absolute animate-aarti-orbit pointer-events-none">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-amber-700 border-2 border-ivory-50/80 shadow-lg flex items-center justify-center relative">
+                  <svg viewBox="0 0 40 40" class="w-10 h-10 animate-flame">
+                    <circle cx="20" cy="22" r="10" fill="#8B4513" stroke="#FFF9F2" stroke-width="1"/>
+                    <path d="M20 4 C23 10 24 14 20 17 C16 14 17 10 20 4 Z" fill="#FFF176"/>
+                    <path d="M12 10 C14 14 15 17 12 19 C9 17 10 14 12 10 Z" fill="#FFD54F"/>
+                    <path d="M28 10 C30 14 31 17 28 19 C25 17 26 14 28 10 Z" fill="#FFD54F"/>
+                    <circle cx="20" cy="14" r="2" fill="#FF6F00"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="absolute bottom-1.5 right-2.5 text-[10px] text-gold-400/90">Drag anywhere to wave Thali manually</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 pt-1">
+              <button id="toggle-thali-btn" onclick="toggleAartiThali()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-gold-500 hover:bg-gold-400 text-maroon-900 text-[11px] font-bold shadow transition active:scale-95">
+                <span class="text-base leading-none">🪔</span>
+                <span id="thali-btn-label" class="mt-1">आरती करें</span>
+              </button>
+              <button onclick="ringAartiBell()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-white/15 hover:bg-white/25 text-ivory-50 text-[11px] font-semibold border border-gold-400/30 transition active:scale-95">
+                <span class="text-base leading-none">🔔</span>
+                <span class="mt-1">घण्टी</span>
+              </button>
+              <button onclick="playShankhSound()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-white/15 hover:bg-white/25 text-ivory-50 text-[11px] font-semibold border border-gold-400/30 transition active:scale-95">
+                <span class="text-base leading-none">🐚</span>
+                <span class="mt-1">शङ्ख</span>
+              </button>
+              <button onclick="speakActiveAarti()" class="flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-white/15 hover:bg-white/25 text-ivory-50 text-[11px] font-semibold border border-gold-400/30 transition active:scale-95">
+                <span class="text-base leading-none">🔊</span>
+                <span class="mt-1">सुनें</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="reader-vandana-box" class="hidden rounded-2xl bg-saffron-50 dark:bg-brahma-800 border border-saffron-500/30 p-3.5 shadow-sm">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-saffron-700 dark:text-gold-400 mb-1">वन्दना (Opening Invocation)</p>
+            <p id="reader-vandana-text" class="font-dev text-sm sm:text-base font-semibold text-maroon-800 dark:text-ivory-50 whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <div id="reader-aarti-body" class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 shadow-sm overflow-hidden"></div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: आरती व पूजन विधि -->
+      <div id="aarti-view-vidhi" class="hidden space-y-3.5">
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/30 p-4 shadow-sm space-y-3">
+          <h3 class="font-dev text-base font-bold text-maroon-800 dark:text-gold-400 flex items-center gap-2">
+            <span>🪔</span> आरती क्या है और कैसे करनी चाहिये ?
+          </h3>
+          <p class="font-dev text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            आरती को <strong>'आरात्रिक'</strong> और <strong>'नीराजन'</strong> भी कहते हैं। पूजन में जो त्रुटि रह जाती है, आरती से उसकी पूर्ति होती है। साधारणतः पाँच बत्तियों (<strong>पञ्चप्रदीप</strong>) या कपूर से शङ्ख-घण्टा बजाते हुए आरती करनी चाहिये।
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2.5 rounded-xl bg-saffron-50 dark:bg-brahma-700 border border-saffron-500/20">
+              <p class="text-lg font-bold text-saffron-700 dark:text-gold-400">४ बार</p>
+              <p class="font-dev text-xs font-semibold text-stone-700 dark:text-stone-200 mt-0.5">चरणों में</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-saffron-50 dark:bg-brahma-700 border border-saffron-500/20">
+              <p class="text-lg font-bold text-saffron-700 dark:text-gold-400">२ बार</p>
+              <p class="font-dev text-xs font-semibold text-stone-700 dark:text-stone-200 mt-0.5">नाभिदेश में</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-saffron-50 dark:bg-brahma-700 border border-saffron-500/20">
+              <p class="text-lg font-bold text-saffron-700 dark:text-gold-400">१ बार</p>
+              <p class="font-dev text-xs font-semibold text-stone-700 dark:text-stone-200 mt-0.5">मुखमण्डल पर</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-saffron-50 dark:bg-brahma-700 border border-saffron-500/20">
+              <p class="text-lg font-bold text-saffron-700 dark:text-gold-400">७ बार</p>
+              <p class="font-dev text-xs font-semibold text-stone-700 dark:text-stone-200 mt-0.5">समस्त अङ्गों पर</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-ivory-100 dark:bg-brahma-700/60 p-3 text-xs font-dev text-stone-700 dark:text-stone-200">
+            <strong class="text-maroon-800 dark:text-gold-400">आरती के पाँच अङ्ग:</strong> १. दीपमाला, २. जलयुक्त शङ्ख, ३. धुला हुआ वस्त्र, ४. आम व पीपल के पत्ते, ५. साष्टाङ्ग प्रणाम।
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/30 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 bg-ivory-200/50 dark:bg-brahma-700/50 border-b border-gold-500/20">
+            <h3 class="font-dev text-base font-bold text-maroon-800 dark:text-gold-400">🧘 मानस-पूजा (६ मन्त्र)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs font-dev">
+              <thead class="bg-ivory-200/30 dark:bg-brahma-700/30 text-stone-500 dark:text-stone-400">
+                <tr>
+                  <th class="px-3 py-2">#</th>
+                  <th class="px-3 py-2">मन्त्र</th>
+                  <th class="px-3 py-2">भावार्थ / उपचार</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold-500/15 text-stone-800 dark:text-stone-100">
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">१</td><td class="px-3 py-2.5 font-semibold">ॐ लं पृथिव्यात्मकं गन्धं परिकल्पयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">पृथ्वीरूप गन्ध (चन्दन) अर्पित</td></tr>
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">२</td><td class="px-3 py-2.5 font-semibold">ॐ हं आकाशात्मकं पुष्पं परिकल्पयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">आकाशरूप पुष्प अर्पित</td></tr>
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">३</td><td class="px-3 py-2.5 font-semibold">ॐ यं वाय्वात्मकं धूपं परिकल्पयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">वायुदेव के रूप में धूप अर्पित</td></tr>
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">४</td><td class="px-3 py-2.5 font-semibold">ॐ रं वह्न्यात्मकं दीपं दर्शयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">अग्निदेव के रूप में दीपक अर्पित</td></tr>
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">५</td><td class="px-3 py-2.5 font-semibold">ॐ वं अमृतात्मकं नैवेद्यं निवेदयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">अमृतरूपी नैवेद्य निवेदन</td></tr>
+                <tr><td class="px-3 py-2.5 font-bold text-saffron-600">६</td><td class="px-3 py-2.5 font-semibold">ॐ सौं सर्वात्मकं सर्वोपचारं समर्पयामि।</td><td class="px-3 py-2.5 text-stone-600 dark:text-stone-300">समस्त उपचार चरणों में समर्पित</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/30 p-4 shadow-sm space-y-3 font-dev text-xs sm:text-sm">
+          <h3 class="text-base font-bold text-maroon-800 dark:text-gold-400">🙏 संक्षिप्त पूजन एवं क्षमा-याचना</h3>
+          <div class="space-y-2 text-stone-700 dark:text-stone-200 leading-relaxed">
+            <p><strong class="text-saffron-700 dark:text-gold-400">आचमन:</strong> १. ॐ केशवाय नमः, २. ॐ नारायणाय नमः, ३. ॐ माधवाय नमः — जल ग्रहण करें; तत्पश्चात् <em>'ॐ हृषीकेशाय नमः'</em> बोलकर हाथ धो लें।</p>
+            <p><strong class="text-saffron-700 dark:text-gold-400">शरीरशुद्धि:</strong> ॐ अपवित्रः पवित्रो वा सर्वावस्थां गतोऽपि वा। यः स्मरेत्पुण्डरीकाक्षं स बाह्याभ्यन्तरः शुचिः ॥</p>
+            <p><strong class="text-saffron-700 dark:text-gold-400">पञ्चदेव:</strong> सूर्य, गणेश, दुर्गा, शिव, विष्णु — इनकी पूजा सभी कार्यों में करनी चाहिये।</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+            <div class="p-2.5 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/20">
+              <p class="font-bold text-maroon-800 dark:text-gold-400">बायीं ओर (Left)</p>
+              <p class="text-stone-600 dark:text-stone-300 mt-0.5">जलपात्र, घण्टा, धूपदानी, तेल का दीपक</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/20">
+              <p class="font-bold text-maroon-800 dark:text-gold-400">दायीं ओर (Right)</p>
+              <p class="text-stone-600 dark:text-stone-300 mt-0.5">घृत का दीपक, सुवासित जल से भरा शङ्ख</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/20">
+              <p class="font-bold text-maroon-800 dark:text-gold-400">सामने (Front)</p>
+              <p class="text-stone-600 dark:text-stone-300 mt-0.5">चन्दन, पुष्प, और जल के घेरे में नैवेद्य</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-saffron-50 dark:bg-brahma-700/70 p-3 border border-saffron-500/25">
+            <p class="text-[11px] font-bold text-saffron-700 dark:text-gold-400 mb-1">क्षमा-याचना:</p>
+            <p class="text-stone-800 dark:text-ivory-50 leading-relaxed">
+              मन्त्रहीनं क्रियाहीनं भक्तिहीनं जनार्दन। यत्पूजितं मया देव परिपूर्णं तदस्तु मे ॥<br/>
+              आवाहनं न जानामि न जानामि विसर्जनम्। पूजां चैव न जानामि क्षमस्व परमेश्वर ॥<br/>
+              अन्यथा शरणं नास्ति त्वमेव शरणं मम। तस्मात् कारुण्यभावेन रक्ष मां परमेश्वर ॥
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: श्री राम शलाका प्रश्नावली (RAM SHALAKA) ==================== -->
+    <section id="tab-shalaka" class="tab-section hidden space-y-3.5">
+      <!-- Header -->
+      <div class="rounded-2xl bg-gradient-to-r from-maroon-900 via-maroon-800 to-saffron-700 text-ivory-50 p-4 shadow-md border border-gold-500/40">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-400 border border-gold-400/30">श्रीरामचरितमानस</span>
+            <h2 class="font-dev text-lg sm:text-xl font-bold mt-1">श्री राम शलाका प्रश्नावली</h2>
+            <p class="font-dev text-xs text-ivory-200/90 mt-0.5">गोस्वामी तुलसीदास कृत श्रीरामचरितमानस पर आधारित दिव्य प्रश्नावली</p>
+          </div>
+          <span class="text-3xl select-none">🏹</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Vidhi (How to Consult) -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/30 shadow-sm overflow-hidden">
+        <button onclick="toggleShalakaVidhi()" class="w-full px-4 py-3 flex items-center justify-between text-left bg-ivory-200/40 dark:bg-brahma-700/40 hover:bg-ivory-200/70 transition">
+          <span class="font-dev text-xs sm:text-sm font-bold text-maroon-800 dark:text-gold-400">📖 विधि (How to Consult Ram Shalaka)</span>
+          <span id="shalaka-vidhi-chevron" class="text-xs font-bold text-saffron-600 dark:text-gold-400">▼</span>
+        </button>
+        <div id="shalaka-vidhi-body" class="hidden px-4 py-3 border-t border-gold-500/20 font-dev text-xs sm:text-sm text-stone-700 dark:text-stone-200 space-y-1.5 leading-relaxed">
+          <p><strong>१.</strong> मन में भगवान श्रीराम का स्मरण करें और अपना प्रश्न स्पष्ट रूप से सोचें।</p>
+          <p><strong>२.</strong> आँखें बंद करके नीचे दिए गए १५×१५ (२२५ अक्षर) चक्र के किसी भी कोष्ठक पर टैप करें (या <em>"🙏 श्रीराम स्मरण कर चुनें"</em> बटन दबाएँ)।</p>
+          <p><strong>३.</strong> चुने गए कोष्ठक से प्रारंभ कर हर ९वें अक्षर को जोड़कर आपकी दिव्य चौपाई और उसका फल प्रकट होगा।</p>
+        </div>
+      </div>
+
+      <!-- Optional Question Input & Blind-Pick Button -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm space-y-2.5">
+        <label for="shalaka-question-input" class="block font-dev text-xs font-bold text-maroon-800 dark:text-gold-400">
+          अपना प्रश्न लिखें (वैकल्पिक / Optional)
+        </label>
+        <input id="shalaka-question-input" type="text" placeholder="जैसे: क्या मेरा नया कार्य सफल होगा? (Optional)"
+          class="w-full px-3.5 py-2 text-xs sm:text-sm font-dev rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button onclick="pickRandomShalakaCell()" class="flex-1 min-w-[180px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-saffron-600 to-maroon-800 hover:from-saffron-500 hover:to-maroon-700 text-ivory-50 text-xs sm:text-sm font-dev font-bold shadow-md transition active:scale-95">
+            🙏 श्रीराम स्मरण कर चुनें (आँखें बंद कर चुनें)
+          </button>
+          <button onclick="resetShalakaGrid()" class="py-2.5 px-3.5 rounded-xl bg-ivory-200/80 dark:bg-brahma-700 hover:bg-gold-500/20 text-maroon-800 dark:text-gold-400 text-xs font-bold border border-gold-500/30 transition active:scale-95">
+            🔄 रीसेट
+          </button>
+        </div>
+      </div>
+
+      <!-- Authentic 15 x 15 Interactive Grid (225 Squares) -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border-2 border-gold-500/40 p-2 sm:p-3.5 shadow-md">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="font-dev text-xs font-bold text-maroon-800 dark:text-gold-400">श्री राम शलाका चक्र (१५ × १५ = २२५ अक्षर)</span>
+          <span class="text-[10px] text-stone-500 dark:text-stone-400">Tap any square</span>
+        </div>
+        <div id="shalaka-grid" class="shalaka-grid"></div>
+      </div>
+
+      <!-- Divine Result Card (Revealed on Selection) -->
+      <div id="shalaka-result-card" class="hidden rounded-2xl bg-ivory-50 dark:bg-brahma-800 border-2 border-gold-500/50 p-4 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="shalaka-verdict-badge" class="px-3 py-1 rounded-full text-xs font-dev font-bold shadow-sm"></span>
+          <span id="shalaka-meta-info" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400"></span>
+        </div>
+        <div id="shalaka-asked-q-box" class="hidden rounded-xl bg-ivory-200/50 dark:bg-brahma-700/50 px-3 py-2 text-xs font-dev text-stone-700 dark:text-stone-200">
+          <strong class="text-maroon-800 dark:text-gold-400">आपका प्रश्न:</strong> <span id="shalaka-asked-q-text"></span>
+        </div>
+        <div class="rounded-xl bg-gradient-to-br from-saffron-50 to-ivory-100 dark:from-brahma-700 dark:to-brahma-900 border border-gold-500/35 p-4 text-center">
+          <p id="shalaka-chaupai-text" class="font-dev text-lg sm:text-xl font-bold text-maroon-900 dark:text-gold-400 leading-relaxed"></p>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <p class="font-dev text-stone-800 dark:text-ivory-50 leading-relaxed"><strong class="text-saffron-700 dark:text-gold-400">फल (हिन्दी):</strong> <span id="shalaka-meaning-hi"></span></p>
+          <p class="text-stone-600 dark:text-stone-300 leading-relaxed"><strong class="text-maroon-800 dark:text-gold-400">Interpretation:</strong> <span id="shalaka-meaning-en"></span></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button onclick="speakShalakaResult()" class="px-3.5 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-dev font-bold shadow-sm transition active:scale-95">
+            🔊 सुनें
+          </button>
+          <button onclick="resetShalakaGrid()" class="px-3.5 py-2 rounded-xl bg-ivory-200 dark:bg-brahma-700 hover:bg-gold-500/20 text-maroon-800 dark:text-gold-400 text-xs font-dev font-bold border border-gold-500/30 transition active:scale-95">
+            🔄 नया प्रश्न पूछें
+          </button>
+        </div>
+      </div>
+
+      <!-- Toggleable Reference Table: All 9 Chaupais -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/30 shadow-sm overflow-hidden">
+        <button onclick="toggleShalakaRefTable()" class="w-full px-4 py-3 flex items-center justify-between text-left bg-ivory-200/40 dark:bg-brahma-700/40 hover:bg-ivory-200/70 transition">
+          <span class="font-dev text-xs sm:text-sm font-bold text-maroon-800 dark:text-gold-400">📜 सभी ९ चौपाइयाँ (Reference Table)</span>
+          <span id="shalaka-ref-chevron" class="text-xs font-bold text-saffron-600 dark:text-gold-400">▼</span>
+        </button>
+        <div id="shalaka-ref-body" class="hidden overflow-x-auto border-t border-gold-500/20">
+          <table class="w-full text-left text-xs font-dev">
+            <thead class="bg-ivory-200/30 dark:bg-brahma-700/40 text-stone-500 dark:text-stone-400">
+              <tr>
+                <th class="px-3 py-2">#</th>
+                <th class="px-3 py-2">चौपाई (काण्ड)</th>
+                <th class="px-3 py-2">फल / संकेत</th>
+                <th class="px-3 py-2">अर्थ</th>
+              </tr>
+            </thead>
+            <tbody id="shalaka-ref-tbody" class="divide-y divide-gold-500/15"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Consultations History -->
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-gold-500/20 bg-ivory-200/40 dark:bg-brahma-700/50 flex items-center justify-between gap-2">
+          <h3 class="font-dev text-sm font-bold text-maroon-800 dark:text-gold-400">🕰️ पिछले प्रश्न (Recent Consultations)</h3>
+          <button onclick="confirmClearShalakaHistory()" class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 text-[11px] font-semibold border border-red-200 dark:border-red-800/50 transition active:scale-95">
+            Clear History
+          </button>
+        </div>
+        <div id="shalaka-history-list" class="divide-y divide-gold-500/15 max-h-72 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GRANTH SANGRAH ==================== -->
+    <section id="tab-granth" class="tab-section hidden space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-maroon-800 dark:text-gold-400">Granth Sangrah</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Structured scripture tables stored locally</p>
+        </div>
+        <button onclick="openGranthModal()" class="px-3 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+          + Add / Import
+        </button>
+      </div>
+
+      <div id="granth-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3 space-y-2.5 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[160px]">
+            <input type="text" id="granth-search-input" oninput="renderGranthContent()" placeholder="Search verses, pronunciation, meaning..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/25 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+            <svg class="w-4 h-4 text-stone-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <div class="flex items-center rounded-xl bg-ivory-200/70 dark:bg-brahma-700 p-0.5">
+            <button onclick="adjustGranthFont(-1)" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white/60 dark:hover:bg-brahma-800">A-</button>
+            <button onclick="adjustGranthFont(1)" class="px-2 py-1 text-xs font-bold rounded-lg hover:bg-white/60 dark:hover:bg-brahma-800">A+</button>
+          </div>
+          <div class="flex items-center rounded-xl bg-ivory-200/70 dark:bg-brahma-700 p-0.5 text-xs font-semibold">
+            <button id="view-table-btn" onclick="setGranthView('table')" class="px-2.5 py-1 rounded-lg transition">Table</button>
+            <button id="view-card-btn" onclick="setGranthView('card')" class="px-2.5 py-1 rounded-lg transition">Cards</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-stone-600 dark:text-stone-300">
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="col-toggle-pron" checked onchange="renderGranthContent()" class="accent-saffron-600 rounded" />
+            <span>Pronunciation</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" id="col-toggle-meaning" checked onchange="renderGranthContent()" class="accent-saffron-600 rounded" />
+            <span>Meaning / Notes</span>
+          </label>
+          <span id="granth-row-count" class="ml-auto text-[11px] text-stone-400">0 verses</span>
+        </div>
+      </div>
+
+      <div id="granth-content-container" class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 shadow-sm overflow-hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 5: SADHANA LOG ==================== -->
+    <section id="tab-log" class="tab-section hidden space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-maroon-800 dark:text-gold-400">Sadhana Log</h2>
+        <p class="text-xs text-stone-500 dark:text-stone-400">All chanting records stored locally on your device</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+          <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Today's Beads</p>
+          <p id="kpi-today-beads" class="text-2xl font-bold text-saffron-600 dark:text-gold-400 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+          <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Today's Malas</p>
+          <p id="kpi-today-malas" class="text-2xl font-bold text-maroon-800 dark:text-ivory-50 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+          <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Lifetime Malas</p>
+          <p id="kpi-total-malas" class="text-2xl font-bold text-maroon-800 dark:text-ivory-50 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+          <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Sanatan Jaap</p>
+          <p id="kpi-sanatan-count" class="text-2xl font-bold text-saffron-600 dark:text-gold-400 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-3.5 shadow-sm">
+          <p class="text-[11px] font-medium text-stone-500 dark:text-stone-400">Current Streak</p>
+          <p id="kpi-streak" class="text-2xl font-bold text-saffron-600 dark:text-gold-400 mt-1 tabular-nums">0 d</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-gold-500/20 bg-ivory-200/40 dark:bg-brahma-700/50">
+          <h3 class="text-sm font-bold text-maroon-800 dark:text-gold-400">Mantra-wise Summary</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-ivory-200/30 dark:bg-brahma-700/30 text-stone-500 dark:text-stone-400 uppercase text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Mantra Name</th>
+                <th class="px-4 py-2.5 text-right">Total Beads</th>
+                <th class="px-4 py-2.5 text-right">Completed Malas</th>
+              </tr>
+            </thead>
+            <tbody id="log-summary-tbody" class="divide-y divide-gold-500/15"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-gold-500/20 bg-ivory-200/40 dark:bg-brahma-700/50 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-maroon-800 dark:text-gold-400">Session History</h3>
+          <input type="text" id="log-search-input" oninput="renderSadhanaLog()" placeholder="Filter by mantra or date..."
+            class="px-3 py-1 text-xs rounded-xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 focus:outline-none focus:ring-2 focus:ring-saffron-500" />
+        </div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="sticky top-0 bg-ivory-100 dark:bg-brahma-700 text-stone-500 dark:text-stone-400 uppercase text-[10px]">
+              <tr>
+                <th class="px-4 py-2.5">Date &amp; Time</th>
+                <th class="px-4 py-2.5">Mantra</th>
+                <th class="px-4 py-2.5 text-right">Beads</th>
+                <th class="px-4 py-2.5 text-right">Malas</th>
+              </tr>
+            </thead>
+            <tbody id="log-history-tbody" class="divide-y divide-gold-500/15"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 p-4 shadow-sm space-y-3">
+        <h3 class="text-sm font-bold text-maroon-800 dark:text-gold-400">Backup &amp; Data Management</h3>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportBackup()" class="px-3.5 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold transition active:scale-95">Export Backup (JSON)</button>
+          <button onclick="document.getElementById('import-backup-input').click()" class="px-3.5 py-2 rounded-xl bg-ivory-200 dark:bg-brahma-700 hover:bg-gold-500/20 text-maroon-800 dark:text-gold-400 text-xs font-semibold border border-gold-500/30 transition active:scale-95">Import Backup</button>
+          <input type="file" id="import-backup-input" accept=".json" class="hidden" onchange="importBackup(event)" />
+          <button onclick="confirmClearHistory()" class="ml-auto px-3.5 py-2 rounded-xl bg-red-50 dark:bg-red-950/40 hover:bg-red-100 text-red-700 dark:text-red-400 text-xs font-semibold border border-red-200 dark:border-red-800/50 transition active:scale-95">Clear History</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-ivory-50/95 dark:bg-brahma-800/95 backdrop-blur-md border-t border-gold-500/25">
+    <div class="max-w-3xl mx-auto grid grid-cols-6 h-16">
+      <button onclick="switchTab('jaap')" data-tab="jaap" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-saffron-600 dark:text-gold-400 font-semibold transition">
+        <span class="text-base leading-none">📿</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Mala Jaap</span>
+      </button>
+      <button onclick="switchTab('mantras')" data-tab="mantras" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition">
+        <span class="text-base leading-none">🕉️</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Mantras</span>
+      </button>
+      <button onclick="switchTab('aarti')" data-tab="aarti" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition">
+        <span class="text-base leading-none">🪔</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Aarti</span>
+      </button>
+      <button onclick="switchTab('shalaka')" data-tab="shalaka" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition">
+        <span class="text-base leading-none">🏹</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Shalaka</span>
+      </button>
+      <button onclick="switchTab('granth')" data-tab="granth" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition">
+        <span class="text-base leading-none">📜</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Granth</span>
+      </button>
+      <button onclick="switchTab('log')" data-tab="log" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition">
+        <span class="text-base leading-none">📊</span>
+        <span class="text-[9px] sm:text-[10px] truncate">Log</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Add Custom Aarti Modal -->
+  <div id="aarti-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory-50 dark:bg-brahma-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-gold-500/30 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-maroon-800 dark:text-gold-400">Add Custom Aarti</h3>
+        <button onclick="closeModal('aarti-modal')" class="text-stone-400 hover:text-stone-600 text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Aarti Title (Hindi / English)</label>
+          <input id="ca-title" type="text" placeholder="e.g., श्रीश्यामसुन्दर की आरती" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-dev" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold mb-1">Category</label>
+            <select id="ca-cat" class="w-full px-2.5 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30">
+              <option value="ganesh">गणेश</option>
+              <option value="shiv">शिव</option>
+              <option value="vishnu_krishna">विष्णु/कृष्ण</option>
+              <option value="ram_hanuman">राम/हनुमान</option>
+              <option value="devi">देवी</option>
+              <option value="surya_ganga_granth">सूर्य/गंगा/ग्रंथ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">Deity Emblem</label>
+            <select id="ca-deity" class="w-full px-2.5 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30">
+              <option value="ganesha">Ganesha</option>
+              <option value="vishnu">Vishnu</option>
+              <option value="shiva">Shiva</option>
+              <option value="durga">Durga</option>
+              <option value="lakshmi">Lakshmi</option>
+              <option value="saraswati">Saraswati</option>
+              <option value="ram">Shri Ram</option>
+              <option value="hanuman">Hanuman</option>
+              <option value="krishna">Krishna</option>
+              <option value="surya">Surya Dev</option>
+              <option value="ganga">Maa Ganga</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Opening Vandana (Optional)</label>
+          <textarea id="ca-vandana" rows="2" placeholder="Optional Sanskrit invocation shloka..." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-dev"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Aarti Stanzas (separate each stanza with a blank line)</label>
+          <textarea id="ca-stanzas" rows="5" placeholder="आरती कीजै...&#10;&#10;दूसरा पद..." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-dev"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('aarti-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ivory-200 dark:bg-brahma-700">Cancel</button>
+        <button onclick="saveCustomAarti()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-saffron-600 text-white hover:bg-saffron-700">Save Aarti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Mantra Modal -->
+  <div id="mantra-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory-50 dark:bg-brahma-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-gold-500/30 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-maroon-800 dark:text-gold-400">Add Custom Mantra</h3>
+        <button onclick="closeModal('mantra-modal')" class="text-stone-400 hover:text-stone-600 text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Mantra Title</label>
+          <input id="cm-title" type="text" placeholder="e.g., Shri Krishna Sharanam" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Deity</label>
+          <select id="cm-deity" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30">
+            <option value="ganesha">Lord Ganesha</option>
+            <option value="shiva">Lord Shiva</option>
+            <option value="vishnu">Lord Vishnu</option>
+            <option value="durga">Maa Durga</option>
+            <option value="surya">Lord Surya Dev</option>
+            <option value="hanuman">Lord Hanuman</option>
+            <option value="ram">Lord Shri Ram</option>
+            <option value="krishna">Lord Shri Krishna</option>
+            <option value="gayatri">Maa Gayatri</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Devanagari Text</label>
+          <textarea id="cm-dev" rows="2" placeholder="श्री कृष्णः शरणं मम" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-dev"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Pronunciation Guide</label>
+          <input id="cm-pron" type="text" placeholder="Shrī Krish-nah Sha-ra-nam Ma-ma" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Meaning (Optional)</label>
+          <input id="cm-meaning" type="text" placeholder="Lord Krishna is my refuge." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('mantra-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ivory-200 dark:bg-brahma-700">Cancel</button>
+        <button onclick="saveCustomMantra()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-saffron-600 text-white hover:bg-saffron-700">Save Mantra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Verse / Import JSON Modal -->
+  <div id="granth-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory-50 dark:bg-brahma-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border border-gold-500/30 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-maroon-800 dark:text-gold-400">Add Verse to <span id="gm-category-label">Granth</span></h3>
+        <button onclick="closeModal('granth-modal')" class="text-stone-400 hover:text-stone-600 text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block font-semibold mb-1">Verse / Section Label (#)</label>
+          <input id="gv-num" type="text" placeholder="e.g., Shloka 2.48" class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Devanagari</label>
+          <textarea id="gv-dev" rows="2" placeholder="Enter verse in Devanagari..." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-dev"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Pronunciation (Transliteration)</label>
+          <textarea id="gv-pron" rows="2" placeholder="Enter phonetic pronunciation..." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Meaning / Notes</label>
+          <input id="gv-meaning" type="text" placeholder="Brief English meaning..." class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30" />
+        </div>
+        <button onclick="saveSingleVerse()" class="w-full py-2 rounded-xl text-xs font-semibold bg-saffron-600 text-white hover:bg-saffron-700">Add Single Verse</button>
+      </div>
+      <div class="border-t border-gold-500/20 pt-3 space-y-2 text-xs">
+        <p class="font-semibold text-maroon-800 dark:text-gold-400">Or Bulk Import JSON Array</p>
+        <p class="text-[11px] text-stone-500 dark:text-stone-400">Format: <code>[{"num":"1","dev":"...","pron":"...","meaning":"..."}]</code></p>
+        <textarea id="gv-json" rows="3" placeholder='[{"num":"1","dev":"...","pron":"...","meaning":"..."}]' class="w-full px-3 py-2 rounded-xl bg-ivory-100 dark:bg-brahma-700 border border-gold-500/30 font-mono text-[11px]"></textarea>
+        <button onclick="importGranthJSON()" class="w-full py-2 rounded-xl text-xs font-semibold bg-ivory-200 dark:bg-brahma-700 text-maroon-800 dark:text-gold-400 hover:bg-gold-500/20 border border-gold-500/30">Import JSON Rows</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory-50 dark:bg-brahma-800 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-gold-500/30 space-y-4">
+      <h3 id="confirm-title" class="text-base font-bold text-maroon-800 dark:text-gold-400">Confirm Action</h3>
+      <p id="confirm-message" class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ivory-200 dark:bg-brahma-700">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-saffron-600 text-white hover:bg-saffron-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-maroon-900 dark:bg-gold-500 text-ivory-50 dark:text-maroon-900 text-xs font-semibold shadow-xl border border-gold-400/40 flex items-center gap-2 whitespace-nowrap">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. INLINE PWA MANIFEST
+       ========================================================================= */
+    (function setupManifest() {
+      const svgIcon = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#D84315"/><circle cx="256" cy="256" r="190" fill="none" stroke="#C89B3C" stroke-width="16" stroke-dasharray="18 14"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#FFF9F2" font-size="220" font-family="serif" font-weight="bold">ॐ</text></svg>`);
+      const manifest = {
+        name: "Sanatan Saathi",
+        short_name: "Sanatan Saathi",
+        description: "Sanatan Saathi (सनातन साथी) — 108-count Rudraksha Mala Jaap with haptics, Vedic mantras, 19 Aartis, Ram Shalaka Prashnavali, Hanuman Chalisa, and Sadhana Log.",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#FFF9F2",
+        theme_color: "#D84315",
+        icons: [{ src: `data:image/svg+xml,${svgIcon}`, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const el = document.getElementById('pwa-manifest');
+      if (el) el.href = URL.createObjectURL(blob);
+    })();
+
+    /* =========================================================================
+       2. SACRED DEITY SVG EMBLEMS
+       ========================================================================= */
+    const DEITY_META = {
+      gayatri: { name: "Maa Gayatri", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="4 3"/><g fill="#FFF9F2"><circle cx="50" cy="50" r="14" fill="#D4AF37"/><path d="M50 12 L54 28 L46 28 Z M50 88 L54 72 L46 72 Z M12 50 L28 46 L28 54 Z M88 50 L72 46 L72 54 Z M23 23 L35 32 L30 37 Z M77 77 L65 68 L70 63 Z M77 23 L68 35 L63 30 Z M23 77 L32 65 L37 70 Z"/></g><text x="50" y="55" text-anchor="middle" font-size="16" font-weight="bold" fill="#6D1B1B">ॐ</text></svg>` },
+      shiva: { name: "Lord Shiva", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M50 16 L50 84 M34 26 C34 42 50 44 50 44 C50 44 66 42 66 26" fill="none" stroke="#FFF9F2" stroke-width="4.5" stroke-linecap="round"/><path d="M36 60 Q50 54 64 60 M36 68 Q50 62 64 68 M36 76 Q50 70 64 76" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="67" r="3" fill="#D84315"/></svg>` },
+      ganesha: { name: "Lord Ganesha", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M35 32 C35 20 65 20 65 32 C65 44 52 46 52 58 C52 68 62 72 62 64" fill="none" stroke="#FFF9F2" stroke-width="5" stroke-linecap="round"/><path d="M26 36 C16 42 18 58 28 58 M74 36 C84 42 82 58 72 58" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="28" r="3" fill="#D4AF37"/><path d="M40 78 Q50 86 60 78" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/></svg>` },
+      vishnu: { name: "Lord Vishnu", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><circle cx="50" cy="50" r="24" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-dasharray="6 4"/><circle cx="50" cy="50" r="14" fill="none" stroke="#FFF9F2" stroke-width="2.5"/><path d="M50 18 L53 26 L47 26 Z M50 82 L53 74 L47 74 Z M18 50 L26 47 L26 53 Z M82 50 L74 47 L74 53 Z" fill="#FFF9F2"/><circle cx="50" cy="50" r="5" fill="#D4AF37"/></svg>` },
+      surya: { name: "Lord Surya Dev", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><g stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="12" x2="50" y2="24"/><line x1="50" y1="76" x2="50" y2="88"/><line x1="12" y1="50" x2="24" y2="50"/><line x1="76" y1="50" x2="88" y2="50"/><line x1="23" y1="23" x2="31" y2="31"/><line x1="69" y1="69" x2="77" y2="77"/><line x1="77" y1="23" x2="69" y2="31"/><line x1="31" y1="69" x2="23" y2="77"/></g><circle cx="50" cy="50" r="18" fill="#D4AF37" stroke="#FFF9F2" stroke-width="2.5"/><circle cx="50" cy="50" r="7" fill="#D84315"/></svg>` },
+      hanuman: { name: "Lord Hanuman", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M50 18 L50 56" stroke="#FFF9F2" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="68" r="14" fill="#D4AF37" stroke="#FFF9F2" stroke-width="2.5"/><path d="M42 22 L58 22 M44 28 L56 28" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><text x="50" y="73" text-anchor="middle" font-size="13" font-weight="bold" fill="#6D1B1B">राम</text></svg>` },
+      durga: { name: "Maa Durga", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M50 18 C36 34 36 52 50 66 C64 52 64 34 50 18 Z" fill="none" stroke="#FFF9F2" stroke-width="3.5"/><path d="M28 46 Q50 32 72 46 Q50 60 28 46 Z" fill="none" stroke="#D4AF37" stroke-width="3"/><circle cx="50" cy="46" r="5" fill="#D4AF37"/><circle cx="50" cy="76" r="4" fill="#FFF9F2"/></svg>` },
+      ram: { name: "Lord Shri Ram", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M36 20 Q68 50 36 80" fill="none" stroke="#D4AF37" stroke-width="4.5" stroke-linecap="round"/><line x1="36" y1="20" x2="36" y2="80" stroke="#FFF9F2" stroke-width="1.8"/><line x1="22" y1="50" x2="78" y2="50" stroke="#FFF9F2" stroke-width="3.5" stroke-linecap="round"/><path d="M70 43 L80 50 L70 57" fill="none" stroke="#FFF9F2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+      krishna: { name: "Lord Shri Krishna", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><line x1="22" y1="68" x2="78" y2="36" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="57" r="2" fill="#6D1B1B"/><circle cx="50" cy="52" r="2" fill="#6D1B1B"/><circle cx="58" cy="48" r="2" fill="#6D1B1B"/><ellipse cx="64" cy="28" rx="10" ry="14" transform="rotate(20 64 28)" fill="none" stroke="#FFF9F2" stroke-width="2.5"/><circle cx="64" cy="27" r="4" fill="#D4AF37"/></svg>` },
+      lakshmi: { name: "Maa Lakshmi", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M50 24 C40 38 40 56 50 68 C60 56 60 38 50 24 Z" fill="#D4AF37" stroke="#FFF9F2" stroke-width="2"/><path d="M50 68 C34 62 24 48 24 36 C36 42 44 52 50 68 Z M50 68 C66 62 76 48 76 36 C64 42 56 52 50 68 Z" fill="none" stroke="#FFF9F2" stroke-width="2.5"/><circle cx="50" cy="76" r="4" fill="#D4AF37"/></svg>` },
+      saraswati: { name: "Maa Saraswati", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><line x1="28" y1="74" x2="72" y2="26" stroke="#FFF9F2" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="70" r="10" fill="#D4AF37" stroke="#FFF9F2" stroke-width="2"/><circle cx="70" cy="28" r="6" fill="none" stroke="#D4AF37" stroke-width="2.5"/></svg>` },
+      ganga: { name: "Maa Ganga", svg: `<svg viewBox="0 0 100 100" class="w-12 h-12"><circle cx="50" cy="50" r="44" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M22 42 Q36 30 50 42 T78 42 M22 56 Q36 44 50 56 T78 56 M26 70 Q38 60 50 70 T74 70" fill="none" stroke="#FFF9F2" stroke-width="3.5" stroke-linecap="round"/></svg>` }
+    };
+
+    /* =========================================================================
+       3. VEDIC MANTRAS & SANATAN JAAP (5 PANCHADEVATA)
+       ========================================================================= */
+    const SANATAN_JAAP_IDS = ["ganesh", "shiva", "vishnu", "navarna", "surya"];
+
+    const DEFAULT_MANTRAS = [
+      { id: "ganesh", title: "गणेश मंत्र (Ganesh Mantra)", deity: "ganesha", dev: "ॐ गं गणपतये नमः", pron: "Om • Gam • Ga-ṇa-pa-ta-ye • Na-maḥ", meaning: "Salutations to Lord Ganesha, the remover of obstacles." },
+      { id: "shiva", title: "शिव पञ्चाक्षरी मंत्र (Om Namah Shivaya)", deity: "shiva", dev: "ॐ नमः शिवाय", pron: "Om • Na-maḥ • Shi-vā-ya", meaning: "I bow to Lord Shiva, the auspicious Supreme Reality." },
+      { id: "vishnu", title: "द्वादशाक्षर विष्णु मंत्र (Om Namo Bhagavate)", deity: "vishnu", dev: "ॐ नमो भगवते वासुदेवाय", pron: "Om • Na-mo • Bha-ga-va-te • Vā-su-de-vā-ya", meaning: "I bow to Lord Vasudeva (Vishnu), the indwelling Supreme Lord." },
+      { id: "navarna", title: "नवार्ण मंत्र (Navarna Mantra)", deity: "durga", dev: "ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे", pron: "Om • Aim • Hrīm • Klīm • Chā-muṇ-ḍā-yai • Vic-che", meaning: "Sacred 9-syllable Devi mantra invoking Maa Mahasaraswati, Mahalakshmi, and Mahakali." },
+      { id: "surya", title: "सूर्य मंत्र (Surya Mantra)", deity: "surya", dev: "ॐ सूर्याय नमः", pron: "Om • Sūr-yā-ya • Na-maḥ", meaning: "Salutations to Lord Surya, the radiant giver of light and vitality." },
+      { id: "gayatri", title: "गायत्री मंत्र (Gayatri Mantra)", deity: "gayatri", dev: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्", pron: "Om • Bhūr Bhu-vaḥ Svaḥ • Tat Sa-vi-tur Va-reṇ-yam • Bhar-go De-vas-ya Dhī-ma-hi • Dhi-yo Yo Naḥ Pra-cho-da-yāt", meaning: "We meditate upon the divine radiance of Savitr; may that light illuminate our intellect." },
+      { id: "mahamrityunjaya", title: "महामृत्युञ्जय मंत्र (Mahamrityunjaya)", deity: "shiva", dev: "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात्॥", pron: "Om • Tryam-ba-kam Ya-jā-ma-he • Su-gan-dhim Push-ṭi-var-dha-nam • Ur-vā-ru-ka-mi-va Ban-dha-nān • Mṛt-yor Muk-shī-ya Mā-mṛ-tāt", meaning: "We worship the three-eyed Lord Shiva; may He liberate us from death for the sake of immortality." },
+      { id: "ram_tarak", title: "श्रीराम तारक मंत्र (Ram Tarak Mantra)", deity: "ram", dev: "श्री राम जय राम जय जय राम", pron: "Shrī Rām • Ja-ya Rām • Ja-ya Ja-ya Rām", meaning: "Victory to Lord Shri Ram, the embodiment of Dharma and peace." },
+      { id: "hare_krishna", title: "महामंत्र (Hare Krishna Mahamantra)", deity: "krishna", dev: "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥", pron: "Ha-re Krish-ṇa Ha-re Krish-ṇa • Krish-ṇa Krish-ṇa Ha-re Ha-re • Ha-re Rā-ma Ha-re Rā-ma • Rā-ma Rā-ma Ha-re Ha-re", meaning: "O Lord Krishna and Lord Rama, O divine energy of the Lord, please engage me in Your devotion." },
+      { id: "hanuman_mool", title: "हनुमान मूल मंत्र (Hanuman Mantra)", deity: "hanuman", dev: "ॐ हं हनुमते नमः", pron: "Om • Ham • Ha-nu-ma-te • Na-maḥ", meaning: "Salutations to Lord Hanuman, bestower of courage, strength, and devotion." }
+    ];
+
+    /* =========================================================================
+       4. 19 COMPLETE VERBATIM AARTIS
+       ========================================================================= */
+    const AARTI_CATEGORIES = [
+      { id: "all", label: "सभी (All)" },
+      { id: "ganesh", label: "गणेश" },
+      { id: "shiv", label: "शिव" },
+      { id: "vishnu_krishna", label: "विष्णु/कृष्ण" },
+      { id: "ram_hanuman", label: "राम/हनुमान" },
+      { id: "devi", label: "देवी" },
+      { id: "surya_ganga_granth", label: "सूर्य/गंगा/ग्रंथ" }
+    ];
+
+    const DEFAULT_AARTIS = [
+      {
+        id: "ganesh_jai_deva",
+        title: "गणेश जी की आरती (जय गणेश देवा)",
+        category: "ganesh",
+        deity: "ganesha",
+        vandana: "वक्रतुण्ड महाकाय कोटिसूर्यसमप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
+        stanzas: [
+          "जय गणेश, जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा ॥",
+          "एक दंत दयावंत, चार भुजा धारी।\nमाथे सिंदूर सोहै, मूसे की सवारी ॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा ॥",
+          "पान चढ़े फल चढ़े, और चढ़े मेवा।\nलड्डुअन का भोग लगे, संत करें सेवा ॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा ॥",
+          "अंधन को आंख देत, कोढ़िन को काया।\nबांझन को पुत्र देत, निर्धन को माया ॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा ॥",
+          "'सूर' श्याम शरण आए, सफल कीजे सेवा।\nमाता जाकी पार्वती, पिता महादेवा ॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा ॥"
+        ]
+      },
+      {
+        id: "vedic_aarti",
+        title: "वैदिक आरती (यजुर्वेद)",
+        category: "surya_ganga_granth",
+        deity: "gayatri",
+        vandana: "",
+        stanzas: [
+          "ॐ ये देवासो दिव्येकादश स्थ पृथिव्यामध्येकादश स्थ।\nअप्सुक्षितो महिनैकादश स्थ ते देवासो यज्ञमिमं जुषध्वम् ॥ (यजुर्वेद ७।१९)",
+          "ॐ आ रात्रि पार्थिवँ रजः पितुरप्रायि धामभिः।\nदिवः सदाँसि बृहती वि तिष्ठस आ त्वेषं वर्तते तमः ॥ (यजुर्वेद ३४।३२)",
+          "ॐ इदँ हविः प्रजननं मे अस्तु दशवीरँ सर्वगणँ स्वस्तये।\nआत्मसनि प्रजासनि पशुसनि लोकसन्यभयसनि।\nअग्निः प्रजां बहुलां मे करोत्वन्नं पयो रेतो अस्मासु धत्त ॥ (यजुर्वेद १९।४८)"
+        ]
+      },
+      {
+        id: "ganesh_gajavadana",
+        title: "भगवान् श्रीगणेशजी की आरती (गजवदन विनायककी)",
+        category: "ganesh",
+        deity: "ganesha",
+        vandana: "खर्वं स्थूलतनुं गजेन्द्रवदनं लम्बोदरं सुन्दरं\nप्रस्यन्दन्मदगन्धलुब्धमधुपव्यालोलगण्डस्थलम्।\nदन्ताघातविदारितारिरुधिरैः सिन्दूरशोभाकरं\nवन्दे शैलसुतासुतं गणपतिं सिद्धिप्रदं कामदम्॥",
+        stanzas: [
+          "आरति गजवदन विनायककी। सुर-मुनि-पूजित गणनायककी ॥ टेक ॥",
+          "एकदंत शशिभाल गजानन, विघ्नविनाशक शुभगुण कानन,\nशिवसुत वन्द्यमान-चतुरानन, दुःखविनाशक सुखदायककी ॥ सुर० ॥",
+          "ऋद्धि-सिद्धि-स्वामी समर्थ अति, विमल बुद्धि दाता सुविमल-मति,\nअघ-वन-दहन, अमल अबिगत गति, विद्या-विनय-विभव-दायककी ॥ सुर० ॥",
+          "पिङ्गलनयन, विशाल शुंडधर, धूम्रवर्ण शुचि वज्रांकुश-कर,\nलम्बोदर बाधा-विपत्ति-हर, सुर-वन्दित सब विधि लायककी ॥ सुर० ॥"
+        ]
+      },
+      {
+        id: "jagdishwar_aarti",
+        title: "भगवान् जगदीश्वर (ॐ जय जगदीश हरे)",
+        category: "vishnu_krishna",
+        deity: "vishnu",
+        vandana: "यं शैवाः समुपासते शिव इति ब्रह्मेति वेदान्तिनो\nबौद्धा बुद्ध इति प्रमाणपटवः कर्तेति नैयायिकाः।\nअर्हन्नित्यथ जैनशासनरताः कर्मेति मीमांसकाः\nसोऽयं वो विदधातु वाञ्छितफलं त्रैलोक्यनाथो हरिः॥",
+        stanzas: [
+          "ॐ जय जगदीश हरे, प्रभु! जय जगदीश हरे।\nभक्तजनोंके संकट छिनमें दूर करे ॥ ॐ ॥",
+          "जो ध्यावै फल पावै, दुख विनसै मनका।\nसुख-सम्पति घर आवै, कष्ट मिटै तनका ॥ ॐ ॥",
+          "मात-पिता तुम मेरे, शरण गहूँ किसकी।\nतुम बिन और न दूजा, आस करूँ जिसकी ॥ ॐ ॥",
+          "तुम पूरन परमात्मा, तुम अन्तर्यामी।\nपारब्रह्म परमेश्वर, तुम सबके स्वामी ॥ ॐ ॥",
+          "तुम करुणाके सागर तुम पालन-कर्ता।\nमैं मूरख खल कामी, कृपा करो भर्ता ॥ ॐ ॥",
+          "तुम हो एक अगोचर, सबके प्राणपती।\nकिस बिधि मिलूँ दयामय! मैं तुमको कुमती ॥ ॐ ॥",
+          "दीनबन्धु दुखहर्ता ठाकुर तुम मेरे।\nअपने हाथ उठाओ, द्वार पड़ा तेरे ॥ ॐ ॥",
+          "विषय-विकार मिटाओ, पाप हरो देवा।\nश्रद्धा-भक्ति बढ़ाओ, संतनकी सेवा ॥ ॐ ॥"
+        ]
+      },
+      {
+        id: "shiv_omkara_aarti",
+        title: "भगवान् ब्रह्मा, विष्णु, महेश (जय शिव ओंकारा)",
+        category: "shiv",
+        deity: "shiva",
+        vandana: "कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम्।\nसदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥",
+        stanzas: [
+          "जय शिव ओंकारा, भज शिव ओंकारा।\nब्रह्मा विष्णु सदाशिव अर्द्धांगी धारा ॥ ॐ हर हर महादेव ॥",
+          "एकानन चतुरानन पञ्चानन राजै।\nहंसासन गरुडासन वृषवाहन साजै ॥ ॐ हर हर महादेव ॥",
+          "दो भुज चारु चतुर्भुज दशभुज अति सोहै।\nतीनों रूप निरखते त्रिभुवन-जन मोहै ॥ ॐ हर हर महादेव ॥",
+          "अक्षमाला वनमाला रुण्डमाला धारी।\nत्रिपुरारी कंसारी करमाला धारी ॥ ॐ हर हर महादेव ॥",
+          "श्वेताम्बर पीताम्बर बाघाम्बर अंगे।\nसनकादिक गरुडादिक भूतादिक संगे ॥ ॐ हर हर महादेव ॥",
+          "कर मध्ये सुकमण्डलु चक्र शूलधारी।\nसुखकारी दुखहारी जग-पालनकारी ॥ ॐ हर हर महादेव ॥",
+          "ब्रह्मा विष्णु सदाशिव जानत अविवेका।\nप्रणवाक्षरमें शोभित ये तीनों एका ॥ ॐ हर हर महादेव ॥",
+          "त्रिगुणस्वामिकी आरति जो कोइ नर गावै।\nभनत शिवानन्द स्वामी मनवाञ्छित पावै ॥ ॐ हर हर महादेव ॥"
+        ]
+      },
+      {
+        id: "satyanarayan_aarti",
+        title: "भगवान् श्रीसत्यनारायणजी (जय लक्ष्मीरमणा)",
+        category: "vishnu_krishna",
+        deity: "vishnu",
+        vandana: "सशङ्खचक्रं सकिरीटकुण्डलं सपीतवस्त्रं सरसीरुहेक्षणम्।\nसहारवक्षःस्थलकौस्तुभश्रियं नमामि विष्णुं शिरसा चतुर्भुजम्॥",
+        stanzas: [
+          "जय लक्ष्मीरमणा, श्रीलक्ष्मीरमणा।\nसत्यनारायण स्वामी जन-पातक-हरणा ॥ टेक ॥",
+          "रत्नजटित सिंहासन अद्भुत छबि राजै।\nनारद करत निराजन घंटा ध्वनि बाजै ॥ जय० ॥",
+          "प्रकट भये कलि कारण, द्विजको दरस दियो।\nबूढ़े ब्राह्मण बनकर कञ्चन-महल कियो ॥ जय० ॥",
+          "दुर्बल भील कठारो, जिनपर कृपा करी।\nचन्द्रचूड़ एक राजा, जिनकी बिपति हरी ॥ जय० ॥",
+          "वैश्य मनोरथ पायो, श्रद्धा तज दीन्हीं।\nसो फल भोग्यो प्रभुजी फिर अस्तुति कीन्हीं ॥ जय० ॥",
+          "भाव-भक्तिके कारण छिन-छिन रूप धर्यो।\nश्रद्धा धारण कीनी, तिनको काज सर्यो ॥ जय० ॥",
+          "ग्वाल-बाल सँग राजा वनमें भक्ति करी।\nमनवाञ्छित फल दीन्हों दीनदयालु हरी ॥ जय० ॥",
+          "चढ़त प्रसाद सवायो कदलीफल, मेवा।\nधूप-दीप-तुलसीसे राजी सत्यदेवा ॥ जय० ॥",
+          "(सत्य) नारायणजीकी आरति जो कोइ नर गावै।\nतन-मन-सुख-सम्पति मन-वाञ्छित फल पावै ॥ जय० ॥"
+        ]
+      },
+      {
+        id: "lakshmi_aarti",
+        title: "श्रीलक्ष्मीजी (ॐ जय लक्ष्मी माता)",
+        category: "devi",
+        deity: "lakshmi",
+        vandana: "महालक्ष्मि नमस्तुभ्यं नमस्तुभ्यं सुरेश्वरि।\nहरिप्रिये नमस्तुभ्यं नमस्तुभ्यं दयानिधे॥",
+        stanzas: [
+          "ॐ जय लक्ष्मी माता, (मैया) जय लक्ष्मी माता।\nतुमको निसिदिन सेवत हर-विष्णू-धाता ॥ टेक ॥",
+          "उमा, रमा, ब्रह्माणी, तुम ही जग-माता।\nसूर्य-चन्द्रमा ध्यावत, नारद ऋषि गाता ॥ ॐ जय० ॥",
+          "दुर्गारूप निरंजनि, सुख-सम्पति दाता।\nजो कोइ तुमको ध्यावत, ऋधि-सिधि-धन पाता ॥ ॐ जय० ॥",
+          "तुम पाताल-निवासिनि, तुम ही शुभदाता।\nकर्म-प्रभाव-प्रकाशिनि, भवनिधिकी त्राता ॥ ॐ जय० ॥",
+          "जिस घर तुम रहती, तहँ सब सद्गुण आता।\nसब सम्भव हो जाता, मन नहिं घबराता ॥ ॐ जय० ॥",
+          "तुम बिन यज्ञ न होते, वस्त्र न हो पाता।\nखान-पानका वैभव सब तुमसे आता ॥ ॐ जय० ॥",
+          "शुभ-गुण-मन्दिर सुन्दर, क्षीरोदधि-जाता।\nरत्न चतुर्दश तुम बिन कोई नहिं पाता ॥ ॐ जय० ॥",
+          "महालक्ष्मी (जी) की आरति, जो कोई नर गाता।\nउर आनन्द समाता, पाप उतर जाता ॥ ॐ जय० ॥"
+        ]
+      },
+      {
+        id: "ramchandra_stuti",
+        title: "भगवान् श्रीरामचन्द्र स्तुति (श्रीरामचंद्र कृपालु)",
+        category: "ram_hanuman",
+        deity: "ram",
+        vandana: "श्रीरामचन्द्र रघुपुङ्गव राजवर्य राजेन्द्र राम रघुनायक राघवेश।\nराजाधिराज रघुनन्दन रामचन्द्र दासोऽहमद्य भवतः शरणागतोऽस्मि॥",
+        stanzas: [
+          "श्रीरामचंद्र कृपालु भजु मन हरण भव भय दारुणम्।\nनवकंजलोचन, कंज-मुख कर-कंज पद-कंजारुणम् ॥",
+          "कंदर्प अगणित अमित छबि, नवनील-नीरद-सुंदरम्।\nपटपीत मानहु तड़ित रुचि शुचि नौमि जनक सुता-वरम् ॥",
+          "भजु दीनबंधु दिनेश दानव-दैत्यवंश-निकंदनम्।\nरघुनंद आनँदकंद कोशलचंद दशरथ-नंदनम् ॥",
+          "सिर मुकुट कुंडल तिलक चारु उदार अंग विभूषणम्।\nआजानुभुज शर-चाप-धर संग्राम-जित-खर-दूषणम् ॥",
+          "इति वदति तुलसीदास शंकर-शेष-मुनि-मन-रंजनम्।\nमम हृदय कंज निवास कुरु कामादि-खल-दल-गंजनम् ॥"
+        ]
+      },
+      {
+        id: "raghuvar_aarti",
+        title: "भगवान् मर्यादापुरुषोत्तम (आरती कीजै श्रीरघुबरकी)",
+        category: "ram_hanuman",
+        deity: "ram",
+        vandana: "",
+        stanzas: [
+          "आरती कीजै श्रीरघुबरकी। सत चित आनँद शिव सुंदरकी ॥ टेक ॥",
+          "दशरथ-तनय कौसिला-नन्दन, सुर-मुनि-रक्षक दैत्य-निकन्दन,\nअनुगत-भक्त भक्त-उर-चन्दन, मर्यादा-पुरुषोत्तम वरकी ॥ आरती कीजै० ॥",
+          "निर्गुन-सगुन, अरूप-रूपनिधि, सकल लोक-वन्दित विभिन्न विधि,\nहरण शोक-भय, दायक सब सिधि, मायारहित दिव्य नर-वरकी ॥ आरती कीजै० ॥",
+          "विश्ववन्द्य अनवद्य अमित-मति, जानकिपति सुराधिपति जगपति,\nअखिल लोक पालक त्रिलोक गति, एकमात्र गति सचराचरकी ॥ आरती कीजै० ॥",
+          "शरणागत-वत्सल-व्रतधारी, भक्त कल्पतरु-वर असुरारी,\nनाम लेत जग पावनकारी, वानर-सखा दीन-दुख-हरकी ॥ आरती कीजै० ॥"
+        ]
+      },
+      {
+        id: "kunjbihari_aarti",
+        title: "भगवान् कुंजबिहारी (आरती कुंजबिहारीकी)",
+        category: "vishnu_krishna",
+        deity: "krishna",
+        vandana: "वन्दे नवघनश्यामं पीतकौशेयवाससम्।\nसानन्दं सुन्दरं शुद्धं श्रीकृष्णं प्रकृतेः परम्॥",
+        stanzas: [
+          "आरती कुंजबिहारीकी, श्रीगिरधर कृष्नमुरारीकी ॥ टेक ॥",
+          "गलेमें बैजंतीमाला, बजावै मुरलि मधुर बाला।\nश्रवनमें कुण्डल झलकाला, नंदके आनँद नंदलाला ॥ श्रीगिरधर० ॥",
+          "गगन सम अंग कांति काली, राधिका चमक रही आली,\nलतनमें ठाढ़े बनमाली, भ्रमर-सी अलक, कस्तूरी-तिलक,\nचंद्र-सी झलक, ललित छबि स्यामा प्यारीकी ॥ श्रीगिरधर० ॥",
+          "कनकमय मोर-मुकुट बिलसै, देवता दरसनकों तरसै,\nगगन सों सुमन रासि बरसै, बजे मुरचंग, मधुर-मिरदंग,\nग्वालिनी संग, अतुल रति गोपकुमारीकी ॥ श्रीगिरधर० ॥",
+          "जहाँ ते प्रगट भई गंगा, सकल-मल-हारिणि श्रीगंगा,\nस्मरन ते होत मोह-भंगा, बसी सिव सीस, जटाके बीच,\nहरै अघ कीच, चरन छबि श्रीबनवारीकी ॥ श्रीगिरधर० ॥",
+          "चमकती उज्ज्वल तट रेनू, बज रही बृन्दाबन बेनू,\nचहूँ दिसि गोपि ग्वाल धेनू, हँसत मृदु मंद, चाँदनी चंद,\nकटत भव-फंद, टेर सुनु दीन दुखारीकी ॥ श्रीगिरधर० ॥"
+        ]
+      },
+      {
+        id: "ambe_gauri_aarti",
+        title: "श्रीअम्बाजी (जय अम्बे गौरी)",
+        category: "devi",
+        deity: "durga",
+        vandana: "देवि प्रपन्नार्तिहरे प्रसीद प्रसीद मातर्जगतोऽखिलस्य।\nप्रसीद विश्वेश्वरि पाहि विश्वं त्वमीश्वरी देवि चराचरस्य॥",
+        stanzas: [
+          "जय अम्बे गौरी मैया जय श्यामागौरी।\nतुमको निशिदिन ध्यावत हरि ब्रह्मा शिव री ॥ जय अम्बे० ॥",
+          "माँग सिंदूर विराजत टीको मृगमदको।\nउज्ज्वलसे दोउ नैना, चंद्रवदन नीको ॥ जय अम्बे० ॥",
+          "कनक समान कलेवर रक्ताम्बर राजै।\nरक्त-पुष्प गल माला, कण्ठनपर साजै ॥ जय अम्बे० ॥",
+          "केहरि वाहन राजत, खड्ग खपर धारी।\nसुर-नर-मुनि-जन सेवत, तिनके दुखहारी ॥ जय अम्बे० ॥",
+          "कानन कुण्डल शोभित, नासाग्रे मोती।\nकोटिक चंद्र दिवाकर सम राजत ज्योती ॥ जय अम्बे० ॥",
+          "शुम्भ निशुम्भ विदारे, महिषासुर-घाती।\nधूम्रविलोचन नैना निशिदिन मदमाती ॥ जय अम्बे० ॥",
+          "चण्ड मुण्ड संहारे, शोणितबीज हरे।\nमधु कैटभ दोउ मारे, सुर भयहीन करे ॥ जय अम्बे० ॥",
+          "ब्रह्माणी, रुद्राणी तुम कमलारानी।\nआगम-निगम-बखानी, तुम शिव पटरानी ॥ जय अम्बे० ॥",
+          "चौंसठ योगिनि गावत, नृत्य करत भैरूँ।\nबाजत ताल मृदंगा औ बाजत डमरू ॥ जय अम्बे० ॥",
+          "तुम ही जगकी माता, तुम ही हो भरता।\nभक्तनकी दुख हरता सुख सम्पति करता ॥ जय अम्बे० ॥",
+          "भुजा चार अति शोभित, वर-मुद्रा धारी।\nमनवाञ्छित फल पावत, सेवत नर-नारी ॥ जय अम्बे० ॥",
+          "कंचन थाल विराजत अगर कपुर बाती।\n(श्री) मालकेतुमें राजत कोटिरतन ज्योती ॥ जय अम्बे० ॥",
+          "(श्री) अम्बेजीकी आरति जो कोइ नर गावै।\nकहत शिवानंद स्वामी, सुख सम्पति पावै ॥ जय अम्बे० ॥"
+        ]
+      },
+      {
+        id: "durga_jagjanani_aarti",
+        title: "श्रीदुर्गाजी (जगजननी जय जय)",
+        category: "devi",
+        deity: "durga",
+        vandana: "",
+        stanzas: [
+          "जगजननी जय! जय! मा! जगजननी जय! जय!\nभयहारिणि, भवतारिणि, भवभामिनि जय जय ॥ टेक ॥",
+          "तू ही सत-चित-सुखमय शुद्ध ब्रह्मरूपा।\nसत्य सनातन सुन्दर पर-शिव सुर-भूपा ॥ जग० ॥",
+          "आदि अनादि अनामय अविचल अविनाशी।\nअमल अनन्त अगोचर अज आनँदराशी ॥ जग० ॥",
+          "अविकारी, अघहारी, अकल कलाधारी।\nकर्ता विधि, भर्ता हरि, हर सँहारकारी ॥ जग० ॥",
+          "तू विधि-वधू, रमा, तू उमा, महामाया।\nमूल प्रकृति, विद्या तू, तू जननी जाया ॥ जग० ॥",
+          "राम, कृष्ण तू, सीता, ब्रजरानी राधा।\nतू वाञ्छाकल्पद्रुम हारिणि सब बाधा ॥ जग० ॥",
+          "दश विद्या, नव दुर्गा नाना शस्त्रकरा।\nअष्टमातृका, योगिनि, नव-नव-रूप-धरा ॥ जग० ॥",
+          "हम अति दीन दुखी माँ! विपत-जाल घेरे।\nहैं कपूत अति कपटी, पर बालक तेरे ॥ जग० ॥",
+          "निज स्वभाववश जननी! दयादृष्टि कीजै।\nकरुणा कर करुणामयि! चरण-शरण दीजै ॥ जग० ॥"
+        ]
+      },
+      {
+        id: "surya_aarti",
+        title: "भगवान् सूर्य (जय कश्यप-नन्दन)",
+        category: "surya_ganga_granth",
+        deity: "surya",
+        vandana: "नमो नमस्तेऽस्तु सदा विभावसो सर्वात्मने सप्तहयाय भानवे।\nअनन्तशक्तिर्मणिभूषणेन वदस्व भक्तिं मम मुक्तिमव्ययाम्॥",
+        stanzas: [
+          "जय कश्यप-नन्दन, ॐ जय अदिति-नन्दन।\nत्रिभुवन-तिमिर-निकन्दन भक्त-हृदय-चन्दन ॥ टेक ॥",
+          "सप्त-अश्वरथ राजित एक चक्रधारी।\nदुखहारी, सुखकारी, मानस-मल-हारी ॥ जय० ॥",
+          "सुर-मुनि-भूसुर-वंदित, विमल विभवशाली।\nअघ-दल-दलन दिवाकर दिव्य किरण माली ॥ जय० ॥",
+          "सकल-सुकर्म-प्रसविता सविता शुभकारी।\nविश्व-विलोचन मोचन भव-बंधन भारी ॥ जय० ॥",
+          "कमल-समूह-विकासक, नाशक त्रय तापा।\nसेवत सहज हरत अति मनसिज-संतापा ॥ जय० ॥",
+          "नेत्र-व्याधि-हर सुरवर भू-पीड़ा-हारी।\nवृष्टि-विमोचन संतत परहित-व्रतधारी ॥ जय० ॥",
+          "सूर्यदेव करुणाकर अब करुणा कीजै।\nहर अज्ञान-मोह सब तत्त्वज्ञान दीजै ॥ जय० ॥"
+        ]
+      },
+      {
+        id: "hanuman_lala_aarti",
+        title: "श्रीहनुमान्ललाजी (आरती कीजै हनुमानललाकी)",
+        category: "ram_hanuman",
+        deity: "hanuman",
+        vandana: "अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम्।\nसकलगुणनिधानं वानराणामधीशं रघुपतिप्रियभक्तं वातजातं नमामि॥",
+        stanzas: [
+          "आरती कीजै हनुमानललाकी। दुष्टदलन रघुनाथ कलाकी ॥ टेक ॥",
+          "जाके बलसे गिरिवर काँपै। रोग दोष जाके निकट न झाँपै ॥",
+          "अंजनिपुत्र महा बलदाई। संतनके प्रभु सदा सहाई ॥",
+          "दे बीरा रघुनाथ पठाये। लंका जारि सीय सुधि लाये ॥",
+          "लंका-सो कोट समुद्र-सी खाई। जात पवनसुत बार न लाई ॥",
+          "लंका जारि असुर संहारे। सीतारामजीके काज सँवारे ॥",
+          "लक्ष्मण मूर्छित पड़े सकारे। आनि सजीवन प्रान उबारे ॥",
+          "पैठि पताल तोरि जम-कारे। अहिरावनकी भुजा उखारे ॥",
+          "बायें भुजा असुरदल मारे। दहिने भुजा संतजन तारे ॥",
+          "सुर नर मुनि आरती उतारे। जय जय जय हनुमान उचारे ॥",
+          "कंचन थार कपूर लौ छाई। आरति करत अंजना माई ॥",
+          "जो हनुमानजीकी आरति गावै। बसि बैकुंठ परम पद पावै ॥"
+        ]
+      },
+      {
+        id: "ganga_aarti",
+        title: "श्रीगङ्गाजी (जय गङ्गा मैया)",
+        category: "surya_ganga_granth",
+        deity: "ganga",
+        vandana: "पापापहारि दुरितारि तरङ्गधारि शैलप्रचारि गिरिराजगुहाविदारि।\nझङ्कारकारि हरिपादरजोऽपहारि गाङ्गं पुनातु सततं शुभकारि वारि॥",
+        stanzas: [
+          "जय गङ्गा मैया-माँ जय सुरसरि मैया।\nभव-वारिधि उद्धारिणि अतिहि सुदृढ़ नैया ॥",
+          "हरि-पद-पद्म-प्रसूता विमल वारिधारा।\nब्रह्मद्रव भागीरथि शुचि पुण्यागारा ॥",
+          "शंकर-जटा बिहारिणि हारिणि त्रय-तापा।\nसगर-पुत्र-गण-तारिणि, हरणि सकल पापा ॥",
+          "'गङ्गा-गङ्गा' जो जन उच्चारत मुखसों।\nदूर देशमें स्थित भी तुरत तरत सुखसों ॥",
+          "मृतकी अस्थि तनिक तुव जल-धारा पावै।\nसो जन पावन होकर परम धाम जावै ॥",
+          "तव तटबासी तरुवर, जल-थल-चरप्राणी।\nपक्षी-पशु-पतंग गति पावैं निर्वाणी ॥",
+          "मातु! दयामयि कीजै दीननपर दाया।\nप्रभु-पद-पद्म मिलाकर हरि लीजै माया ॥"
+        ]
+      },
+      {
+        id: "gomata_aarti",
+        title: "श्रीगोमाता (आरति श्रीगैया-मैयाकी)",
+        category: "surya_ganga_granth",
+        deity: "krishna",
+        vandana: "",
+        stanzas: [
+          "आरति श्रीगैया-मैयाकी। आरति-हरनि विश्वधैयाकी ॥ टेक ॥",
+          "अर्थकाम-सद्धर्म-प्रदायिनि, अविचल अमल मुक्तिपददायिनि।\nसुर-मानव सौभाग्यविधायिनि, प्यारी पूज्य नंद-छैयाकी ॥ आरति० ॥",
+          "अखिल विश्व प्रतिपालिनि माता, मधुर अमिय दुग्धान्न प्रदाता।\nरोग-शोक-संकट परित्राता, भवसागर हित दृढ़ नैयाकी ॥ आरति० ॥",
+          "आयु-ओज-आरोग्यविकाशिनि, दुःख-दैन्य-दारिद्र्य-विनाशिनि।\nसुषमा-सौख्य-समृद्धि-प्रकाशिनि, विमल विवेक-बुद्धि-दैयाकी ॥ आरति० ॥",
+          "सेवक हो, चाहे दुखदाई, सम पय-सुधा पियावति माई।\nशत्रु-मित्र सबको सुखदाई, स्नेह-स्वभाव-विश्व-जैयाकी ॥ आरति० ॥"
+        ]
+      },
+      {
+        id: "ramayan_aarti",
+        title: "श्रीरामायणजी (आरति श्रीरामायनजी की)",
+        category: "surya_ganga_granth",
+        deity: "ram",
+        vandana: "",
+        stanzas: [
+          "आरति श्रीरामायनजी की, कीरति कलित ललित सिय पी की ॥ टेक ॥",
+          "गावत ब्रह्मादिक मुनि नारद, बालमीक विग्यान-बिसारद।\nसुक सनकादि सेष अरु सारद, बरनि पवनसुत कीरति नीकी ॥ आरति० ॥",
+          "गावत बेद पुरान अष्टदस, छओ सास्त्र सब ग्रंथन को रस।\nमुनि जन धन संतन को सरबस, सार अंस संमत सबही की ॥ आरति० ॥",
+          "गावत संतत संभु भवानी अरु घटसंभव मुनि बिग्यानी।\nब्यास आदि कबिबर्ज बखानी, कागभुसुंडि गरुड के ही की ॥ आरति० ॥",
+          "कलिमल-हरनि बिषय रस फीकी, सुभग सिंगार मुक्ति जुबती की।\nदलन रोग भव मूरि अमी की, तात मात सब बिधि तुलसी की ॥ आरति० ॥"
+        ]
+      },
+      {
+        id: "gita_aarti",
+        title: "श्रीमद्भगवद्गीता (जय भगवद्गीते)",
+        category: "surya_ganga_granth",
+        deity: "krishna",
+        vandana: "",
+        stanzas: [
+          "जय भगवद्गीते, माँ जय भगवद्गीते।\nहरि-हिय-कमल-विहारिणि सुन्दर सुपुनीते ॥ टेक ॥",
+          "कर्म-सुमर्म-प्रकाशिनि कामासक्तिहरा।\nतत्त्व-ज्ञान-विकाशिनि विद्या ब्रह्म-परा ॥ जय० ॥",
+          "निश्चल-भक्ति-विधायिनिनिर्मल मलहारी।\nशरण-रहस्य-प्रदायिनि सब विधि सुखकारी ॥ जय० ॥",
+          "राग-द्वेष-विदारिणि कारिणि मोद सदा।\nभव-भय-हारिणि तारिणि परमानन्दप्रदा ॥ जय० ॥",
+          "आसुर-भाव-विनाशिनि नाशिनि तम-रजनी।\nदैवी-सद्गुण-दायिनि हरि-रसिका सजनी ॥ जय० ॥",
+          "समता त्याग-सिखावनि, हरिमुखकी बानी।\nसकल शास्त्रकी स्वामिनि, श्रुतियोंकी रानी ॥ जय० ॥",
+          "दया-सुधा-बरसावनि मातु! कृपा कीजै।\nहरि-पद-प्रेम दान कर अपनो कर लीजै ॥ जय० ॥"
+        ]
+      },
+      {
+        id: "saraswati_aarti",
+        title: "माँ सरस्वतीकी आरती (जय सरस्वती माता)",
+        category: "devi",
+        deity: "saraswati",
+        vandana: "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना।\nया ब्रह्माच्युतशङ्करप्रभृतिभिर्देवैः सदा वन्दिता\nसा मां पातु सरस्वती भगवती निःशेषजाड्यापहा॥",
+        stanzas: [
+          "जय सरस्वती माता, मैया जय सरस्वती माता।\nसद्गुण, वैभवशालिनि, त्रिभुवन विख्याता ॥ जय० ॥",
+          "चन्द्रवदनि, पद्मासिनि द्युति मङ्गलकारी।\nसोहे हंस-सवारी, अतुल तेजधारी ॥ जय० ॥",
+          "बायें कर में वीणा, दूजे कर माला।\nशीश मुकुट-मणि सोहे, गले मोतियन माला ॥ जय० ॥",
+          "देव शरण में आये, उनका उद्धार किया।\nपैठि मंथरा दासी, असुर-संहार किया ॥ जय० ॥",
+          "वेद-ज्ञान-प्रदायिनि, बुद्धि-प्रकाश करो।\nमोहाज्ञान तिमिर का सत्वर नाश करो ॥ जय० ॥",
+          "धूप-दीप-फल-मेवा—पूजा स्वीकार करो।\nज्ञान-चक्षु दे माता, सब गुण-ज्ञान भरो ॥ जय० ॥",
+          "माँ सरस्वती की आरती, जो कोई जन गावे।\nहितकारी, सुखकारी ज्ञान-भक्ति पावे ॥ जय० ॥"
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       5. GRANTH SANGRAH (COMPLETE HANUMAN CHALISA, DURGA CHALISA & SCRIPTURES)
+       ========================================================================= */
+    const GRANTH_CATEGORIES = [
+      { id: "hanuman_chalisa", label: "Hanuman Chalisa" },
+      { id: "durga_chalisa", label: "Durga Chalisa" },
+      { id: "bhagavad_gita", label: "Bhagavad Gita" },
+      { id: "sundarkand", label: "Sundarkand" },
+      { id: "ramcharitmanas", label: "Ramcharitmanas" },
+      { id: "durga_saptashati", label: "Durga Saptashati" }
+    ];
+
+    const DEFAULT_GRANTH = {
+      hanuman_chalisa: [
+        { num: "Doha 1", dev: "श्रीगुरु चरन सरोज रज निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु जो दायकु फल चारि॥", pron: "Shrī-gu-ru cha-ra-na sa-ro-ja ra-ja, ni-ja ma-nu mu-ku-ru su-dhā-ri.\nBa-ra-na-um Ra-ghu-ba-ra bi-ma-la ja-su, jo dā-ya-ku pha-la chā-ri.", meaning: "Cleansing the mirror of my mind with the dust of my Guru's lotus feet, I describe the pure glory of Shri Ram." },
+        { num: "Doha 2", dev: "बुद्धिहीन तनु जानिके सुमिरौं पवन-कुमार।\nबल बुधि बिद्या देहु मोहिं हरहु कलेस बिकार॥", pron: "Bud-dhi-hī-na ta-nu jā-ni-ke, su-mi-raum Pa-va-na-ku-mā-ra.\nBa-la bu-dhi bid-yā de-hu mo-him, ha-ra-hu ka-le-sa bi-kā-ra.", meaning: "Knowing myself to be lacking in wisdom, I remember Pavan-Kumar; grant me strength, intellect, and knowledge." },
+        { num: "Chaupai 1", dev: "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥", pron: "Ja-ya Ha-nu-mā-na gyā-na gu-na sā-ga-ra. Ja-ya Ka-pī-sa ti-hum lo-ka u-jā-ga-ra.", meaning: "Victory to Hanuman, ocean of wisdom and virtue, illuminator of the three worlds." },
+        { num: "Chaupai 2", dev: "राम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥", pron: "Rā-ma dū-ta a-tu-li-ta ba-la dhā-mā. An-ja-ni-pu-tra Pa-va-na-su-ta nā-mā.", meaning: "Messenger of Ram, abode of immeasurable strength, son of Anjani and the Wind God." },
+        { num: "Chaupai 3", dev: "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥", pron: "Ma-hā-bī-ra bi-kra-ma ba-ja-ran-gī. Ku-ma-ti ni-vā-ra su-ma-ti ke san-gī.", meaning: "Great hero with limbs as strong as thunderbolt, remover of evil thoughts and companion of wisdom." },
+        { num: "Chaupai 4", dev: "कंचन बरन बिराज सुबेसा। कानन कुण्डल कुंचित केसा॥", pron: "Kan-cha-na ba-ra-na bi-rā-ja su-be-sā. Kā-na-na kun-da-la kun-chi-ta ke-sā.", meaning: "Golden-hued, beautifully attired, with earrings and curly locks." },
+        { num: "Chaupai 5", dev: "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥", pron: "Hā-tha ba-jra au dhva-jā bi-rā-jai. Kān-dhe mūn-ja ja-ne-ū sā-jai.", meaning: "Holding the mace and banner, with the sacred thread across his shoulder." },
+        { num: "Chaupai 6", dev: "संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥", pron: "San-ka-ra su-va-na Ke-sa-rī-nan-da-na. Te-ja pra-tā-pa ma-hā ja-ga ban-da-na.", meaning: "Incarnation of Shiva and son of Kesari, revered across the universe for his radiance." },
+        { num: "Chaupai 7", dev: "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥", pron: "Bid-yā-vā-na gu-nī a-ti chā-tu-ra. Rā-ma kā-ja ka-ri-be ko ā-tu-ra.", meaning: "Learned, virtuous, and wise, ever eager to perform Lord Ram's work." },
+        { num: "Chaupai 8", dev: "प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥", pron: "Pra-bhu cha-ri-tra su-ni-be ko ra-si-yā. Rā-ma La-kha-na Sī-tā ma-na ba-si-yā.", meaning: "Delighting in listening to the Lord's glories, with Ram, Lakshman, and Sita dwelling in his heart." },
+        { num: "Chaupai 9", dev: "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥", pron: "Sūk-shma rū-pa dha-ri Si-ya-him di-khā-vā. Bi-ka-ta rū-pa dha-ri Lan-ka ja-rā-vā.", meaning: "Assuming a tiny form before Sita, and a mighty form to burn Lanka." },
+        { num: "Chaupai 10", dev: "भीम रूप धरि असुर सँहारे। रामचन्द्र के काज सँवारे॥", pron: "Bhī-ma rū-pa dha-ri a-su-ra san-hā-re. Rā-ma-chan-dra ke kā-ja san-vā-re.", meaning: "Assuming a colossal form, you slew demons and fulfilled Shri Ram's mission." },
+        { num: "Chaupai 11", dev: "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥", pron: "Lā-ya sa-jī-va-na La-kha-na ji-yā-ye. Shrī-Ra-ghu-bī-ra ha-ra-shi u-ra lā-ye.", meaning: "Bringing Sanjivani herb to revive Lakshman, Shri Ram embraced you with joy." },
+        { num: "Chaupai 12", dev: "रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥", pron: "Ra-ghu-pa-ti kīn-hī ba-hu-ta ba-ḍā-ī. Tu-ma ma-ma pri-ya Bha-ra-ta-hi sa-ma bhā-ī.", meaning: "Shri Ram praised you greatly, saying 'You are as dear to me as my brother Bharat.'" },
+        { num: "Chaupai 13", dev: "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कण्ठ लगावैं॥", pron: "Sa-ha-sa ba-da-na tum-ha-ro ja-sa gā-vaim. A-sa ka-hi Shrī-pa-ti kan-tha la-gā-vaim.", meaning: "'May the thousand-headed Shesha sing your glory,' said Shri Ram, embracing you." },
+        { num: "Chaupai 14", dev: "सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥", pron: "Sa-na-kā-di-ka Brah-mā-di mu-nī-sā. Nā-ra-da Sā-ra-da sa-hi-ta A-hī-sā.", meaning: "Sages Sanaka, Brahma, Narada, Saraswati, and Sheshnag praise you." },
+        { num: "Chaupai 15", dev: "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥", pron: "Ja-ma Ku-be-ra di-ga-pā-la ja-hām te. Ka-bi ko-bi-da ka-hi sa-ke ka-hām te.", meaning: "Yama, Kubera, the guardians of directions, poets and scholars cannot fully describe your glory." },
+        { num: "Chaupai 16", dev: "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥", pron: "Tu-ma u-pa-kā-ra Su-grī-va-him kīn-hā. Rā-ma mi-lā-ya rā-ja pa-da dīn-hā.", meaning: "You helped Sugriva by uniting him with Ram and restoring his kingdom." },
+        { num: "Chaupai 17", dev: "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥", pron: "Tum-ha-ro man-tra Bi-bhī-sha-na mā-nā. Lan-kes-va-ra bha-e sa-ba ja-ga jā-nā.", meaning: "Vibhishana heeded your counsel and became King of Lanka, as the whole world knows." },
+        { num: "Chaupai 18", dev: "जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥", pron: "Ju-ga sa-ha-sra jo-ja-na pa-ra bhā-nū. Līl-yo tā-hi ma-dhu-ra pha-la jā-nū.", meaning: "You leapt to swallow the Sun thousands of yojanas away, thinking it a sweet fruit." },
+        { num: "Chaupai 19", dev: "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥", pron: "Pra-bhu mu-dri-kā me-li mu-kha mā-hīm. Ja-la-dhi lān-ghi ga-ye a-cha-ra-ja nā-hīm.", meaning: "Carrying Shri Ram's ring in your mouth, it is no wonder you leapt across the ocean." },
+        { num: "Chaupai 20", dev: "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥", pron: "Dur-ga-ma kā-ja ja-ga-ta ke je-te. Su-ga-ma a-nu-gra-ha tum-ha-re te-te.", meaning: "All difficult tasks in the world become easy by your grace." },
+        { num: "Chaupai 21", dev: "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥", pron: "Rā-ma du-ā-re tu-ma ra-kha-vā-re. Ho-ta na āg-yā bi-nu pai-sā-re.", meaning: "You are the guardian at Shri Ram's door; none can enter without your permission." },
+        { num: "Chaupai 22", dev: "सब सुख लहै तुम्हारी सरना। तुम रच्छक काहू को डर ना॥", pron: "Sa-ba su-kha la-hai tum-hā-rī sa-ra-nā. Tu-ma rach-chha-ka kā-hū ko ḍa-ra nā.", meaning: "All happiness is found in your refuge; with you as protector, there is no fear." },
+        { num: "Chaupai 23", dev: "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥", pron: "Ā-pa-na te-ja sam-hā-ro ā-pai. Tī-nom lo-ka hān-ka tem kān-pai.", meaning: "Only you can restrain your own might; the three worlds tremble at your roar." },
+        { num: "Chaupai 24", dev: "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥", pron: "Bhū-ta pi-sā-cha ni-ka-ta na-him ā-vai. Ma-hā-bī-ra ja-ba nā-ma su-nā-vai.", meaning: "Negative spirits dare not come near when the name of Mahavir is chanted." },
+        { num: "Chaupai 25", dev: "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥", pron: "Nā-sai ro-ga ha-rai sa-ba pī-rā. Ja-pa-ta ni-ran-ta-ra Ha-nu-ma-ta bī-rā.", meaning: "All disease and pain vanish with constant remembrance of brave Hanuman." },
+        { num: "Chaupai 26", dev: "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥", pron: "San-ka-ta tem Ha-nu-mā-na chhu-ḍā-vai. Ma-na kra-ma ba-cha-na dhyā-na jo lā-vai.", meaning: "Hanuman frees from all crises those who meditate on him in thought, word, and deed." },
+        { num: "Chaupai 27", dev: "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥", pron: "Sa-ba pa-ra Rā-ma ta-pas-vī rā-jā. Ti-na ke kā-ja sa-ka-la tu-ma sā-jā.", meaning: "Shri Ram is the supreme ascetic king, and you accomplish all his works." },
+        { num: "Chaupai 28", dev: "और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥", pron: "Au-ra ma-no-ra-tha jo ko-ī lā-vai. So-i a-mi-ta jī-va-na pha-la pā-vai.", meaning: "Whoever brings any noble wish to you attains abundant fruit in life." },
+        { num: "Chaupai 29", dev: "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥", pron: "Chā-rom ju-ga pa-ra-tā-pa tum-hā-rā. Hai pa-ra-sid-dha ja-ga-ta u-ji-yā-rā.", meaning: "Your glory shines across all four ages, illuminating the entire world." },
+        { num: "Chaupai 30", dev: "साधु संत के तुम रखवारे। असुर निकन्दन राम दुलारे॥", pron: "Sā-dhu san-ta ke tu-ma ra-kha-vā-re. A-su-ra ni-kan-da-na Rā-ma du-lā-re.", meaning: "Protector of saints and sages, destroyer of evil, beloved of Shri Ram." },
+        { num: "Chaupai 31", dev: "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥", pron: "Ash-ta sid-dhi nau ni-dhi ke dā-tā. A-sa ba-ra dī-na Jā-na-kī mā-tā.", meaning: "Giver of the eight Siddhis and nine Nidhis, blessed by Mother Sita." },
+        { num: "Chaupai 32", dev: "राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥", pron: "Rā-ma ra-sā-ya-na tum-ha-re pā-sā. Sa-dā ra-ho Ra-ghu-pa-ti ke dā-sā.", meaning: "You hold the elixir of Ram's devotion and remain forever Shri Ram's servant." },
+        { num: "Chaupai 33", dev: "तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥", pron: "Tum-ha-re bha-ja-na Rā-ma ko pā-vai. Ja-na-ma ja-na-ma ke du-kha bi-sa-rā-vai.", meaning: "By singing your praises one attains Shri Ram and forgets sorrows of countless births." },
+        { num: "Chaupai 34", dev: "अन्त काल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥", pron: "An-ta kā-la Ra-ghu-ba-ra pu-ra jā-ī. Ja-hām jan-ma Ha-ri-bhak-ta ka-hā-ī.", meaning: "At the end of life one reaches Shri Ram's abode, or is born as a devotee of Hari." },
+        { num: "Chaupai 35", dev: "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥", pron: "Au-ra de-va-tā chit-ta na dha-ra-ī. Ha-nu-ma-ta se-i sar-ba su-kha ka-ra-ī.", meaning: "Serving Hanuman wholeheartedly brings all spiritual and worldly joy." },
+        { num: "Chaupai 36", dev: "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥", pron: "San-ka-ta ka-tai mi-tai sa-ba pī-rā. Jo su-mi-rai Ha-nu-ma-ta ba-la-bī-rā.", meaning: "All troubles are cut and pain erased for one who remembers mighty Hanuman." },
+        { num: "Chaupai 37", dev: "जै जै जै हनुमान गोसाईं। कृपा करहु गुरु देव की नाईं॥", pron: "Jai jai jai Ha-nu-mā-na go-sā-īm. Kṛ-pā ka-ra-hu gu-ru de-va kī nā-īm.", meaning: "Victory to Lord Hanuman! Shower your grace upon me like a supreme Guru." },
+        { num: "Chaupai 38", dev: "जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥", pron: "Jo sa-ta bā-ra pā-tha ka-ra ko-ī. Chhū-ta-hi ban-di ma-hā su-kha ho-ī.", meaning: "Whoever recites this hundred times is freed from bondage and attains great bliss." },
+        { num: "Chaupai 39", dev: "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥", pron: "Jo ya-ha pa-ḍhai Ha-nu-mā-na Chā-lī-sā. Ho-ya sid-dhi sā-khī Gau-rī-sā.", meaning: "Whoever reads this Hanuman Chalisa attains perfection; Lord Shiva is witness." },
+        { num: "Chaupai 40", dev: "तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय मँह डेरा॥", pron: "Tu-la-sī-dā-sa sa-dā Ha-ri che-rā. Kī-jai nā-tha hṛ-da-ya mam-ha ḍe-rā.", meaning: "Tulsidas is forever Hari's servant; O Lord, please make my heart your home." },
+        { num: "Closing Doha", dev: "पवनतनय संकट हरन मंगल मूरति रूप।\nराम लखन सीता सहित हृदय बसहु सुर भूप॥", pron: "Pa-va-na-ta-na-ya san-ka-ta ha-ra-na, man-ga-la mū-ra-ti rū-pa.\nRā-ma La-kha-na Sī-tā sa-hi-ta, hṛ-da-ya ba-sa-hu su-ra bhū-pa.", meaning: "O Son of Wind, remover of obstacles and embodiment of auspiciousness, dwell in my heart with Ram, Lakshman, and Sita." }
+      ],
+      durga_chalisa: [
+        { num: "1", dev: "नमो नमो दुर्गे सुख करनी। नमो नमो अम्बे दुःख हरनी॥", pron: "Na-mo na-mo Dur-ge su-kha ka-ra-nī. Na-mo na-mo Am-be duḥ-kha ha-ra-nī.", meaning: "Salutations to Maa Durga, giver of joy and remover of sorrow." },
+        { num: "2", dev: "निराकार है ज्योति तुम्हारी। तिहूँ लोक फैली उजियारी॥", pron: "Ni-rā-kā-ra hai jyo-ti tum-hā-rī. Ti-hūm lo-ka phai-lī u-ji-yā-rī.", meaning: "Your light is boundless and illuminates all three worlds." },
+        { num: "3", dev: "शशि ललाट मुख महाविशाला। नेत्र लाल भृकुटि विकराला॥", pron: "Sha-shi la-lā-ta mu-kha ma-hā-vi-shā-lā. Ne-tra lā-la bhṛ-ku-ti vi-ka-rā-lā.", meaning: "Crescent moon on your forehead, radiant face, and fierce protective gaze." },
+        { num: "4", dev: "रूप मातु को अधिक सुहावे। दरश करत जन अति सुख पावे॥", pron: "Rū-pa mā-tu ko a-dhi-ka su-hā-ve. Da-ra-sha ka-ra-ta ja-na a-ti su-kha pā-ve.", meaning: "Your form is supremely graceful; beholding you brings immense peace." },
+        { num: "5", dev: "तुम संसार शक्ति लय कीना। पालन हेतु अन्न धन दीना॥", pron: "Tu-ma san-sā-ra shak-ti la-ya kī-nā. Pā-la-na he-tu an-na dha-na dī-nā.", meaning: "You sustain the universe and bestow nourishment and prosperity." },
+        { num: "6", dev: "अन्नपूर्णा हुई जग पाला। तुम ही आदि सुन्दरी बाला॥", pron: "An-na-pūr-ṇā hu-ī ja-ga pā-lā. Tu-ma hī ā-di sun-da-rī bā-lā.", meaning: "As Annapurna you nourish the world; you are the primordial radiant Goddess." },
+        { num: "7", dev: "प्रलयकाल सब नाशन हारी। तुम गौरी शिवशंकर प्यारी॥", pron: "Pra-la-ya-kā-la sa-ba nā-sha-na hā-rī. Tu-ma Gau-rī Shi-va-shan-ka-ra pyā-rī.", meaning: "You dissolve the cosmos at time's end; you are Gauri, beloved of Lord Shiva." },
+        { num: "8", dev: "शिव योगी तुम्हरे गुण गावें। ब्रह्मा विष्णु तुम्हें नित ध्यावें॥", pron: "Shi-va yo-gī tum-ha-re gu-ṇa gā-vem. Brah-mā Vish-ṇu tum-hem ni-ta dhyā-vem.", meaning: "Shiva and yogis sing your praise; Brahma and Vishnu meditate on you daily." },
+        { num: "9", dev: "रूप सरस्वती को तुम धारा। दे सुबुद्धि ऋषि मुनिन उबारा॥", pron: "Rū-pa Sa-ra-sva-tī ko tu-ma dhā-rā. De su-bud-dhi ṛ-shi mu-ni-na u-bā-rā.", meaning: "Taking the form of Saraswati, you blessed sages with pure wisdom." },
+        { num: "10", dev: "धरा रूप नरसिंह को अम्बा। परगट भई फाड़कर खम्बा॥", pron: "Dha-rā rū-pa Na-ra-sin-ha ko Am-bā. Pa-ra-ga-ta bha-ī phā-ḍa-ka-ra kham-bā.", meaning: "As the power of Narasimha, you emerged from the pillar to protect Prahlada." },
+        { num: "11", dev: "रक्षा करि प्रह्लाद बचायो। हिरण्याक्ष को स्वर्ग पठायो॥", pron: "Rak-shā ka-ri Prah-lā-da ba-chā-yo. Hi-raṇ-yāk-sha ko svar-ga pa-ṭhā-yo.", meaning: "You saved Prahlada and liberated the demons from their pride." },
+        { num: "12", dev: "लक्ष्मी रूप धरो जग माहीं। श्री नारायण अंग समाहीं॥", pron: "Lak-shmī rū-pa dha-ro ja-ga mā-hīm. Shrī Nā-rā-ya-ṇa an-ga sa-mā-hīm.", meaning: "You manifest as Maa Lakshmi, eternally united with Lord Narayana." },
+        { num: "13", dev: "क्षीरसिन्धु में करत विलासा। दयासिन्धु दीजै मन आसा॥", pron: "Kshī-ra-sin-dhu mem ka-ra-ta vi-lā-sā. Da-yā-sin-dhu dī-jai ma-na ā-sā.", meaning: "Abiding in the ocean of milk, O ocean of mercy, fulfill my pure wishes." },
+        { num: "14", dev: "हिंगलाज में तुम्हीं भवानी। महिमा अमित न जात बखानी॥", pron: "Hin-ga-lā-ja mem tum-hīm Bha-vā-nī. Ma-hi-mā a-mi-ta na jā-ta ba-khā-nī.", meaning: "At Hinglaj you shine as Bhavani; your glory is beyond words." },
+        { num: "15", dev: "मातंगी धूमावति माता। भुवनेश्वरी बगला सुख दाता॥", pron: "Mā-tan-gī Dhū-mā-va-ti mā-tā. Bhu-va-ne-shva-rī Ba-ga-lā su-kha dā-tā.", meaning: "You are Matangi, Dhumavati, Bhuvaneshwari, and Bagalamukhi." },
+        { num: "16", dev: "श्री भैरव तारा जग तारिणि। छिन्न भाल भव दुःख निवारिणि॥", pron: "Shrī Bhai-ra-va Tā-rā ja-ga tā-ri-ṇi. Chhin-na bhā-la bha-va duḥ-kha ni-vā-ri-ṇi.", meaning: "You are Tara and Chhinnamasta, savior of the world from worldly sorrow." },
+        { num: "17", dev: "केहरि वाहन सोह भवानी। लांगुर वीर चलत अगवानी॥", pron: "Ke-ha-ri vā-ha-na so-ha Bha-vā-nī. Lān-gu-ra vī-ra cha-la-ta a-ga-vā-nī.", meaning: "Riding the lion, you shine brightly, with brave Hanuman leading the way." },
+        { num: "18", dev: "कर में खप्पर खड्ग विराजै। जाको देख काल डर भाजै॥", pron: "Ka-ra mem khap-pa-ra khaḍ-ga vi-rā-jai. Jā-ko de-kha kā-la ḍa-ra bhā-jai.", meaning: "Holding sword and bowl, seeing which even Time flees in awe." },
+        { num: "19", dev: "सोहै अस्त्र और त्रिशूला। जाते उठत शत्रु हिय शूला॥", pron: "So-hai a-stra au-ra tri-shū-lā. Jā-te u-ṭha-ta sha-tru hi-ya shū-lā.", meaning: "Adorned with weapons and trident that strike fear in evil hearts." },
+        { num: "20", dev: "नगरकोट में तुम्हीं विराजत। तिहुँलोक में डंका बाजत॥", pron: "Na-ga-ra-ko-ta mem tum-hīm vi-rā-ja-ta. Ti-hum-lo-ka mem ḍan-kā bā-ja-ta.", meaning: "You reside at Nagarkot; your victory resonates in all three worlds." },
+        { num: "21", dev: "शुम्भ निशुम्भ दानव तुम मारे। रक्तबीज शंखन संहारे॥", pron: "Shum-bha Ni-shum-bha dā-na-va tu-ma mā-re. Rak-ta-bī-ja shan-kha-na san-hā-re.", meaning: "You slew Shumbha, Nishumbha, and Raktabija." },
+        { num: "22", dev: "महिषासुर नृप अति अभिमानी। जेहि अघ भार मही अकुलानी॥", pron: "Ma-hi-shā-su-ra nṛ-pa a-ti a-bhi-mā-nī. Je-hi a-gha bhā-ra ma-hī a-ku-lā-nī.", meaning: "Mahishasura was arrogant and burdened the Earth with his sins." },
+        { num: "23", dev: "रूप कराल कालिका धारा। सेन सहित तुम तिहि संहारा॥", pron: "Rū-pa ka-rā-la Kā-li-kā dhā-rā. Se-na sa-hi-ta tu-ma ti-hi san-hā-rā.", meaning: "Assuming the fierce form of Kalika, you destroyed him and his army." },
+        { num: "24", dev: "परी गाढ़ सन्तन पर जब जब। भई सहाय मातु तुम तब तब॥", pron: "Pa-rī gā-ḍha san-ta-na pa-ra ja-ba ja-ba. Bha-ī sa-hā-ya mā-tu tu-ma ta-ba ta-ba.", meaning: "Whenever saints faced crisis, O Mother, you came to their aid." },
+        { num: "25", dev: "अमरपुरी अरु बासव लोका। तब महिमा सब रहें अशोका॥", pron: "A-ma-ra-pu-rī a-ru bā-sa-va lo-kā. Ta-ba ma-hi-mā sa-ba ra-hem a-sho-kā.", meaning: "By your grace, the heavenly realms remain free from sorrow." },
+        { num: "26", dev: "ज्वाला में है ज्योति तुम्हारी। तुम्हें सदा पूजें नर-नारी॥", pron: "Jvā-lā mem hai jyo-ti tum-hā-rī. Tum-hem sa-dā pū-jem na-ra-nā-rī.", meaning: "Your eternal flame burns at Jwala; devotees worship you forever." },
+        { num: "27", dev: "प्रेम भक्ति से जो यश गावें। दुःख दारिद्र निकट नहिं आवें॥", pron: "Pre-ma bhak-ti se jo ya-sha gā-vem. Duḥ-kha dā-ri-dra ni-ka-ta na-him ā-vem.", meaning: "Those who sing your praise with love never suffer poverty or grief." },
+        { num: "28", dev: "ध्यावे तुम्हें जो नर मन लाई। जन्म-मरण ताकौ छुटि जाई॥", pron: "Dhyā-ve tum-hem jo na-ra ma-na lā-ī. Jan-ma-ma-ra-ṇa tā-kau chhu-ti jā-ī.", meaning: "One who meditates on you with devotion is freed from the cycle of rebirth." },
+        { num: "29", dev: "जोगी सुर मुनि कहत पुकारी। योग न हो बिन शक्ति तुम्हारी॥", pron: "Jo-gī su-ra mu-ni ka-ha-ta pu-kā-rī. Yo-ga na ho bi-na shak-ti tum-hā-rī.", meaning: "Yogis, devas, and sages proclaim that no Yoga succeeds without your Shakti." },
+        { num: "30", dev: "शंकर आचारज तप कीनो। काम अरु क्रोध जीति सब लीनो॥", pron: "Shan-ka-ra ā-chā-ra-ja ta-pa kī-no. Kā-ma a-ru kro-dha jī-ti sa-ba lī-no.", meaning: "Adi Shankaracharya performed penance and conquered desire and anger." },
+        { num: "31", dev: "निशिदिन ध्यान धरो शंकर को। काहु काल नहिं सुमिरो तुमको॥", pron: "Ni-shi-di-na dhyā-na dha-ro Shan-ka-ra ko. Kā-hu kā-la na-him su-mi-ro tu-ma-ko.", meaning: "He meditated on Shiva day and night, momentarily forgetting your Shakti." },
+        { num: "32", dev: "शक्ति रूप का मरम न पायो। शक्ति गई तब मन पछितायो॥", pron: "Shak-ti rū-pa kā ma-ra-ma na pā-yo. Shak-ti ga-ī ta-ba ma-na pa-chhi-tā-yo.", meaning: "When his energy waned, he realized the supreme truth of Shakti." },
+        { num: "33", dev: "शरणागत हुई कीर्ति बखानी। जय जय जय जगदम्ब भवानी॥", pron: "Sha-ra-ṇā-ga-ta hu-ī kīr-ti ba-khā-nī. Ja-ya ja-ya ja-ya Ja-ga-dam-ba Bha-vā-nī.", meaning: "Surrendering to you, he sang 'Victory to Jagadamba Bhavani!'" },
+        { num: "34", dev: "भई प्रसन्न आदि जगदम्बा। दई शक्ति नहिं कीन विलम्बा॥", pron: "Bha-ī pra-san-na ā-di Ja-ga-dam-bā. Da-ī shak-ti na-him kī-na vi-lam-bā.", meaning: "Pleased, the primordial Mother instantly restored his strength." },
+        { num: "35", dev: "मोको मातु कष्ट अति घेरो। तुम बिन कौन हरै दुःख मेरो॥", pron: "Mo-ko mā-tu kaṣh-ṭa a-ti ghe-ro. Tu-ma bi-na kau-na ha-rai duḥ-kha me-ro.", meaning: "O Mother, troubles surround me; who besides you can remove my sorrow?" },
+        { num: "36", dev: "आशा तृष्णा निपट सतावें। रिपु मूरख मौही डरपावें॥", pron: "Ā-shā tṛṣh-ṇā ni-pa-ṭa sa-tā-vem. Ri-pu mū-ra-kha mau-hī ḍa-ra-pā-vem.", meaning: "Desires and fears trouble me; protect me from all inner and outer foes." },
+        { num: "37", dev: "शत्रु नाश कीजै महारानी। सुमिरौं इकचित तुम्हें भवानी॥", pron: "Sha-tru nā-sha kī-jai Ma-hā-rā-nī. Su-mi-raum i-ka-chi-ta tum-hem Bha-vā-nī.", meaning: "Destroy all negativity, O Queen; I remember you with single-minded devotion." },
+        { num: "38", dev: "करो कृपा हे मातु दयाला। ऋद्धि-सिद्धि दै करहु निहाला॥", pron: "Ka-ro kṛ-pā he mā-tu da-yā-lā. Ṛd-dhi-sid-dhi dai ka-ra-hu ni-hā-lā.", meaning: "Shower your grace, compassionate Mother, and bless me with prosperity." },
+        { num: "39", dev: "जब लगि जिऊँ दया फल पाऊँ। तुम्हरो यश मैं सदा सुनाऊँ॥", pron: "Ja-ba la-gi ji-ūm da-yā pha-la pā-ūm. Tum-ha-ro ya-sha maim sa-dā su-nā-ūm.", meaning: "As long as I live, may I receive your grace and sing your glories." },
+        { num: "40", dev: "दुर्गा चालीसा जो कोई गावै। सब सुख भोग परमपद पावै॥", pron: "Dur-gā Chā-lī-sā jo ko-ī gā-vai. Sa-ba su-kha bho-ga pa-ra-ma-pa-da pā-vai.", meaning: "Whoever sings this Durga Chalisa enjoys all blessings and attains liberation." },
+        { num: "Closing", dev: "देवीदास शरण निज जानी। करहु कृपा जगदम्ब भवानी॥", pron: "De-vī-dā-sa sha-ra-ṇa ni-ja jā-nī. Ka-ra-hu kṛ-pā Ja-ga-dam-ba Bha-vā-nī.", meaning: "Knowing Devidas to be in your refuge, O Jagadamba Bhavani, be gracious." }
+      ],
+      bhagavad_gita: [
+        { num: "2.47", dev: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥", pron: "Kar-maṇ-ye-vā-dhi-kā-ras-te mā pha-le-ṣhu ka-dā-cha-na.\nMā kar-ma-pha-la-he-tur-bhūr mā te san-go 'stva-kar-ma-ṇi.", meaning: "You have a right to action alone, never to its fruits; do not be attached to inaction." },
+        { num: "4.7", dev: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥", pron: "Ya-dā ya-dā hi dhar-mas-ya glā-nir bha-va-ti Bhā-ra-ta.\nAbh-yut-thā-nam a-dhar-mas-ya ta-dāt-mā-nam sṛ-jām-ya-ham.", meaning: "Whenever Dharma declines and Adharma rises, O Bharata, I manifest Myself." },
+        { num: "9.22", dev: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥", pron: "A-nan-yāsh chin-ta-yan-to mām ye ja-nāḥ par-yu-pā-sa-te.\nTe-ṣhām nit-yā-bhi-yuk-tā-nām yo-ga-kṣhe-mam va-hām-ya-ham.", meaning: "To those who worship Me with undivided devotion, I personally carry what they lack and preserve what they have." },
+        { num: "18.66", dev: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥", pron: "Sar-va-dhar-mān pa-ri-tyaj-ya mām e-kam sha-ra-ṇam vra-ja.\nA-ham tvām sar-va-pā-peb-hyo mok-ṣha-yiṣh-yā-mi mā shu-chaḥ.", meaning: "Surrender all anxieties unto Me alone; I shall liberate you from all sins, do not grieve." }
+      ],
+      sundarkand: [
+        { num: "Shloka 1", dev: "शान्तं शाश्वतमप्रमेयमनघं निर्वाणशान्तिप्रदं\nब्रह्माशम्भुफणीन्द्रसेव्यमनिशं वेदान्तवेद्यं विभुम्।", pron: "Shān-tam shāsh-va-tam a-pra-me-yam a-na-gham nir-vā-ṇa-shān-ti-pra-dam\nBrah-mā-sham-bhu-pha-ṇīn-dra-sev-yam a-ni-sham ve-dān-ta-ved-yam vi-bhum.", meaning: "I bow to Shri Ram, peaceful, eternal, immeasurable, sinless, and giver of supreme peace." },
+        { num: "Chaupai 1", dev: "जामवंत के बचन सुहाए। सुनि हनुमंत हृदय अति भाए॥", pron: "Jā-ma-van-ta ke ba-cha-na su-hā-e. Su-ni Ha-nu-man-ta hṛ-da-ya a-ti bhā-e.", meaning: "Hearing Jambavan's inspiring words, Hanuman's heart was filled with great joy." },
+        { num: "Doha 3", dev: "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥", pron: "Pra-bi-si na-ga-ra kī-je sa-ba kā-jā. Hṛ-da-yam rā-khi Ko-sa-la-pu-ra rā-jā.", meaning: "Enter the city and accomplish every task, keeping the King of Ayodhya (Shri Ram) in your heart." }
+      ],
+      ramcharitmanas: [
+        { num: "Balkand 1", dev: "वर्णानामर्थसंघानां रसानां छन्दसामपि।\nमङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥", pron: "Var-ṇā-nām ar-tha-san-ghā-nām ra-sā-nām chhan-da-sām a-pi.\nMan-ga-lā-nām cha kar-tā-rau van-de Vā-ṇī-Vi-nā-ya-kau.", meaning: "I bow to Goddess Saraswati and Lord Ganesha, creators of letters, meanings, poetry, and auspiciousness." },
+        { num: "Uttarkand", dev: "मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥", pron: "Man-ga-la bha-va-na a-man-ga-la hā-rī. Dra-va-hu su-Da-sa-ra-tha a-ji-ra bi-hā-rī.", meaning: "Abode of auspiciousness and remover of misfortune, O Shri Ram, be compassionate." }
+      ],
+      durga_saptashati: [
+        { num: "11.10", dev: "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।\nशरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥", pron: "Sar-va-man-ga-la-mān-gal-ye Shi-ve sar-vār-tha-sā-dhi-ke.\nSha-raṇ-ye Tryam-ba-ke Gau-ri Nā-rā-ya-ṇi na-mo 'stu te.", meaning: "O Auspiciousness of all auspiciousness, O Gauri, Narayani, salutations to You." },
+        { num: "5.14", dev: "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥", pron: "Yā De-vī sar-va-bhū-te-ṣhu shak-ti-rū-pe-ṇa san-sthi-tā.\nNa-mas-tas-yai na-mas-tas-yai na-mas-tas-yai na-mo na-maḥ.", meaning: "Salutations again and again to the Goddess who abides in all beings as Power (Shakti)." }
+      ]
+    };
+
+    /* =========================================================================
+       6. APPLICATION STATE & LOCALSTORAGE
+       ========================================================================= */
+    const STORAGE_KEY = "sanatan_mala_jaap_v2";
+    let state = {
+      theme: "light",
+      activeTab: "jaap",
+      jaapMode: "single", // 'single' | 'sanatan'
+      sanatanStep: 0,
+      sanatanTarget: 108,
+      sanatanDone: [false, false, false, false, false],
+      sanatanCompletions: 0,
+      activeMantraId: "ganesh",
+      currentBead: 0,
+      sessionMalas: 0,
+      hapticsEnabled: true,
+      soundEnabled: true,
+      customMantras: [],
+      customAartis: [],
+      customGranth: {},
+      deityPhotos: {},
+      sessions: [],
+      shalakaHistory: [],
+      granthCat: "hanuman_chalisa",
+      granthView: "table",
+      granthFont: 14,
+      aartiSubView: "list",
+      aartiCat: "all",
+      aartiViewMode: "card",
+      aartiFont: 15,
+      activeAartiId: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.sanatanDone) || state.sanatanDone.length !== 5) {
+            state.sanatanDone = [false, false, false, false, false];
+          }
+        }
+        const rawShalaka = localStorage.getItem("ram_shalaka_history");
+        if (rawShalaka) {
+          const parsedShalaka = JSON.parse(rawShalaka);
+          if (Array.isArray(parsedShalaka)) state.shalakaHistory = parsedShalaka;
+        }
+      } catch (e) { console.error("State load error:", e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem("ram_shalaka_history", JSON.stringify(state.shalakaHistory || []));
+      } catch (e) { showToast("Storage full — consider exporting backup."); }
+    }
+
+    function getAllMantras() { return [...DEFAULT_MANTRAS, ...(state.customMantras || [])]; }
+    function getAllAartis() { return [...DEFAULT_AARTIS, ...(state.customAartis || [])]; }
+    function getActiveMantra() {
+      const list = getAllMantras();
+      return list.find(m => m.id === state.activeMantraId) || list[0];
+    }
+
+    /* =========================================================================
+       7. WEB AUDIO API (BEAD CLICK, TEMPLE BELL, SHANKH)
+       ========================================================================= */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBeadClick() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.055);
+      } catch (e) {}
+    }
+
+    function playTempleBell(force = false) {
+      if (!state.soundEnabled && !force) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [528, 1056, 1584].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(idx === 0 ? 0.22 : 0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.8);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.85);
+        });
+      } catch (e) {}
+    }
+
+    function playShankhSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc.frequency.setValueAtTime(245, now);
+        osc.frequency.linearRampToValueAtTime(265, now + 0.4);
+        osc.frequency.setValueAtTime(262, now + 1.4);
+        osc.frequency.linearRampToValueAtTime(240, now + 2.0);
+        osc2.frequency.setValueAtTime(490, now);
+        osc2.frequency.linearRampToValueAtTime(530, now + 0.4);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(680, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.35);
+        gain.gain.setValueAtTime(0.16, now + 1.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
+        osc.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 2.15);
+        osc2.stop(now + 2.15);
+        showToast("🐚 शङ्खनाद");
+      } catch (e) {}
+    }
+
+    function ringAartiBell() {
+      playTempleBell(true);
+      if (state.hapticsEnabled && navigator.vibrate) {
+        try { navigator.vibrate(40); } catch (e) {}
+      }
+      showToast("🔔 घण्टी ध्वनि");
+    }
+
+    /* =========================================================================
+       8. CROSS-PLATFORM HAPTICS (iOS TAPTIC SWITCH + ANDROID VIBRATE)
+       ========================================================================= */
+    function triggerVibrate(pattern) {
+      if (!state.hapticsEnabled) return;
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        try { navigator.vibrate(pattern); } catch (e) {}
+      }
+    }
+
+    function syncIosHapticLabels() {
+      const tapBtn = document.getElementById("jaap-tap-btn");
+      const testBtn = document.getElementById("test-haptics-btn");
+      if (state.hapticsEnabled) {
+        if (tapBtn) tapBtn.setAttribute("for", "iosHapticSwitch");
+        if (testBtn) testBtn.setAttribute("for", "iosHapticSwitch");
+      } else {
+        if (tapBtn) tapBtn.removeAttribute("for");
+        if (testBtn) testBtn.removeAttribute("for");
+      }
+    }
+
+    function updateHapticsDiagnostics() {
+      const dot = document.getElementById("haptics-diag-dot");
+      const txt = document.getElementById("haptics-diag-text");
+      if (!dot || !txt) return;
+      const inIframe = window.self !== window.top;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const hasVibrate = typeof navigator.vibrate === "function";
+
+      if (!state.hapticsEnabled) {
+        dot.className = "mt-1 w-2 h-2 rounded-full bg-stone-400 shrink-0";
+        txt.textContent = "Haptics are currently OFF. Tap Haptics button above to enable.";
+      } else if (isIOS) {
+        dot.className = "mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+        txt.textContent = "iOS Safari Taptic Switch active — tap directly for native Taptic feedback.";
+      } else if (inIframe && hasVibrate) {
+        dot.className = "mt-1 w-2 h-2 rounded-full bg-amber-500 shrink-0";
+        txt.textContent = "Preview iframe detected (some browsers block vibration in iframes; open standalone for full Android haptics).";
+      } else if (hasVibrate) {
+        dot.className = "mt-1 w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+        txt.textContent = "Android Vibration API ready (30ms tap • quarter pulse • 108 completion).";
+      } else {
+        dot.className = "mt-1 w-2 h-2 rounded-full bg-amber-500 shrink-0";
+        txt.textContent = "Desktop browser detected — audio click active; mobile devices support haptics.";
+      }
+    }
+
+    function testHaptics() {
+      if (!state.hapticsEnabled) {
+        showToast("Turn Haptics ON first to test.");
+        return;
+      }
+      triggerVibrate([50, 40, 80]);
+      playBeadClick();
+      showToast("Haptic pulse sent!");
+    }
+
+    /* =========================================================================
+       9. MALA RING & JAAP LOGIC
+       ========================================================================= */
+    function buildMalaBeads() {
+      const group = document.getElementById("mala-beads-group");
+      if (!group) return;
+      const target = state.jaapMode === "sanatan" ? state.sanatanTarget : 108;
+      let html = "";
+      const cx = 150, cy = 150, r = 126;
+      const beadR = target <= 21 ? 6 : target <= 54 ? 4 : 2.6;
+      for (let i = 0; i < target; i++) {
+        const angle = ((i / target) * 2 * Math.PI) - (Math.PI / 2) + (Math.PI / target);
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        const isDone = i < state.currentBead;
+        const fill = isDone ? "#D84315" : "#C89B3C";
+        const opacity = isDone ? "1" : "0.35";
+        html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${beadR}" fill="${fill}" opacity="${opacity}" />`;
+      }
+      group.innerHTML = html;
+    }
+
+    function incrementBead() {
+      const target = state.jaapMode === "sanatan" ? state.sanatanTarget : 108;
+      state.currentBead += 1;
+
+      const tapBtn = document.getElementById("jaap-tap-btn");
+      if (tapBtn) {
+        tapBtn.classList.remove("animate-bead-tap");
+        void tapBtn.offsetWidth;
+        tapBtn.classList.add("animate-bead-tap");
+      }
+
+      if (state.currentBead >= target) {
+        // Mala / Target Completed!
+        triggerVibrate([100, 60, 100, 60, 180]);
+        playTempleBell();
+        if (tapBtn) {
+          tapBtn.classList.remove("animate-mala-complete");
+          void tapBtn.offsetWidth;
+          tapBtn.classList.add("animate-mala-complete");
+        }
+
+        const mantra = getActiveMantra();
+        logSession(mantra.title, target, target === 108 ? 1 : 0);
+        state.sessionMalas += 1;
+        state.currentBead = 0;
+
+        if (state.jaapMode === "sanatan") {
+          state.sanatanDone[state.sanatanStep] = true;
+          const allDone = state.sanatanDone.every(Boolean);
+          if (allDone) {
+            state.sanatanCompletions = (state.sanatanCompletions || 0) + 1;
+            showToast("🙏 Sanatan Jaap Sampoorna! (5/5)");
+          } else {
+            const nextIdx = state.sanatanDone.findIndex(d => !d);
+            if (nextIdx !== -1) {
+              state.sanatanStep = nextIdx;
+              state.activeMantraId = SANATAN_JAAP_IDS[nextIdx];
+              showToast(`Mantra completed! Advancing to #${nextIdx + 1}`);
+            }
+          }
+        } else {
+          showToast(`🙏 108 Mala Completed! (${mantra.title})`);
+        }
+      } else {
+        // Quarter check for 108
+        if (target === 108 && (state.currentBead === 27 || state.currentBead === 54 || state.currentBead === 81)) {
+          triggerVibrate([50, 50, 50]);
+          playBeadClick();
+        } else {
+          triggerVibrate(30);
+          playBeadClick();
+        }
+      }
+
+      saveState();
+      renderJaapUI();
+    }
+
+    function undoBead() {
+      if (state.currentBead > 0) {
+        state.currentBead -= 1;
+        saveState();
+        renderJaapUI();
+        showToast("Undid 1 bead");
+      }
+    }
+
+    function confirmResetMala() {
+      if (state.currentBead === 0) return;
+      openConfirm("Reset Current Counter?", "This will reset the current bead count back to 0 without logging.", () => {
+        state.currentBead = 0;
+        saveState();
+        renderJaapUI();
+        showToast("Counter reset to 0");
+      });
+    }
+
+    function savePartialSession() {
+      if (state.currentBead === 0) {
+        showToast("Count at least 1 bead to save.");
+        return;
+      }
+      const mantra = getActiveMantra();
+      logSession(mantra.title, state.currentBead, 0);
+      state.currentBead = 0;
+      saveState();
+      renderJaapUI();
+      showToast("Session saved to Sadhana Log!");
+    }
+
+    function setJaapMode(mode) {
+      state.jaapMode = mode;
+      state.currentBead = 0;
+      if (mode === "sanatan") {
+        state.activeMantraId = SANATAN_JAAP_IDS[state.sanatanStep] || SANATAN_JAAP_IDS[0];
+      }
+      saveState();
+      renderJaapUI();
+    }
+
+    function setSanatanTarget(num) {
+      state.sanatanTarget = num;
+      state.currentBead = 0;
+      saveState();
+      renderJaapUI();
+    }
+
+    function jumpSanatanStep(idx) {
+      state.sanatanStep = idx;
+      state.activeMantraId = SANATAN_JAAP_IDS[idx];
+      state.currentBead = 0;
+      saveState();
+      renderJaapUI();
+    }
+
+    function resetSanatanJaap() {
+      state.sanatanDone = [false, false, false, false, false];
+      state.sanatanStep = 0;
+      state.activeMantraId = SANATAN_JAAP_IDS[0];
+      state.currentBead = 0;
+      saveState();
+      renderJaapUI();
+      showToast("Fresh Sanatan Jaap started!");
+    }
+
+    function startSanatanJaapFromMantras() {
+      state.jaapMode = "sanatan";
+      state.activeMantraId = SANATAN_JAAP_IDS[state.sanatanStep] || SANATAN_JAAP_IDS[0];
+      saveState();
+      switchTab("jaap");
+      renderJaapUI();
+    }
+
+    function renderJaapUI() {
+      const mantra = getActiveMantra();
+      const deity = DEITY_META[mantra.deity] || DEITY_META.ganesha;
+      const target = state.jaapMode === "sanatan" ? state.sanatanTarget : 108;
+
+      // Mode buttons
+      const sBtn = document.getElementById("mode-single-btn");
+      const jBtn = document.getElementById("mode-sanatan-btn");
+      const tracker = document.getElementById("sanatan-tracker-panel");
+      if (state.jaapMode === "single") {
+        sBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-saffron-600 text-white shadow-sm";
+        jBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300 flex items-center justify-center gap-1.5";
+        tracker.classList.add("hidden");
+      } else {
+        jBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-saffron-600 text-white shadow-sm flex items-center justify-center gap-1.5";
+        sBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300";
+        tracker.classList.remove("hidden");
+        renderSanatanTracker();
+      }
+
+      // Deity Darshan
+      const visualEl = document.getElementById("deity-visual-container");
+      const resetPhotoBtn = document.getElementById("reset-photo-btn");
+      const customImg = state.deityPhotos[mantra.deity];
+      if (customImg) {
+        visualEl.innerHTML = `<img src="${customImg}" alt="${deity.name}" class="w-full h-full object-cover" />`;
+        resetPhotoBtn.classList.remove("hidden");
+      } else {
+        visualEl.innerHTML = deity.svg;
+        resetPhotoBtn.classList.add("hidden");
+      }
+
+      document.getElementById("active-mantra-title").textContent = mantra.title;
+      document.getElementById("active-deity-name").textContent = `Deity: ${deity.name}`;
+      document.getElementById("active-mantra-dev").textContent = mantra.dev;
+      document.getElementById("active-mantra-pron").textContent = mantra.pron;
+      document.getElementById("current-bead-count").textContent = state.currentBead;
+      document.getElementById("target-bead-label").textContent = `of ${target} Beads`;
+      document.getElementById("session-malas-display").textContent = state.sessionMalas;
+
+      const quarter = Math.min(4, Math.floor((state.currentBead / target) * 4) + 1);
+      document.getElementById("quarter-display").textContent = `${quarter} / 4`;
+
+      // Toggles
+      const hBtn = document.getElementById("haptics-toggle-btn");
+      hBtn.className = state.hapticsEnabled
+        ? "flex flex-col items-center justify-center py-2 px-1 rounded-xl border bg-saffron-50 dark:bg-saffron-700/25 text-saffron-700 dark:text-gold-400 border-saffron-500/35 transition active:scale-95"
+        : "flex flex-col items-center justify-center py-2 px-1 rounded-xl border bg-ivory-200/50 dark:bg-brahma-700 text-stone-400 border-transparent transition active:scale-95";
+      document.getElementById("haptics-label").textContent = state.hapticsEnabled ? "Haptics ON" : "Haptics OFF";
+
+      const sndBtn = document.getElementById("sound-toggle-btn");
+      sndBtn.className = state.soundEnabled
+        ? "flex flex-col items-center justify-center py-2 px-1 rounded-xl border bg-saffron-50 dark:bg-saffron-700/25 text-saffron-700 dark:text-gold-400 border-saffron-500/35 transition active:scale-95"
+        : "flex flex-col items-center justify-center py-2 px-1 rounded-xl border bg-ivory-200/50 dark:bg-brahma-700 text-stone-400 border-transparent transition active:scale-95";
+      document.getElementById("sound-label").textContent = state.soundEnabled ? "Sound ON" : "Sound OFF";
+
+      buildMalaBeads();
+      syncIosHapticLabels();
+      updateHapticsDiagnostics();
+      updateHeaderTodayBadge();
+    }
+
+    function renderSanatanTracker() {
+      const doneCount = state.sanatanDone.filter(Boolean).length;
+      document.getElementById("sanatan-progress-text").textContent = `Mantra ${state.sanatanStep + 1} of 5 • ${doneCount}/5 Completed`;
+      document.querySelectorAll(".sanatan-target-btn").forEach(btn => {
+        const val = parseInt(btn.dataset.target, 10);
+        btn.className = val === state.sanatanTarget
+          ? "sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold bg-saffron-600 text-white shadow-sm transition"
+          : "sanatan-target-btn px-2 py-0.5 rounded-lg text-[11px] font-bold text-stone-600 dark:text-stone-300 hover:bg-white/50 transition";
+      });
+
+      const names = ["गणेश", "शिव", "विष्णु", "दुर्गा", "सूर्य"];
+      const row = document.getElementById("sanatan-steps-row");
+      row.innerHTML = names.map((nm, idx) => {
+        const isDone = state.sanatanDone[idx];
+        const isActive = idx === state.sanatanStep;
+        let cls = "py-1.5 px-1 rounded-xl text-center text-[11px] font-dev font-bold border transition cursor-pointer ";
+        if (isDone) cls += "bg-emerald-600 text-white border-emerald-500";
+        else if (isActive) cls += "bg-saffron-600 text-white border-gold-400 shadow-sm";
+        else cls += "bg-ivory-100 dark:bg-brahma-700 text-stone-600 dark:text-stone-300 border-gold-500/20";
+        return `<button onclick="jumpSanatanStep(${idx})" class="${cls}">${isDone ? "✓ " : ""}${nm}</button>`;
+      }).join("");
+
+      const banner = document.getElementById("sanatan-complete-banner");
+      if (doneCount === 5) banner.classList.remove("hidden");
+      else banner.classList.add("hidden");
+    }
+
+    function toggleHaptics() {
+      state.hapticsEnabled = !state.hapticsEnabled;
+      saveState();
+      renderJaapUI();
+      if (state.hapticsEnabled) triggerVibrate(35);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderJaapUI();
+      if (state.soundEnabled) playBeadClick();
+    }
+
+    /* =========================================================================
+       10. DEITY PHOTO UPLOAD
+       ========================================================================= */
+    function triggerPhotoUpload() { document.getElementById("deity-photo-input").click(); }
+    function handleDeityPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const mantra = getActiveMantra();
+        state.deityPhotos[mantra.deity] = reader.result;
+        saveState();
+        renderJaapUI();
+        showToast("Deity photo saved locally!");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+    function resetDeityPhoto() {
+      const mantra = getActiveMantra();
+      delete state.deityPhotos[mantra.deity];
+      saveState();
+      renderJaapUI();
+      showToast("Restored sacred SVG emblem.");
+    }
+
+    /* =========================================================================
+       11. WEB SPEECH API (PRONUNCIATION)
+       ========================================================================= */
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis not supported on this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "hi-IN";
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+    function speakActiveMantra() { speakText(getActiveMantra().dev); }
+
+    /* =========================================================================
+       12. VEDIC MANTRAS TAB
+       ========================================================================= */
+    function renderMantrasList() {
+      const container = document.getElementById("mantras-list");
+      const list = getAllMantras();
+      container.innerHTML = list.map(m => {
+        const isActive = m.id === state.activeMantraId;
+        const deity = DEITY_META[m.deity] || DEITY_META.ganesha;
+        return `
+          <div class="rounded-2xl bg-ivory-50 dark:bg-brahma-800 border ${isActive ? 'border-saffron-600 ring-1 ring-saffron-500/40' : 'border-gold-500/25'} p-4 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-saffron-600 dark:text-gold-400">${deity.name}</span>
+                <h3 class="text-sm font-bold text-maroon-800 dark:text-ivory-50">${m.title}</h3>
+              </div>
+              <button onclick="speakText('${m.dev.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-ivory-200/70 dark:bg-brahma-700 text-maroon-800 dark:text-gold-400 text-xs font-semibold hover:bg-gold-500/20 transition">
+                🔊 Listen
+              </button>
+            </div>
+            <p class="font-dev text-base font-semibold text-maroon-900 dark:text-gold-400 leading-relaxed">${m.dev}</p>
+            <p class="text-xs text-stone-600 dark:text-stone-300 italic">${m.pron}</p>
+            ${m.meaning ? `<p class="text-xs text-stone-500 dark:text-stone-400">${m.meaning}</p>` : ''}
+            <div class="pt-1 flex justify-end">
+              <button onclick="selectMantraForJaap('${m.id}')" class="px-3.5 py-1.5 rounded-xl ${isActive ? 'bg-emerald-600 text-white' : 'bg-saffron-600 hover:bg-saffron-700 text-white'} text-xs font-semibold shadow-sm transition active:scale-95">
+                ${isActive ? '✓ Active in Jaap' : 'Select for Jaap →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectMantraForJaap(id) {
+      state.jaapMode = "single";
+      state.activeMantraId = id;
+      state.currentBead = 0;
+      saveState();
+      renderMantrasList();
+      renderJaapUI();
+      switchTab("jaap");
+      showToast("Mantra selected for 108-bead Jaap!");
+    }
+
+    function openMantraModal() { document.getElementById("mantra-modal").classList.remove("hidden"); }
+    function saveCustomMantra() {
+      const title = document.getElementById("cm-title").value.trim();
+      const deity = document.getElementById("cm-deity").value;
+      const dev = document.getElementById("cm-dev").value.trim();
+      const pron = document.getElementById("cm-pron").value.trim();
+      const meaning = document.getElementById("cm-meaning").value.trim();
+      if (!title || !dev) { showToast("Please enter Title and Devanagari text."); return; }
+      state.customMantras.push({ id: "cm_" + Date.now(), title, deity, dev, pron: pron || dev, meaning });
+      saveState();
+      closeModal("mantra-modal");
+      document.getElementById("cm-title").value = "";
+      document.getElementById("cm-dev").value = "";
+      document.getElementById("cm-pron").value = "";
+      document.getElementById("cm-meaning").value = "";
+      renderMantrasList();
+      showToast("Custom mantra added!");
+    }
+
+    /* =========================================================================
+       13. AARTI SANGRAH TAB (19 AARTIS + INTERACTIVE WORSHIP + VIDHI)
+       ========================================================================= */
+    function setAartiSubView(view) {
+      state.aartiSubView = view;
+      const lBtn = document.getElementById("aarti-sub-list-btn");
+      const vBtn = document.getElementById("aarti-sub-vidhi-btn");
+      const lView = document.getElementById("aarti-view-list");
+      const vView = document.getElementById("aarti-view-vidhi");
+      if (view === "list") {
+        lBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-saffron-600 text-white shadow-sm";
+        vBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300";
+        lView.classList.remove("hidden");
+        vView.classList.add("hidden");
+      } else {
+        vBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all bg-saffron-600 text-white shadow-sm";
+        lBtn.className = "py-2 px-3 rounded-xl text-xs font-bold transition-all text-stone-600 dark:text-stone-300";
+        vView.classList.remove("hidden");
+        lView.classList.add("hidden");
+      }
+    }
+
+    function renderAartiBrowser() {
+      const pills = document.getElementById("aarti-cat-pills");
+      pills.innerHTML = AARTI_CATEGORIES.map(c => `
+        <button onclick="selectAartiCat('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold font-dev transition ${state.aartiCat === c.id ? 'bg-saffron-600 text-white shadow-sm' : 'bg-ivory-50 dark:bg-brahma-800 text-stone-600 dark:text-stone-300 border border-gold-500/25'}">
+          ${c.label}
+        </button>
+      `).join("");
+
+      const q = (document.getElementById("aarti-search-input").value || "").toLowerCase().trim();
+      const all = getAllAartis();
+      const filtered = all.filter(a => {
+        const catOk = state.aartiCat === "all" || a.category === state.aartiCat;
+        const qOk = !q || a.title.toLowerCase().includes(q) || a.stanzas.join(" ").toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById("aarti-count-badge").textContent = `${filtered.length} Aartis`;
+      document.getElementById("aarti-sub-list-btn").textContent = `🪔 आरती संग्रह (${all.length})`;
+
+      const grid = document.getElementById("aarti-cards-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-stone-500">No matching Aartis found.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((a, i) => {
+        const deity = DEITY_META[a.deity] || DEITY_META.ganesha;
+        return `
+          <button onclick="openAartiReader('${a.id}')" class="text-left rounded-2xl bg-ivory-50 dark:bg-brahma-800 border border-gold-500/25 hover:border-saffron-500 p-3.5 shadow-sm transition active:scale-[0.98] flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-maroon-800 to-saffron-700 flex items-center justify-center shrink-0 p-1 shadow-inner">${deity.svg}</div>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-dev text-sm font-bold text-maroon-800 dark:text-gold-400 truncate">${a.title}</h3>
+              <p class="font-dev text-[11px] text-stone-500 dark:text-stone-400 truncate mt-0.5">${a.stanzas[0].split('\n')[0]}</p>
+              <span class="inline-block mt-1 text-[10px] font-semibold text-saffron-600 dark:text-gold-400">${a.stanzas.length} पद • पढ़ें →</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectAartiCat(catId) { state.aartiCat = catId; renderAartiBrowser(); }
+
+    function openAartiReader(id) {
+      state.activeAartiId = id;
+      document.getElementById("aarti-browser").classList.add("hidden");
+      document.getElementById("aarti-reader").classList.remove("hidden");
+      document.getElementById("aarti-thali-stage").classList.add("hidden");
+      document.getElementById("thali-btn-label").textContent = "आरती करें";
+      renderActiveAarti();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeAartiReader() {
+      state.activeAartiId = null;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("aarti-reader").classList.add("hidden");
+      document.getElementById("aarti-browser").classList.remove("hidden");
+    }
+
+    function renderActiveAarti() {
+      const aarti = getAllAartis().find(a => a.id === state.activeAartiId);
+      if (!aarti) return;
+      const deity = DEITY_META[aarti.deity] || DEITY_META.ganesha;
+      document.getElementById("reader-aarti-title").textContent = aarti.title;
+      document.getElementById("reader-deity-svg").innerHTML = deity.svg;
+      document.getElementById("stage-deity-center").innerHTML = deity.svg;
+
+      const vBox = document.getElementById("reader-vandana-box");
+      if (aarti.vandana && aarti.vandana.trim()) {
+        vBox.classList.remove("hidden");
+        document.getElementById("reader-vandana-text").textContent = aarti.vandana;
+      } else {
+        vBox.classList.add("hidden");
+      }
+
+      const cBtn = document.getElementById("aarti-mode-card-btn");
+      const tBtn = document.getElementById("aarti-mode-table-btn");
+      cBtn.className = state.aartiViewMode === "card" ? "px-2.5 py-1 rounded-lg bg-saffron-600 text-white transition" : "px-2.5 py-1 rounded-lg text-stone-600 dark:text-stone-300 transition";
+      tBtn.className = state.aartiViewMode === "table" ? "px-2.5 py-1 rounded-lg bg-saffron-600 text-white transition" : "px-2.5 py-1 rounded-lg text-stone-600 dark:text-stone-300 transition";
+
+      const body = document.getElementById("reader-aarti-body");
+      const fs = state.aartiFont;
+      if (state.aartiViewMode === "table") {
+        body.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-dev">
+              <thead class="bg-ivory-200/40 dark:bg-brahma-700/50 text-[11px] text-stone-500 dark:text-stone-400">
+                <tr><th class="px-3 py-2 w-12">पद</th><th class="px-3 py-2">आरती पाठ</th></tr>
+              </thead>
+              <tbody class="divide-y divide-gold-500/15">
+                ${aarti.stanzas.map((s, idx) => `
+                  <tr>
+                    <td class="px-3 py-3 align-top font-bold text-saffron-600 dark:text-gold-400 text-xs">${idx + 1}</td>
+                    <td class="px-3 py-3 whitespace-pre-line leading-relaxed text-stone-800 dark:text-ivory-50" style="font-size:${fs}px">${s}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        body.innerHTML = `<div class="p-4 space-y-3">` + aarti.stanzas.map((s, idx) => `
+          <div class="p-3.5 rounded-xl bg-ivory-100/70 dark:bg-brahma-700/50 border border-gold-500/15">
+            <span class="inline-block text-[10px] font-bold text-saffron-600 dark:text-gold-400 mb-1">पद ${idx + 1}</span>
+            <p class="font-dev whitespace-pre-line leading-relaxed text-stone-800 dark:text-ivory-50" style="font-size:${fs}px">${s}</p>
+          </div>
+        `).join("") + `</div>`;
+      }
+    }
+
+    function setAartiViewMode(m) { state.aartiViewMode = m; renderActiveAarti(); }
+    function adjustAartiFont(d) { state.aartiFont = Math.max(12, Math.min(26, state.aartiFont + d)); renderActiveAarti(); }
+    function toggleAartiThali() {
+      const stage = document.getElementById("aarti-thali-stage");
+      const lbl = document.getElementById("thali-btn-label");
+      if (stage.classList.contains("hidden")) {
+        stage.classList.remove("hidden");
+        lbl.textContent = "बन्द करें";
+        playTempleBell(true);
+      } else {
+        stage.classList.add("hidden");
+        lbl.textContent = "आरती करें";
+      }
+    }
+    function speakActiveAarti() {
+      const aarti = getAllAartis().find(a => a.id === state.activeAartiId);
+      if (aarti) speakText((aarti.vandana ? aarti.vandana + " " : "") + aarti.stanzas.join(" "));
+    }
+
+    // Manual drag on Thali Stage
+    (function setupThaliDrag() {
+      const stage = document.getElementById("aarti-thali-stage");
+      const orbiter = document.getElementById("aarti-thali-orbiter");
+      if (!stage || !orbiter) return;
+      let dragging = false;
+      const move = (clientX, clientY) => {
+        const rect = stage.getBoundingClientRect();
+        const x = clientX - rect.left - rect.width / 2;
+        const y = clientY - rect.top - rect.height / 2;
+        orbiter.classList.remove("animate-aarti-orbit");
+        orbiter.style.transform = `translate(${x}px, ${y}px)`;
+      };
+      stage.addEventListener("pointerdown", e => { dragging = true; move(e.clientX, e.clientY); });
+      stage.addEventListener("pointermove", e => { if (dragging) move(e.clientX, e.clientY); });
+      stage.addEventListener("pointerup", () => { dragging = false; orbiter.style.transform = ""; orbiter.classList.add("animate-aarti-orbit"); });
+    })();
+
+    function openAartiModal() { document.getElementById("aarti-modal").classList.remove("hidden"); }
+    function saveCustomAarti() {
+      const title = document.getElementById("ca-title").value.trim();
+      const category = document.getElementById("ca-cat").value;
+      const deity = document.getElementById("ca-deity").value;
+      const vandana = document.getElementById("ca-vandana").value.trim();
+      const rawStanzas = document.getElementById("ca-stanzas").value.trim();
+      if (!title || !rawStanzas) { showToast("Please enter Aarti title and stanzas."); return; }
+      const stanzas = rawStanzas.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      state.customAartis.push({ id: "ca_" + Date.now(), title, category, deity, vandana, stanzas });
+      saveState();
+      closeModal("aarti-modal");
+      document.getElementById("ca-title").value = "";
+      document.getElementById("ca-vandana").value = "";
+      document.getElementById("ca-stanzas").value = "";
+      renderAartiBrowser();
+      showToast("Custom Aarti saved!");
+    }
+
+    /* =========================================================================
+       13B. श्री राम शलाका प्रश्नावली (RAM SHALAKA PRASHNAVALI)
+       ========================================================================= */
+    const RAM_SHALAKA_CHAUPAIS = [
+      {
+        chaupai: "सुनु सिय सत्य असीस हमारी। पूजिहि मन कामना तुम्हारी॥",
+        kand: "बालकाण्ड",
+        verdict: "अति शुभ (निश्चित सफलता)",
+        type: "shubh",
+        meaningHi: "आपकी मनोकामना अवश्य पूर्ण होगी। भगवान श्रीराम की कृपा से कार्य में पूर्ण सफलता प्राप्त होगी।",
+        meaningEn: "Highly Auspicious — Your heartfelt wish will be fulfilled and your endeavor will succeed.",
+        cells: ['सु','नु','सि','य','स','त','य','अ','सी','स','ह','मा','री','पू','जि','हि','म','न','का','म','ना','तु','म','हा','री']
+      },
+      {
+        chaupai: "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",
+        kand: "सुन्दरकाण्ड",
+        verdict: "शुभ (सफलता मिलेगी)",
+        type: "shubh",
+        meaningHi: "भगवान श्रीराम का स्मरण करके कार्य आरम्भ करें। सभी बाधाएँ दूर होंगी और कार्य सिद्ध होगा।",
+        meaningEn: "Auspicious — Begin the task keeping Lord Shri Ram in your heart; success is assured.",
+        cells: ['प','बि','सि','न','ग','र','की','जि','य','स','ब','का','जा','हृ','द','य','रा','खि','को','स','ल','पु','र','रा','जा']
+      },
+      {
+        chaupai: "उघरहिं बिमल बिलोचन ही के। मिटहिं दोष दुख भव रजनी के॥",
+        kand: "बालकाण्ड",
+        verdict: "शुभ (कष्ट व भ्रम दूर होंगे)",
+        type: "shubh",
+        meaningHi: "कार्य उत्तम है। मन के संशय, दोष और कष्ट दूर होंगे तथा उचित मार्ग प्रशस्त होगा।",
+        meaningEn: "Auspicious — Clarity will dawn, doubts and troubles will fade away, and the work will succeed.",
+        cells: ['उ','घ','र','हिं','बि','म','ल','बि','लो','च','न','ही','के','मि','ट','हिं','दो','ष','दु','ख','भ','व','र','ज','नीके']
+      },
+      {
+        chaupai: "होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥",
+        kand: "बालकाण्ड",
+        verdict: "मध्यम / संदेह (ईश्वर इच्छा पर छोड़ें)",
+        type: "madhyam",
+        meaningHi: "कार्य की सिद्धि में संदेह है। व्यर्थ तर्क-वितर्क छोड़कर परिणाम भगवान श्रीराम की इच्छा पर छोड़ना श्रेयस्कर है।",
+        meaningEn: "Uncertain — Outcome is doubtful; avoid overthinking and surrender the result to Lord Ram's will.",
+        cells: ['हो','इ','हि','सो','इ','जो','रा','म','र','चि','रा','खा','।','को','क','रि','त','र','क','ब','ढ़ा','व','इ','सा','खा']
+      },
+      {
+        chaupai: "मुद मंगलमय संत समाजू। जो जग जंगम तीरथराजू॥",
+        kand: "बालकाण्ड",
+        verdict: "अति शुभ (उत्तम फल)",
+        type: "shubh",
+        meaningHi: "प्रश्न अति उत्तम है। सज्जनों के सहयोग और शुभ कर्म से कार्य अवश्य पूर्ण होगा।",
+        meaningEn: "Highly Auspicious — Very favorable; good company and righteous effort will bring success.",
+        cells: ['मु','द','मं','ग','ल','म','य','सं','त','स','मा','जू','।','जो','ज','ग','जं','ग','म','ती','र','थ','रा','जू','॥']
+      },
+      {
+        chaupai: "गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥",
+        kand: "सुन्दरकाण्ड",
+        verdict: "अति शुभ (प्रतिकूल भी अनुकूल होगा)",
+        type: "shubh",
+        meaningHi: "कार्य अवश्य सिद्ध होगा। विपरीत परिस्थितियाँ भी अनुकूल बन जाएँगी और शत्रु भी मित्रवत् व्यवहार करेंगे।",
+        meaningEn: "Highly Auspicious — Even obstacles and adversaries will turn favorable; great success ahead.",
+        cells: ['ग','र','ल','सु','धा','रि','पु','क','र','हिं','मि','ता','ई','गो','प','द','सिं','धु','अ','न','ल','सि','त','ला','ई']
+      },
+      {
+        chaupai: "बरुन कुबेर सुरेस समीरा। रन सन्मुख धरि काहुँ न धीरा॥",
+        kand: "लंकाकाण्ड",
+        verdict: "अशुभ / बाधा (प्रतीक्षा करें)",
+        type: "ashubh",
+        meaningHi: "इस समय कार्य में सफलता मिलने में संदेह और बाधा है। धैर्य रखें या उचित समय की प्रतीक्षा करें।",
+        meaningEn: "Challenging — Success is unlikely right now; exercise caution and wait for a better time.",
+        cells: ['ब','रु','न','कु','बे','र','सु','रे','स','स','मी','रा','र','न','सं','मु','ख','ध','रि','का','हुँ','न','धी','रा','॥']
+      },
+      {
+        chaupai: "सुफल मनोरथ होहुँ तुम्हारे। रामु लखनु सुनि भए सुखारे॥",
+        kand: "बालकाण्ड",
+        verdict: "अति शुभ (मनोरथ पूर्ण होगा)",
+        type: "shubh",
+        meaningHi: "प्रश्न बहुत ही उत्तम है। आपका मनोरथ निश्चित रूप से सफल होगा और प्रसन्नता मिलेगी।",
+        meaningEn: "Highly Auspicious — Your desires will bear fruit and bring joy.",
+        cells: ['सु','फ','ल','म','नो','र','थ','हो','हुँ','तु','म','हा','रे','रा','मु','ल','ख','नु','सु','नि','भ','ए','सु','खा','रे']
+      },
+      {
+        chaupai: "बिधि बस सुजन कुसंगत परहीं। फनि मनि सम निज गुन अनुसरहीं॥",
+        kand: "बालकाण्ड",
+        verdict: "अशुभ / सावधानी आवश्यक",
+        type: "ashubh",
+        meaningHi: "कुसंगति या विपरीत परिस्थिति के कारण कार्य में बाधा आ सकती है। सतर्क रहें और अपने सिद्धांतों पर अडिग रहें।",
+        meaningEn: "Caution Advised — Unfavorable influences may hinder progress; stay principled and careful.",
+        cells: ['बि','धि','ब','स','सु','ज','न','कुसं','ग','त','प','र','हीं','फनि','म','नि','स','म','नि','ज','गु','न','अनु','स','रहीं']
+      }
+    ];
+
+    let shalakaAnimTimers = [];
+    let lastShalakaResult = null;
+
+    function buildShalakaGridData() {
+      const grid = new Array(225).fill("");
+      for (let c = 0; c < 9; c++) {
+        const cells = RAM_SHALAKA_CHAUPAIS[c].cells;
+        for (let s = 0; s < 25; s++) {
+          grid[c + s * 9] = cells[s];
+        }
+      }
+      return grid;
+    }
+
+    function renderShalakaGrid() {
+      const container = document.getElementById("shalaka-grid");
+      if (!container) return;
+      const gridData = buildShalakaGridData();
+      container.innerHTML = gridData.map((syllable, idx) => `
+        <button id="shalaka-cell-${idx}" onclick="selectShalakaCell(${idx})"
+          class="shalaka-cell bg-ivory-200/70 dark:bg-brahma-700 text-maroon-900 dark:text-ivory-50 border border-gold-500/30 hover:bg-saffron-100 dark:hover:bg-saffron-700/40"
+          aria-label="Cell ${idx + 1}: ${syllable}">${syllable}</button>
+      `).join("");
+    }
+
+    function clearShalakaHighlights() {
+      shalakaAnimTimers.forEach(t => clearTimeout(t));
+      shalakaAnimTimers = [];
+      for (let i = 0; i < 225; i++) {
+        const el = document.getElementById(`shalaka-cell-${i}`);
+        if (el) el.classList.remove("shalaka-cell-origin", "shalaka-cell-path");
+      }
+    }
+
+    function selectShalakaCell(idx) {
+      clearShalakaHighlights();
+      triggerVibrate([40, 40, 60]);
+      playTempleBell();
+
+      const chaupaiIdx = idx % 9;
+      const data = RAM_SHALAKA_CHAUPAIS[chaupaiIdx];
+      const originEl = document.getElementById(`shalaka-cell-${idx}`);
+      if (originEl) originEl.classList.add("shalaka-cell-origin");
+
+      // Animate every 9th cell (all 25 cells of that Chaupai)
+      for (let step = 1; step < 25; step++) {
+        const targetIdx = (idx + step * 9) % 225;
+        const timer = setTimeout(() => {
+          const el = document.getElementById(`shalaka-cell-${targetIdx}`);
+          if (el) el.classList.add("shalaka-cell-path");
+        }, step * 35);
+        shalakaAnimTimers.push(timer);
+      }
+
+      const question = (document.getElementById("shalaka-question-input").value || "").trim();
+      lastShalakaResult = { cellNum: idx + 1, chaupaiIdx, data, question };
+
+      // Populate Divine Result Card
+      const badge = document.getElementById("shalaka-verdict-badge");
+      if (data.type === "shubh") {
+        badge.className = "px-3 py-1 rounded-full text-xs font-dev font-bold shadow-sm bg-emerald-600 text-white";
+      } else if (data.type === "madhyam") {
+        badge.className = "px-3 py-1 rounded-full text-xs font-dev font-bold shadow-sm bg-amber-500 text-maroon-900";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-dev font-bold shadow-sm bg-red-700 text-white";
+      }
+      badge.textContent = data.verdict;
+      document.getElementById("shalaka-meta-info").textContent = `कोष्ठक #${idx + 1} • ${data.kand}`;
+
+      const qBox = document.getElementById("shalaka-asked-q-box");
+      if (question) {
+        qBox.classList.remove("hidden");
+        document.getElementById("shalaka-asked-q-text").textContent = question;
+      } else {
+        qBox.classList.add("hidden");
+      }
+
+      document.getElementById("shalaka-chaupai-text").textContent = data.chaupai;
+      document.getElementById("shalaka-meaning-hi").textContent = data.meaningHi;
+      document.getElementById("shalaka-meaning-en").textContent = data.meaningEn;
+
+      const card = document.getElementById("shalaka-result-card");
+      card.classList.remove("hidden");
+
+      // Save to localStorage history
+      if (!Array.isArray(state.shalakaHistory)) state.shalakaHistory = [];
+      state.shalakaHistory.unshift({
+        id: Date.now(),
+        timestamp: new Date().toLocaleString(),
+        cellNum: idx + 1,
+        question,
+        chaupai: data.chaupai,
+        kand: data.kand,
+        verdict: data.verdict,
+        type: data.type
+      });
+      if (state.shalakaHistory.length > 50) state.shalakaHistory.length = 50;
+      saveState();
+      renderShalakaHistory();
+
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 350);
+    }
+
+    function pickRandomShalakaCell() {
+      const randomIdx = Math.floor(Math.random() * 225);
+      selectShalakaCell(randomIdx);
+    }
+
+    function resetShalakaGrid() {
+      clearShalakaHighlights();
+      lastShalakaResult = null;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("shalaka-result-card").classList.add("hidden");
+      document.getElementById("shalaka-question-input").value = "";
+      showToast("चक्र रीसेट — नया प्रश्न पूछें।");
+    }
+
+    function speakShalakaResult() {
+      if (!lastShalakaResult) return;
+      const d = lastShalakaResult.data;
+      speakText(`${d.chaupai} ${d.verdict}। ${d.meaningHi}`);
+    }
+
+    function toggleShalakaVidhi() {
+      const body = document.getElementById("shalaka-vidhi-body");
+      const chev = document.getElementById("shalaka-vidhi-chevron");
+      const isHidden = body.classList.toggle("hidden");
+      chev.textContent = isHidden ? "▼" : "▲";
+    }
+
+    function toggleShalakaRefTable() {
+      const body = document.getElementById("shalaka-ref-body");
+      const chev = document.getElementById("shalaka-ref-chevron");
+      const isHidden = body.classList.toggle("hidden");
+      chev.textContent = isHidden ? "▼" : "▲";
+    }
+
+    function renderShalakaRefTable() {
+      const tbody = document.getElementById("shalaka-ref-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = RAM_SHALAKA_CHAUPAIS.map((c, i) => {
+        const badgeCls = c.type === "shubh"
+          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+          : c.type === "madhyam"
+          ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+          : "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300";
+        return `
+          <tr>
+            <td class="px-3 py-2.5 align-top font-bold text-saffron-600 dark:text-gold-400">${i + 1}</td>
+            <td class="px-3 py-2.5 align-top">
+              <p class="font-semibold text-maroon-900 dark:text-ivory-50">${c.chaupai}</p>
+              <span class="text-[10px] text-stone-500 dark:text-stone-400">(${c.kand})</span>
+            </td>
+            <td class="px-3 py-2.5 align-top"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${c.verdict}</span></td>
+            <td class="px-3 py-2.5 align-top text-stone-600 dark:text-stone-300">${c.meaningHi}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderShalakaHistory() {
+      const list = document.getElementById("shalaka-history-list");
+      if (!list) return;
+      const items = state.shalakaHistory || [];
+      if (items.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-stone-400 font-dev">अभी कोई प्रश्न दर्ज नहीं है।</div>`;
+        return;
+      }
+      list.innerHTML = items.map(item => {
+        const badgeCls = item.type === "shubh"
+          ? "bg-emerald-600 text-white"
+          : item.type === "madhyam"
+          ? "bg-amber-500 text-maroon-900"
+          : "bg-red-700 text-white";
+        return `
+          <div class="p-3.5 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="text-[10px] text-stone-500 dark:text-stone-400">${item.timestamp} • कोष्ठक #${item.cellNum} (${item.kand})</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-dev font-bold ${badgeCls}">${item.verdict}</span>
+            </div>
+            ${item.question ? `<p class="text-xs font-dev font-semibold text-stone-700 dark:text-stone-200">प्रश्न: ${item.question}</p>` : ''}
+            <p class="text-xs sm:text-sm font-dev font-bold text-maroon-800 dark:text-gold-400">${item.chaupai}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function confirmClearShalakaHistory() {
+      if (!state.shalakaHistory || state.shalakaHistory.length === 0) return;
+      openConfirm("Clear Ram Shalaka History?", "This will remove all saved Ram Shalaka consultations from this device.", () => {
+        state.shalakaHistory = [];
+        saveState();
+        renderShalakaHistory();
+        showToast("Ram Shalaka history cleared.");
+      });
+    }
+
+    /* =========================================================================
+       14. GRANTH SANGRAH TAB
+       ========================================================================= */
+    function getGranthRows(catId) {
+      const base = DEFAULT_GRANTH[catId] || [];
+      const extra = (state.customGranth && state.customGranth[catId]) || [];
+      return [...base, ...extra];
+    }
+
+    function renderGranthPills() {
+      const el = document.getElementById("granth-category-pills");
+      el.innerHTML = GRANTH_CATEGORIES.map(c => `
+        <button onclick="selectGranthCat('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.granthCat === c.id ? 'bg-saffron-600 text-white shadow-sm' : 'bg-ivory-50 dark:bg-brahma-800 text-stone-600 dark:text-stone-300 border border-gold-500/25'}">
+          ${c.label}
+        </button>
+      `).join("");
+    }
+
+    function selectGranthCat(id) { state.granthCat = id; renderGranthPills(); renderGranthContent(); }
+    function setGranthView(v) { state.granthView = v; renderGranthContent(); }
+    function adjustGranthFont(d) { state.granthFont = Math.max(12, Math.min(24, state.granthFont + d)); renderGranthContent(); }
+
+    function renderGranthContent() {
+      const tBtn = document.getElementById("view-table-btn");
+      const cBtn = document.getElementById("view-card-btn");
+      tBtn.className = state.granthView === "table" ? "px-2.5 py-1 rounded-lg bg-saffron-600 text-white transition" : "px-2.5 py-1 rounded-lg text-stone-600 dark:text-stone-300 transition";
+      cBtn.className = state.granthView === "card" ? "px-2.5 py-1 rounded-lg bg-saffron-600 text-white transition" : "px-2.5 py-1 rounded-lg text-stone-600 dark:text-stone-300 transition";
+
+      const showPron = document.getElementById("col-toggle-pron").checked;
+      const showMean = document.getElementById("col-toggle-meaning").checked;
+      const q = (document.getElementById("granth-search-input").value || "").toLowerCase().trim();
+
+      const rows = getGranthRows(state.granthCat).filter(r =>
+        !q || r.num.toLowerCase().includes(q) || r.dev.toLowerCase().includes(q) ||
+        (r.pron || "").toLowerCase().includes(q) || (r.meaning || "").toLowerCase().includes(q)
+      );
+      document.getElementById("granth-row-count").textContent = `${rows.length} verses`;
+
+      const container = document.getElementById("granth-content-container");
+      const fs = state.granthFont;
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-stone-500">No matching verses found.</div>`;
+        return;
+      }
+
+      if (state.granthView === "table") {
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-ivory-200/40 dark:bg-brahma-700/50 text-stone-500 dark:text-stone-400 uppercase text-[10px]">
+                <tr>
+                  <th class="px-3 py-2.5">#</th>
+                  <th class="px-3 py-2.5">Devanagari</th>
+                  ${showPron ? '<th class="px-3 py-2.5">Pronunciation</th>' : ''}
+                  ${showMean ? '<th class="px-3 py-2.5">Meaning</th>' : ''}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gold-500/15">
+                ${rows.map(r => `
+                  <tr class="hover:bg-ivory-100/60 dark:hover:bg-brahma-700/30">
+                    <td class="px-3 py-3 align-top font-bold text-saffron-600 dark:text-gold-400 whitespace-nowrap">${r.num}</td>
+                    <td class="px-3 py-3 align-top font-dev whitespace-pre-line leading-relaxed text-maroon-900 dark:text-ivory-50" style="font-size:${fs}px">${r.dev}</td>
+                    ${showPron ? `<td class="px-3 py-3 align-top italic text-stone-600 dark:text-stone-300 whitespace-pre-line">${r.pron || ''}</td>` : ''}
+                    ${showMean ? `<td class="px-3 py-3 align-top text-stone-600 dark:text-stone-400">${r.meaning || ''}</td>` : ''}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        container.innerHTML = `<div class="p-3.5 space-y-3">` + rows.map(r => `
+          <div class="p-3.5 rounded-xl bg-ivory-100/70 dark:bg-brahma-700/50 border border-gold-500/15 space-y-1.5">
+            <span class="inline-block text-[10px] font-bold text-saffron-600 dark:text-gold-400">${r.num}</span>
+            <p class="font-dev whitespace-pre-line leading-relaxed text-maroon-900 dark:text-ivory-50 font-semibold" style="font-size:${fs}px">${r.dev}</p>
+            ${showPron && r.pron ? `<p class="text-xs italic text-stone-600 dark:text-stone-300 whitespace-pre-line">${r.pron}</p>` : ''}
+            ${showMean && r.meaning ? `<p class="text-xs text-stone-500 dark:text-stone-400">${r.meaning}</p>` : ''}
+          </div>
+        `).join("") + `</div>`;
+      }
+    }
+
+    function openGranthModal() {
+      const cat = GRANTH_CATEGORIES.find(c => c.id === state.granthCat);
+      document.getElementById("gm-category-label").textContent = cat ? cat.label : "Granth";
+      document.getElementById("granth-modal").classList.remove("hidden");
+    }
+
+    function saveSingleVerse() {
+      const num = document.getElementById("gv-num").value.trim() || "Custom";
+      const dev = document.getElementById("gv-dev").value.trim();
+      const pron = document.getElementById("gv-pron").value.trim();
+      const meaning = document.getElementById("gv-meaning").value.trim();
+      if (!dev) { showToast("Please enter Devanagari text."); return; }
+      if (!state.customGranth[state.granthCat]) state.customGranth[state.granthCat] = [];
+      state.customGranth[state.granthCat].push({ num, dev, pron, meaning });
+      saveState();
+      closeModal("granth-modal");
+      document.getElementById("gv-num").value = "";
+      document.getElementById("gv-dev").value = "";
+      document.getElementById("gv-pron").value = "";
+      document.getElementById("gv-meaning").value = "";
+      renderGranthContent();
+      showToast("Verse added to Granth!");
+    }
+
+    function importGranthJSON() {
+      try {
+        const arr = JSON.parse(document.getElementById("gv-json").value.trim());
+        if (!Array.isArray(arr)) throw new Error("Must be an array");
+        if (!state.customGranth[state.granthCat]) state.customGranth[state.granthCat] = [];
+        arr.forEach(item => {
+          if (item && item.dev) {
+            state.customGranth[state.granthCat].push({
+              num: String(item.num || ""),
+              dev: String(item.dev),
+              pron: String(item.pron || ""),
+              meaning: String(item.meaning || "")
+            });
+          }
+        });
+        saveState();
+        closeModal("granth-modal");
+        document.getElementById("gv-json").value = "";
+        renderGranthContent();
+        showToast(`Imported ${arr.length} verses!`);
+      } catch (e) { showToast("Invalid JSON array format."); }
+    }
+
+    /* =========================================================================
+       15. SADHANA LOG & BACKUP
+       ========================================================================= */
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+
+    function logSession(mantraTitle, beads, malas) {
+      state.sessions.unshift({
+        id: Date.now(),
+        date: todayStr(),
+        timestamp: new Date().toLocaleString(),
+        mantra: mantraTitle,
+        beads,
+        malas
+      });
+    }
+
+    function calculateStreak() {
+      const dates = [...new Set(state.sessions.map(s => s.date))].sort().reverse();
+      if (dates.length === 0) return 0;
+      let streak = 0;
+      let cursor = new Date();
+      for (let i = 0; i < 365; i++) {
+        const dStr = cursor.toISOString().slice(0, 10);
+        if (dates.includes(dStr)) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else if (i === 0) {
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function updateHeaderTodayBadge() {
+      const today = todayStr();
+      const todayMalas = state.sessions.filter(s => s.date === today).reduce((sum, s) => sum + (s.malas || 0), 0);
+      const el = document.getElementById("header-malas-count");
+      if (el) el.textContent = `${todayMalas} Malas`;
+    }
+
+    function renderSadhanaLog() {
+      const today = todayStr();
+      const todaySessions = state.sessions.filter(s => s.date === today);
+      const todayBeads = todaySessions.reduce((sum, s) => sum + s.beads, 0);
+      const todayMalas = todaySessions.reduce((sum, s) => sum + (s.malas || 0), 0);
+      const totalMalas = state.sessions.reduce((sum, s) => sum + (s.malas || 0), 0);
+
+      document.getElementById("kpi-today-beads").textContent = todayBeads;
+      document.getElementById("kpi-today-malas").textContent = todayMalas;
+      document.getElementById("kpi-total-malas").textContent = totalMalas;
+      document.getElementById("kpi-sanatan-count").textContent = state.sanatanCompletions || 0;
+      document.getElementById("kpi-streak").textContent = `${calculateStreak()} d`;
+
+      // Mantra-wise summary
+      const map = {};
+      state.sessions.forEach(s => {
+        if (!map[s.mantra]) map[s.mantra] = { beads: 0, malas: 0 };
+        map[s.mantra].beads += s.beads;
+        map[s.mantra].malas += (s.malas || 0);
+      });
+      const summaryBody = document.getElementById("log-summary-tbody");
+      const entries = Object.entries(map);
+      summaryBody.innerHTML = entries.length === 0
+        ? `<tr><td colspan="3" class="px-4 py-6 text-center text-stone-400">No chanting sessions logged yet.</td></tr>`
+        : entries.map(([name, d]) => `
+            <tr>
+              <td class="px-4 py-2.5 font-semibold text-maroon-800 dark:text-ivory-50">${name}</td>
+              <td class="px-4 py-2.5 text-right tabular-nums">${d.beads}</td>
+              <td class="px-4 py-2.5 text-right font-bold text-saffron-600 dark:text-gold-400 tabular-nums">${d.malas}</td>
+            </tr>
+          `).join("");
+
+      // Recent History
+      const q = (document.getElementById("log-search-input").value || "").toLowerCase().trim();
+      const filtered = state.sessions.filter(s => !q || s.mantra.toLowerCase().includes(q) || s.date.includes(q));
+      const histBody = document.getElementById("log-history-tbody");
+      histBody.innerHTML = filtered.length === 0
+        ? `<tr><td colspan="4" class="px-4 py-6 text-center text-stone-400">No matching sessions.</td></tr>`
+        : filtered.slice(0, 100).map(s => `
+            <tr>
+              <td class="px-4 py-2 text-stone-500 dark:text-stone-400 whitespace-nowrap">${s.timestamp}</td>
+              <td class="px-4 py-2 font-medium">${s.mantra}</td>
+              <td class="px-4 py-2 text-right tabular-nums">${s.beads}</td>
+              <td class="px-4 py-2 text-right font-bold text-saffron-600 dark:text-gold-400 tabular-nums">${s.malas}</td>
+            </tr>
+          `).join("");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sanatan-saathi-backup-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded!");
+    }
+
+    function importBackup(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...state, ...parsed };
+          saveState();
+          initUI();
+          showToast("Backup restored successfully!");
+        } catch (err) { showToast("Invalid backup file."); }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function confirmClearHistory() {
+      openConfirm("Clear Sadhana History?", "This will permanently delete your logged chanting sessions and streaks. Export a backup first if needed.", () => {
+        state.sessions = [];
+        state.sanatanCompletions = 0;
+        saveState();
+        renderSadhanaLog();
+        updateHeaderTodayBadge();
+        showToast("Sadhana history cleared.");
+      });
+    }
+
+    /* =========================================================================
+       16. NAVIGATION, THEME, MODALS & TOAST
+       ========================================================================= */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.add("hidden"));
+      const activeSec = document.getElementById(`tab-${tab}`);
+      if (activeSec) activeSec.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = "nav-btn flex flex-col items-center justify-center gap-0.5 text-saffron-600 dark:text-gold-400 font-semibold transition";
+        } else {
+          btn.className = "nav-btn flex flex-col items-center justify-center gap-0.5 text-stone-500 dark:text-stone-400 transition";
+        }
+      });
+
+      if (tab === "mantras") renderMantrasList();
+      if (tab === "aarti") { setAartiSubView(state.aartiSubView || "list"); renderAartiBrowser(); }
+      if (tab === "shalaka") { renderShalakaGrid(); renderShalakaRefTable(); renderShalakaHistory(); }
+      if (tab === "granth") { renderGranthPills(); renderGranthContent(); }
+      if (tab === "log") renderSadhanaLog();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      if (state.theme === "dark") {
+        html.classList.add("dark");
+        icon.innerHTML = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+      } else {
+        html.classList.remove("dark");
+        icon.innerHTML = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+      }
+    }
+    function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); applyTheme(); }
+
+    let confirmCb = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      confirmCb = onOk;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      closeModal("confirm-modal");
+      if (confirmCb) confirmCb();
+      confirmCb = null;
+    });
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("opacity-0");
+      t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2400);
+    }
+
+    // Spacebar / Enter support on Mala Jaap tab
+    document.addEventListener("keydown", e => {
+      if (state.activeTab !== "jaap") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        incrementBead();
+      }
+    });
+
+    function initUI() {
+      applyTheme();
+      renderJaapUI();
+      renderMantrasList();
+      renderAartiBrowser();
+      renderShalakaGrid();
+      renderShalakaRefTable();
+      renderShalakaHistory();
+      renderGranthPills();
+      renderGranthContent();
+      renderSadhanaLog();
+      switchTab(state.activeTab || "jaap");
+    }
+
+    window.onload = function () {
+      loadState();
+      initUI();
+    };
+  </script>
+</body>
+</html>
