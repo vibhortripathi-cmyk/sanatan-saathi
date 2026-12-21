@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "Sanatan Saathi — सनातन साथी",
+  "short_name": "Sanatan Saathi",
+  "description": "Your daily Sanatan devotional companion — 108-Bead Mala Jaap with Haptics, 5-Mantra Sanatan Jaap, Vedic Mantras, Aarti Sangrah, Shri Ram Shalaka Prashnavali & Granth Sangrah.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#34080A",
+  "theme_color": "#7A1C1C",
+  "lang": "hi-IN",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "books",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
