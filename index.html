@@ -395,29 +395,59 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .mala-ring-wrap {
       position: relative;
-      width: min(296px, 84vw);
-      height: min(296px, 84vw);
+      width: min(352px, 92vw);
+      height: min(352px, 92vw);
       display: flex;
       align-items: center;
       justify-content: center;
       user-select: none;
     }
+    .sync-pulse-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+    }
+    .sync-pulse-ring.pulse-tap {
+      animation: tapSyncWave 0.28s ease-out;
+    }
+    .sync-pulse-ring.pulse-quarter {
+      animation: quarterSyncWave 0.36s ease-out;
+    }
+    .sync-pulse-ring.pulse-complete {
+      animation: completeSyncWave 0.65s ease-out;
+    }
+    @keyframes tapSyncWave {
+      0% { transform: scale(0.95); opacity: 0.8; border-color: #FF8F00; box-shadow: 0 0 10px rgba(255,143,0,0.55); }
+      100% { transform: scale(1.03); opacity: 0; border-color: #FFD54F; box-shadow: 0 0 0 rgba(255,213,79,0); }
+    }
+    @keyframes quarterSyncWave {
+      0% { transform: scale(0.93); opacity: 1; border-color: #FFD54F; box-shadow: 0 0 18px rgba(255,213,79,0.85); }
+      100% { transform: scale(1.07); opacity: 0; border-color: #E65100; box-shadow: 0 0 0 rgba(230,81,0,0); }
+    }
+    @keyframes completeSyncWave {
+      0% { transform: scale(0.91); opacity: 1; border-color: #FFD54F; border-width: 5px; box-shadow: 0 0 24px rgba(255,213,79,0.95), inset 0 0 18px rgba(255,143,0,0.45); }
+      100% { transform: scale(1.11); opacity: 0; border-color: #E65100; border-width: 2px; box-shadow: 0 0 0 rgba(230,81,0,0); }
+    }
     .mala-ring-wrap.complete-glow::after {
       content: '';
       position: absolute;
-      inset: -8px;
+      inset: -4px;
       border-radius: 50%;
       border: 4px solid #FFD54F;
-      animation: goldenPulse 1.1s ease-out 3;
+      animation: goldenPulse 1.15s ease-out infinite;
       pointer-events: none;
     }
     @keyframes goldenPulse {
-      0% { transform: scale(0.92); opacity: 1; box-shadow: 0 0 18px #FFD54F; }
-      100% { transform: scale(1.16); opacity: 0; box-shadow: 0 0 42px #E65100; }
+      0% { transform: scale(0.94); opacity: 0.95; box-shadow: 0 0 16px #FFD54F; }
+      100% { transform: scale(1.09); opacity: 0; box-shadow: 0 0 38px #E65100; }
     }
     .mala-svg {
       position: absolute;
@@ -425,6 +455,37 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+    .mala-bead {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease, opacity 0.14s ease;
+    }
+    .mala-bead.is-current {
+      transform: scale(1.75);
+      filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.95));
+    }
+    .mala-bead.is-pop {
+      animation: beadPop 0.24s ease-out;
+    }
+    @keyframes beadPop {
+      0% { transform: scale(2.15); filter: drop-shadow(0 0 7px rgba(255,213,79,1)); }
+      100% { transform: scale(1.75); filter: drop-shadow(0 0 4px rgba(255,213,79,0.95)); }
+    }
+    .mala-bead.is-complete-flare {
+      transform: scale(1.38);
+      filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.95));
+    }
+    .mala-meru {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .mala-meru.is-flare {
+      transform: scale(1.32);
+      filter: drop-shadow(0 0 7px rgba(255, 213, 79, 1));
     }
     /* Hidden iOS native switch for Taptic Engine */
     #iosHapticSwitch {
@@ -437,7 +498,7 @@
     }
     .tap-circle {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 72%;
       height: 72%;
       border-radius: 50%;
@@ -465,9 +526,13 @@
       transform: scale(0.95);
       box-shadow: 0 4px 12px rgba(122,28,28,0.32), inset 0 2px 12px rgba(230,81,0,0.28);
     }
+    .tap-circle.is-complete {
+      border-color: #FFD54F;
+      box-shadow: 0 0 26px rgba(255, 213, 79, 0.72), inset 0 0 18px rgba(230, 81, 0, 0.26);
+    }
     .deity-emblem {
-      width: 58px;
-      height: 58px;
+      width: clamp(46px, 14vw, 60px);
+      height: clamp(46px, 14vw, 60px);
       border-radius: 50%;
       overflow: hidden;
       display: flex;
@@ -480,13 +545,20 @@
     }
     .deity-emblem img { width: 100%; height: 100%; object-fit: cover; }
     .tap-count {
-      font-size: 2.85rem;
+      font-size: clamp(2.35rem, 11vw, 3.1rem);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
-    .tap-sub { font-size: 0.78rem; font-weight: 700; opacity: 0.85; margin-top: 2px; }
-    .tap-hint { font-size: 0.7rem; opacity: 0.7; margin-top: 4px; }
+    .tap-sub { font-size: 0.78rem; font-weight: 700; opacity: 0.9; margin-top: 3px; }
+    .tap-hint { font-size: 0.69rem; opacity: 0.72; margin-top: 3px; }
+    .mala-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: center;
+    }
 
     /* Mantra Box */
     .mantra-banner {
@@ -866,14 +938,16 @@
           </div>
 
           <div class="mala-ring-wrap" id="malaRingWrap">
-            <svg class="mala-svg" viewBox="0 0 300 300" id="malaBeadsSvg" aria-hidden="true"></svg>
+            <div class="sync-pulse-ring" id="syncPulseRing" aria-hidden="true"></div>
+            <svg class="mala-svg" viewBox="0 0 380 380" id="malaBeadsSvg" aria-hidden="true"></svg>
             <label for="iosHapticSwitch" id="jaapTapBtn" class="tap-circle" role="button" tabindex="0" aria-label="Tap to count bead">
               <div class="deity-emblem" id="activeDeityEmblem"></div>
               <div class="tap-count" id="beadCountDisplay">0</div>
               <div class="tap-sub" id="beadTargetLabel">of 108 beads</div>
-              <div class="tap-hint">Tap anywhere • Space/Enter</div>
+              <div class="tap-hint" id="beadHintLabel">Tap anywhere • Space/Enter</div>
             </label>
           </div>
+          <div class="mala-meta" id="malaRingMeta">108 counting beads + 1 Meru • Quarter markers: 27, 54, 81</div>
 
           <div class="row" style="justify-content:center;">
             <span class="pill" id="todayMalaPill">Today: 0 beads • 0 malas</span>
@@ -893,14 +967,16 @@
               <select id="selHapticDuration" class="select select-sm" style="flex:1;">
                 <option value="standard">108: Standard (~1.2s)</option>
                 <option value="long" selected>108: Long (~2.6s)</option>
-                <option value="extra">108: Extra Long (~4.1s)</option>
+                <option value="extra">108: Extra Long (~4.2s)</option>
               </select>
             </div>
             <div class="row" style="gap:6px;">
               <button type="button" class="btn btn-sm" id="btnTestTapHaptic">Test Tap</button>
+              <button type="button" class="btn btn-sm" id="btnTestQuarterHaptic">Test 27</button>
               <button type="button" class="btn btn-sm" id="btnTest108Haptic">Test 108</button>
             </div>
             <span class="pill" id="hapticStatusPill" style="font-size:0.7rem;">Haptics: Checking...</span>
+            <span class="pill pill-ok" id="syncStatusPill" style="font-size:0.7rem;">Sync: 108 beads + Haptics + Bell</span>
           </div>
 
           <div class="ctrl-box">
@@ -1465,11 +1541,26 @@
     // =========================================================================
     const HAPTIC_PATTERNS = {
       tap: [32],
-      quarter: [60, 50, 60],
-      standard: [140, 70, 140, 70, 220, 80, 240, 80, 180],                 // ~1.2s
-      long: [220, 80, 220, 80, 320, 90, 340, 90, 360, 100, 420, 100, 200],  // ~2.6s
-      extra: [280, 80, 280, 80, 380, 90, 400, 90, 450, 100, 450, 100, 480, 100, 520, 100, 240] // ~4.1s
+      quarter: [60, 50, 60],                                                                 // 0ms & 110ms
+      standard: [140, 70, 140, 70, 220, 80, 240, 80, 180],                                   // ~1.22s
+      long: [220, 80, 220, 80, 320, 90, 340, 90, 360, 100, 420, 100, 200],                   // ~2.62s
+      extra: [280, 80, 280, 80, 380, 90, 400, 90, 450, 100, 450, 100, 480, 100, 520, 100, 240] // ~4.22s
     };
+
+    // Derive exact ms onset timestamps of every ON pulse in a vibrate pattern
+    function getPatternOnsets(pattern) {
+      const onsets = [];
+      let t = 0;
+      for (let i = 0; i < pattern.length; i++) {
+        if (i % 2 === 0) onsets.push({ at: t, dur: pattern[i] });
+        t += pattern[i];
+      }
+      return { onsets, totalMs: t };
+    }
+
+    function getActiveCompleteKey() {
+      return HAPTIC_PATTERNS[state.hapticDuration] ? state.hapticDuration : 'long';
+    }
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1495,7 +1586,7 @@
         pill.textContent = 'Haptics: Preview iframe (may block vib)';
         pill.className = 'pill pill-warn';
       } else if (typeof navigator.vibrate === 'function') {
-        pill.textContent = `Haptics: Android Vib Ready (${state.hapticDuration})`;
+        pill.textContent = `Haptics: Android Vib Ready (${getActiveCompleteKey()})`;
         pill.className = 'pill pill-ok';
       } else if (isIOS) {
         pill.textContent = 'Haptics: iOS Taptic Switch Active';
@@ -1506,11 +1597,17 @@
       }
     }
 
+    function setSyncStatus(text, tone = 'ok') {
+      const pill = document.getElementById('syncStatusPill');
+      if (!pill) return;
+      pill.textContent = text;
+      pill.className = `pill pill-${tone}`;
+    }
+
     function triggerHaptic(kind, allowIosPulse = false) {
-      if (!state.hapticsEnabled) return;
-      const pattern = kind === 'complete'
-        ? (HAPTIC_PATTERNS[state.hapticDuration] || HAPTIC_PATTERNS.long)
-        : (HAPTIC_PATTERNS[kind] || HAPTIC_PATTERNS.tap);
+      if (!state.hapticsEnabled) return [];
+      const key = kind === 'complete' ? getActiveCompleteKey() : kind;
+      const pattern = HAPTIC_PATTERNS[key] || HAPTIC_PATTERNS.tap;
 
       if (typeof navigator.vibrate === 'function') {
         try {
@@ -1525,6 +1622,7 @@
           try { sw.click(); } catch (_) {}
         }
       }
+      return pattern;
     }
 
     // =========================================================================
@@ -1533,20 +1631,22 @@
     const BellAudioEngine = {
       ctx: null,
       compressor: null,
+      sampleRate: 22050,
+      pcmSamples: {},
+      audioBuffers: {},
       wavUrls: {},
       pools: {},
       poolIdx: {},
+      activeSources: new Set(),
+      fallbackTimers: [],
       mode: 'init',
 
       init() {
         try {
-          this.prepareWavFallbacks();
+          this.prepareAudioAssets();
+          this.syncAudioSession();
           const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) {
-            this.mode = 'ready';
-          } else {
-            this.mode = 'wav';
-          }
+          this.mode = AC ? 'ready' : 'wav';
         } catch (e) {
           this.mode = 'wav';
         }
@@ -1558,6 +1658,14 @@
         this.updateStatus();
       },
 
+      syncAudioSession() {
+        try {
+          if (navigator.audioSession) {
+            navigator.audioSession.type = state.bellEnabled ? 'playback' : 'ambient';
+          }
+        } catch (_) {}
+      },
+
       ensureCtx() {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
@@ -1567,6 +1675,7 @@
           this.compressor.threshold.value = -14;
           this.compressor.ratio.value = 6;
           this.compressor.connect(this.ctx.destination);
+          this.buildAudioBuffers();
         }
         if (this.ctx.state === 'suspended') {
           this.ctx.resume().catch(() => {});
@@ -1574,10 +1683,27 @@
         return this.ctx;
       },
 
-      // Synthesize small PCM WAV Blob for offline reliable <audio> fallback
-      buildBellWav(baseFreq, durSec, harmonics) {
-        const sr = 22050;
+      synthBellPcm(baseFreq, durSec, harmonics) {
+        const sr = this.sampleRate;
         const n = Math.floor(sr * durSec);
+        const samples = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const t = i / sr;
+          const attack = Math.min(1, t / 0.003);
+          let sample = 0;
+          for (let h = 0; h < harmonics.length; h++) {
+            const [mult, amp, decay] = harmonics[h];
+            sample += amp * Math.sin(2 * Math.PI * baseFreq * mult * t) * Math.exp(-t * decay);
+          }
+          const fadeOut = n - i < 160 ? (n - i) / 160 : 1;
+          samples[i] = Math.max(-0.98, Math.min(0.98, sample * attack * fadeOut));
+        }
+        return samples;
+      },
+
+      pcmToWavUrl(samples) {
+        const sr = this.sampleRate;
+        const n = samples.length;
         const buf = new ArrayBuffer(44 + n * 2);
         const view = new DataView(buf);
         const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
@@ -1594,27 +1720,24 @@
         view.setUint16(34, 16, true);
         writeStr(36, 'data');
         view.setUint32(40, n * 2, true);
-
         for (let i = 0; i < n; i++) {
-          const t = i / sr;
-          const attack = Math.min(1, t / 0.004);
-          let sample = 0;
-          for (let h = 0; h < harmonics.length; h++) {
-            const [mult, amp, decay] = harmonics[h];
-            sample += amp * Math.sin(2 * Math.PI * baseFreq * mult * t) * Math.exp(-t * decay);
-          }
-          sample = Math.max(-0.98, Math.min(0.98, sample * attack));
-          view.setInt16(44 + i * 2, sample * 32767, true);
+          view.setInt16(44 + i * 2, samples[i] * 32767, true);
         }
         return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
       },
 
-      prepareWavFallbacks() {
-        this.wavUrls.soft = this.buildBellWav(987.77, 0.72, [[1, 0.45, 4.8], [2.01, 0.25, 7.2], [2.98, 0.14, 10.5], [4.1, 0.08, 15]]);
-        this.wavUrls.deep = this.buildBellWav(523.25, 1.05, [[1, 0.5, 3.2], [1.99, 0.28, 5.1], [2.99, 0.16, 7.8], [4.2, 0.09, 12]]);
-        this.wavUrls.complete = this.buildBellWav(392.00, 2.4, [[1, 0.52, 1.3], [1.5, 0.18, 1.8], [2.0, 0.28, 2.3], [3.01, 0.14, 3.5], [4.05, 0.08, 5.2]]);
-        ['soft', 'deep', 'complete'].forEach(key => {
-          this.pools[key] = [0, 1, 2].map(() => {
+      prepareAudioAssets() {
+        this.pcmSamples.soft = this.synthBellPcm(987.77, 0.72, [[1, 0.45, 4.8], [2.01, 0.25, 7.2], [2.98, 0.14, 10.5], [4.1, 0.08, 15]]);
+        this.pcmSamples.deep = this.synthBellPcm(523.25, 1.05, [[1, 0.5, 3.2], [1.99, 0.28, 5.1], [2.99, 0.16, 7.8], [4.2, 0.09, 12]]);
+        this.pcmSamples.q1 = this.synthBellPcm(783.99, 0.75, [[1, 0.44, 4.2], [2.0, 0.22, 6.6], [3.0, 0.12, 9.5]]);
+        this.pcmSamples.q2 = this.synthBellPcm(1046.50, 0.95, [[1, 0.48, 3.4], [2.01, 0.24, 5.4], [3.0, 0.13, 8.2]]);
+        this.pcmSamples.complete = this.synthBellPcm(392.00, 2.8, [[1, 0.52, 1.2], [1.5, 0.18, 1.75], [2.0, 0.28, 2.2], [3.01, 0.14, 3.4], [4.05, 0.08, 5.0]]);
+        this.pcmSamples.chime = this.synthBellPcm(587.33, 1.45, [[1, 0.36, 2.2], [2.0, 0.18, 3.6], [3.0, 0.09, 5.4]]);
+
+        ['soft', 'deep', 'q1', 'q2', 'complete', 'chime'].forEach(key => {
+          this.wavUrls[key] = this.pcmToWavUrl(this.pcmSamples[key]);
+          const poolSize = (key === 'soft' || key === 'deep') ? 4 : 2;
+          this.pools[key] = Array.from({ length: poolSize }, () => {
             const a = new Audio(this.wavUrls[key]);
             a.preload = 'auto';
             return a;
@@ -1623,15 +1746,67 @@
         });
       },
 
-      playWavFallback(key, vol) {
-        const list = this.pools[key];
-        if (!list) return;
-        const idx = (this.poolIdx[key] || 0) % list.length;
-        this.poolIdx[key] = idx + 1;
-        const el = list[idx];
-        el.volume = Math.max(0, Math.min(1, vol));
-        try { el.currentTime = 0; } catch (_) {}
-        el.play().catch(() => {});
+      buildAudioBuffers() {
+        if (!this.ctx) return;
+        Object.entries(this.pcmSamples).forEach(([key, samples]) => {
+          const buf = this.ctx.createBuffer(1, samples.length, this.sampleRate);
+          buf.copyToChannel(samples, 0);
+          this.audioBuffers[key] = buf;
+        });
+      },
+
+      stopAll() {
+        this.fallbackTimers.forEach(id => clearTimeout(id));
+        this.fallbackTimers = [];
+        this.activeSources.forEach(src => {
+          try { src.stop(); } catch (_) {}
+        });
+        this.activeSources.clear();
+        Object.values(this.pools).forEach(list => {
+          list.forEach(el => {
+            try { el.pause(); el.currentTime = 0; } catch (_) {}
+          });
+        });
+      },
+
+      playBuffer(key, vol, offsetSec = 0, gainScale = 1) {
+        const ctx = this.ensureCtx();
+        if (!ctx || ctx.state !== 'running' || !this.audioBuffers[key]) return false;
+        const src = ctx.createBufferSource();
+        src.buffer = this.audioBuffers[key];
+        const gain = ctx.createGain();
+        gain.gain.value = Math.max(0.001, Math.min(1, vol * gainScale));
+        src.connect(gain);
+        gain.connect(this.compressor || ctx.destination);
+        const startAt = ctx.currentTime + Math.max(0, offsetSec);
+        this.activeSources.add(src);
+        src.onended = () => { this.activeSources.delete(src); };
+        src.start(startAt);
+        return true;
+      },
+
+      playWavFallback(key, vol, offsetMs = 0, gainScale = 1) {
+        const fire = () => {
+          const list = this.pools[key];
+          if (!list) return;
+          const idx = (this.poolIdx[key] || 0) % list.length;
+          this.poolIdx[key] = idx + 1;
+          const el = list[idx];
+          el.volume = Math.max(0, Math.min(1, vol * gainScale));
+          try { el.currentTime = 0; } catch (_) {}
+          el.play().catch(() => {});
+        };
+        if (offsetMs > 0) {
+          this.fallbackTimers.push(setTimeout(fire, offsetMs));
+        } else {
+          fire();
+        }
+      },
+
+      playOne(key, vol, offsetMs = 0, gainScale = 1) {
+        const ok = this.playBuffer(key, vol, offsetMs / 1000, gainScale);
+        if (!ok) this.playWavFallback(key, vol, offsetMs, gainScale);
+        return ok;
       },
 
       updateStatus() {
@@ -1641,7 +1816,7 @@
           pill.textContent = 'Audio: Muted';
           pill.className = 'pill pill-warn';
         } else if (this.ctx && this.ctx.state === 'running') {
-          pill.textContent = 'Audio: Bell Ready (WebAudio)';
+          pill.textContent = 'Audio: Bell Synced (Zero-Latency)';
           pill.className = 'pill pill-ok';
         } else if (this.ctx && this.ctx.state === 'suspended') {
           pill.textContent = 'Audio: Tap to Resume (+WAV)';
@@ -1655,50 +1830,39 @@
         }
       },
 
-      synthHarmonicBell(baseFreq, dur, harmonics, vol, offset = 0) {
-        const ctx = this.ensureCtx();
-        if (!ctx || ctx.state !== 'running') return false;
-        const now = ctx.currentTime + offset;
-        harmonics.forEach(([mult, amp, decay]) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(baseFreq * mult, now);
-          const peak = Math.max(0.001, amp * vol);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(peak, now + 0.004);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.min(dur, 4.5 / decay + 0.25));
-          osc.connect(gain);
-          gain.connect(this.compressor || ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.05);
-        });
-        return true;
-      },
-
-      playBell(kind = 'tap') {
+      playBell(kind = 'tap', patternOverride = null) {
         if (!state.bellEnabled || state.bellVolume <= 0) { this.updateStatus(); return; }
+        this.syncAudioSession();
         const vol = Number(state.bellVolume);
         const deep = state.bellTone === 'deep';
-        let played = false;
         try {
           if (kind === 'tap') {
-            played = deep
-              ? this.synthHarmonicBell(523.25, 1.0, [[1, 0.42, 3.3], [1.99, 0.22, 5.2], [2.99, 0.13, 8.0], [4.15, 0.07, 13]], vol)
-              : this.synthHarmonicBell(987.77, 0.72, [[1, 0.36, 4.8], [2.01, 0.20, 7.2], [2.98, 0.11, 10.5], [4.1, 0.06, 15]], vol);
+            this.playOne(deep ? 'deep' : 'soft', vol, 0, 1);
           } else if (kind === 'quarter') {
-            const f1 = deep ? 523.25 : 783.99;
-            const f2 = deep ? 659.25 : 1046.50;
-            played = this.synthHarmonicBell(f1, 0.9, [[1, 0.38, 3.5], [2.0, 0.18, 6.0], [3.0, 0.1, 9.0]], vol, 0)
-              && this.synthHarmonicBell(f2, 1.1, [[1, 0.42, 3.0], [2.01, 0.22, 5.0], [3.0, 0.12, 8.5]], vol, 0.14);
+            // Double chime locked to haptic pattern [60, 50, 60] (0ms & 110ms)
+            const pat = patternOverride || HAPTIC_PATTERNS.quarter;
+            const { onsets } = getPatternOnsets(pat);
+            const t1 = onsets[0] ? onsets[0].at : 0;
+            const t2 = onsets[1] ? onsets[1].at : 110;
+            this.playOne(deep ? 'deep' : 'q1', vol, t1, 0.92);
+            this.playOne('q2', vol, t2, 1.0);
           } else if (kind === 'complete') {
-            played = this.synthHarmonicBell(392.00, 2.8, [[1, 0.5, 1.25], [1.5, 0.16, 1.9], [2.0, 0.26, 2.2], [3.01, 0.14, 3.4], [4.05, 0.08, 5.0]], vol, 0)
-              && this.synthHarmonicBell(587.33, 2.2, [[1, 0.26, 1.6], [2.0, 0.12, 3.0]], vol, 0.18);
+            this.stopAll();
+            const durKey = getActiveCompleteKey();
+            const pat = patternOverride || HAPTIC_PATTERNS[durKey] || HAPTIC_PATTERNS.long;
+            const { onsets } = getPatternOnsets(pat);
+            // Main resonant Mandir Ghanta right at 0ms
+            this.playOne('complete', vol, 0, 1.0);
+            // Follow-up harmonic bell strikes synced to key haptic pulses
+            const strikeIndices = durKey === 'standard' ? [2, 4] : (durKey === 'extra' ? [2, 4, 6, 8] : [2, 4, 6]);
+            strikeIndices.forEach((pIdx, n) => {
+              if (onsets[pIdx]) {
+                const isLast = n === strikeIndices.length - 1;
+                this.playOne(isLast ? 'complete' : 'chime', vol, onsets[pIdx].at, isLast ? 0.68 : 0.56);
+              }
+            });
           }
         } catch (_) {
-          played = false;
-        }
-        if (!played) {
           this.playWavFallback(kind === 'complete' ? 'complete' : (deep ? 'deep' : 'soft'), vol);
         }
         this.updateStatus();
@@ -1706,8 +1870,9 @@
 
       playShankh() {
         if (!state.bellEnabled || state.bellVolume <= 0) return;
+        this.syncAudioSession();
         const ctx = this.ensureCtx();
-        if (!ctx) { this.playWavFallback('complete', state.bellVolume); return; }
+        if (!ctx || ctx.state !== 'running') { this.playWavFallback('complete', state.bellVolume); return; }
         const now = ctx.currentTime;
         const osc = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
@@ -2003,29 +2168,178 @@
     }
 
     // =========================================================================
-    // TAB 1: MALA JAAP RENDER & LOGIC
+    // TAB 1: MALA JAAP — TRUE 108-BEAD RING + SYNCED HAPTICS & BELL ENGINE
     // =========================================================================
-    function buildBeadRingSvg() {
+    let builtRingTarget = 0;
+    let builtRingLen = 0;
+    let lastMantraListSig = '';
+    let completeHoldActive = false;
+    let completeHoldCount = 0;
+    let completeHoldPendingAdvance = null; // null | 'single' | 'sanatan-next' | 'sanatan-done'
+    let syncTimers = [];
+
+    function getQuarterMarks(target) {
+      if (target < 12) return [];
+      return [Math.round(target * 0.25), Math.round(target * 0.5), Math.round(target * 0.75)];
+    }
+
+    function clearSyncTimers() {
+      syncTimers.forEach(id => clearTimeout(id));
+      syncTimers = [];
+    }
+
+    function triggerPulseRing(modeClass) {
+      const ring = document.getElementById('syncPulseRing');
+      if (!ring) return;
+      ring.classList.remove('pulse-tap', 'pulse-quarter', 'pulse-complete');
+      void ring.offsetWidth;
+      ring.classList.add(modeClass);
+    }
+
+    function flareMeru(durationMs = 260) {
+      const meru = document.getElementById('malaMeruGroup');
+      if (!meru) return;
+      meru.classList.add('is-flare');
+      syncTimers.push(setTimeout(() => meru.classList.remove('is-flare'), durationMs));
+    }
+
+    // Build exact `target` Rudraksha beads (108 when target=108) ONCE per target change
+    function ensureBeadRingBuilt(target) {
       const svg = document.getElementById('malaBeadsSvg');
       if (!svg) return;
-      const target = Number(state.target) || 108;
-      const count = state.mode === 'sanatan' ? (state.sanatanStepCounts[state.sanatanStep] || 0) : (state.beadCount || 0);
-      const displayBeads = target === 108 ? 36 : Math.min(36, target); // clean ring geometry
-      const filled = Math.round((Math.min(count, target) / target) * displayBeads);
-      const cx = 150, cy = 150, r = 132;
-      let markup = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="2" />`;
-      for (let i = 0; i < displayBeads; i++) {
-        const angle = -Math.PI / 2 + (2 * Math.PI * i / displayBeads);
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        const isMeru = i === 0;
-        const br = isMeru ? 9.5 : (displayBeads > 27 ? 6.2 : 7.5);
-        const isActive = i < filled || (count >= target);
-        const fill = isMeru ? '#FFD54F' : (isActive ? '#E65100' : '#8D5B3C');
-        const stroke = isMeru ? '#7A1C1C' : (isActive ? '#FFE082' : '#5D3721');
-        markup += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${br}" fill="${fill}" stroke="${stroke}" stroke-width="1.4" />`;
+      if (builtRingTarget === target && svg.querySelector('.mala-bead')) return;
+      builtRingTarget = target;
+
+      const cx = 190, cy = 190, r = 166;
+      const gapDeg = target >= 100 ? 12 : (target >= 50 ? 15 : (target >= 20 ? 18 : 22));
+      const spanDeg = 360 - gapDeg;
+      const startDeg = -90 + gapDeg / 2;
+      const beadR = target >= 100 ? 3.85 : (target >= 50 ? 6.5 : (target >= 20 ? 9.5 : 11.5));
+      const qBeadR = target >= 100 ? 4.4 : (target >= 50 ? 7.3 : (target >= 20 ? 10.5 : 12.5));
+      const qMarks = new Set(getQuarterMarks(target));
+
+      const startRad = startDeg * Math.PI / 180;
+      const endRad = (startDeg + spanDeg) * Math.PI / 180;
+      const sx = cx + r * Math.cos(startRad), sy = cy + r * Math.sin(startRad);
+      const ex = cx + r * Math.cos(endRad), ey = cy + r * Math.sin(endRad);
+      const arcLen = 2 * Math.PI * r * (spanDeg / 360);
+      builtRingLen = arcLen;
+
+      let markup = `<defs>
+        <radialGradient id="gradRudra" cx="35%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#C8875A" />
+          <stop offset="55%" stop-color="#8B4A2B" />
+          <stop offset="100%" stop-color="#4A2111" />
+        </radialGradient>
+        <radialGradient id="gradCounted" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFE082" />
+          <stop offset="48%" stop-color="#FF8F00" />
+          <stop offset="100%" stop-color="#B73205" />
+        </radialGradient>
+        <radialGradient id="gradCurrent" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="38%" stop-color="#FFD54F" />
+          <stop offset="100%" stop-color="#E65100" />
+        </radialGradient>
+        <radialGradient id="gradMeru" cx="35%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#FFFDE7" />
+          <stop offset="45%" stop-color="#FFD54F" />
+          <stop offset="100%" stop-color="#B8860B" />
+        </radialGradient>
+      </defs>`;
+
+      // Silk mala string & golden progress arc underneath all beads
+      markup += `<path d="M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${r} ${r} 0 1 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" fill="none" stroke="rgba(212,175,55,0.28)" stroke-width="2.2" stroke-linecap="round" />`;
+      markup += `<path id="malaProgressArc" d="M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${r} ${r} 0 1 1 ${ex.toFixed(2)} ${ey.toFixed(2)}" fill="none" stroke="#FF8F00" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="${arcLen.toFixed(2)}" stroke-dashoffset="${arcLen.toFixed(2)}" style="transition:stroke-dashoffset 0.14s ease-out, opacity 0.12s ease;opacity:0;" />`;
+
+      // Quarter marker halos behind beads 27, 54, 81
+      for (let i = 0; i < target; i++) {
+        const num = i + 1;
+        if (!qMarks.has(num)) continue;
+        const frac = target > 1 ? i / (target - 1) : 0;
+        const rad = (startDeg + frac * spanDeg) * Math.PI / 180;
+        const x = cx + r * Math.cos(rad), y = cy + r * Math.sin(rad);
+        markup += `<circle class="mala-q-halo" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(qBeadR + 2.4).toFixed(2)}" fill="none" stroke="rgba(212,175,55,0.72)" stroke-width="1.25" />`;
       }
+
+      // All `target` individual counting beads (1..108)
+      for (let i = 0; i < target; i++) {
+        const num = i + 1;
+        const frac = target > 1 ? i / (target - 1) : 0;
+        const rad = (startDeg + frac * spanDeg) * Math.PI / 180;
+        const x = cx + r * Math.cos(rad), y = cy + r * Math.sin(rad);
+        const isQ = qMarks.has(num);
+        const br = isQ ? qBeadR : beadR;
+        markup += `<circle id="mala-bead-${num}" class="mala-bead" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${br.toFixed(2)}" fill="url(#gradRudra)" stroke="${isQ ? '#FFD54F' : '#3E1A0D'}" stroke-width="${isQ ? '1.1' : '0.65'}" />`;
+      }
+
+      // Decorative Meru (Sumeru) crown bead at 12 o'clock
+      const mx = cx, my = cy - r;
+      markup += `<g id="malaMeruGroup" class="mala-meru">
+        <path d="M ${mx - 4} ${my - 9} L ${mx} ${my - 15} L ${mx + 4} ${my - 9} Z" fill="#D4AF37" />
+        <circle cx="${mx}" cy="${my}" r="9.0" fill="url(#gradMeru)" stroke="#7A1C1C" stroke-width="1.6" />
+        <circle cx="${mx}" cy="${my}" r="2.6" fill="#7A1C1C" opacity="0.65" />
+      </g>`;
+
       svg.innerHTML = markup;
+
+      const meta = document.getElementById('malaRingMeta');
+      if (meta) {
+        const qList = getQuarterMarks(target);
+        meta.textContent = qList.length
+          ? `${target} counting beads + 1 Meru • Quarter markers: ${qList.join(', ')}`
+          : `${target} counting beads + 1 Meru • Synced with Haptics & Bell`;
+      }
+    }
+
+    // Fast attribute/class update — zero SVG re-parsing on tap
+    function updateBeadRingVisual(count, target, popCurrent = false, isCompleteHold = false) {
+      ensureBeadRingBuilt(target);
+      const qMarks = new Set(getQuarterMarks(target));
+      const arc = document.getElementById('malaProgressArc');
+      if (arc) {
+        const ratio = Math.max(0, Math.min(1, count / Math.max(1, target)));
+        arc.style.strokeDashoffset = (builtRingLen * (1 - ratio)).toFixed(2);
+        arc.style.stroke = isCompleteHold ? '#FFD54F' : '#FF8F00';
+        arc.style.opacity = (isCompleteHold || count > 0) ? '1' : '0';
+      }
+
+      for (let num = 1; num <= target; num++) {
+        const el = document.getElementById(`mala-bead-${num}`);
+        if (!el) continue;
+        const isQ = qMarks.has(num);
+        const isCounted = isCompleteHold || num <= count;
+        const isCurr = !isCompleteHold && num === count;
+        const nextFill = isCompleteHold
+          ? 'url(#gradMeru)'
+          : (isCurr ? 'url(#gradCurrent)' : (isCounted ? 'url(#gradCounted)' : 'url(#gradRudra)'));
+        const nextStroke = isCompleteHold
+          ? '#7A1C1C'
+          : (isCurr ? '#FFFDE7' : (isCounted ? '#FFE082' : (isQ ? '#FFD54F' : '#3E1A0D')));
+        if (el.getAttribute('fill') !== nextFill) el.setAttribute('fill', nextFill);
+        if (el.getAttribute('stroke') !== nextStroke) el.setAttribute('stroke', nextStroke);
+        el.classList.toggle('is-current', isCurr);
+        el.classList.toggle('is-complete-flare', isCompleteHold);
+        if (isCurr && popCurrent) {
+          el.classList.remove('is-pop');
+          void el.getBoundingClientRect();
+          el.classList.add('is-pop');
+        } else if (!isCurr) {
+          el.classList.remove('is-pop');
+        }
+      }
+    }
+
+    function ensureMantraSelectPopulated(activeId) {
+      const sel = document.getElementById('jaapMantraSelect');
+      if (!sel) return;
+      const all = getAllMantras();
+      const sig = all.map(m => m.id + ':' + m.name).join('|');
+      if (sig !== lastMantraListSig) {
+        sel.innerHTML = all.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+        lastMantraListSig = sig;
+      }
+      if (sel.value !== activeId) sel.value = activeId;
     }
 
     function getActiveJaapMantra() {
@@ -2036,42 +2350,44 @@
       return getMantraById(state.activeMantraId);
     }
 
-    function renderJaapUI() {
+    function renderJaapUI(opts = {}) {
+      const { popCurrent = false } = opts;
       const isSanatan = state.mode === 'sanatan';
+      const target = Number(state.target) || 108;
+      const active = getActiveJaapMantra();
+
       document.getElementById('modeSingleBtn').classList.toggle('active', !isSanatan);
       document.getElementById('modeSanatanBtn').classList.toggle('active', isSanatan);
       document.getElementById('sanatanStepsBar').classList.toggle('hidden', !isSanatan);
       document.getElementById('jaapMantraSelect').disabled = isSanatan;
 
-      // Populate mantra dropdown
-      const sel = document.getElementById('jaapMantraSelect');
-      sel.innerHTML = getAllMantras().map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
-      const active = getActiveJaapMantra();
-      sel.value = active.id;
-
-      document.getElementById('jaapTargetSelect').value = String(state.target);
+      ensureMantraSelectPopulated(active.id);
+      document.getElementById('jaapTargetSelect').value = String(target);
       document.getElementById('activeMantraText').textContent = active.text;
       document.getElementById('activeMantraPron').textContent = active.pron || '';
 
-      // Emblem / uploaded photo
       const emblem = document.getElementById('activeDeityEmblem');
       const customPhoto = state.deityPhotos[active.id];
       const clearBtn = document.getElementById('btnResetDeityPhoto');
-      if (customPhoto) {
-        emblem.innerHTML = `<img src="${customPhoto}" alt="${esc(active.deity)}" />`;
-        clearBtn.classList.remove('hidden');
+      const desiredKey = customPhoto ? ('img:' + customPhoto.slice(-24)) : ('svg:' + (active.icon || 'om'));
+      if (emblem.dataset.key !== desiredKey) {
+        emblem.dataset.key = desiredKey;
+        if (customPhoto) {
+          emblem.innerHTML = `<img src="${customPhoto}" alt="${esc(active.deity)}" />`;
+          clearBtn.classList.remove('hidden');
+        } else {
+          emblem.innerHTML = getDeitySvg(active.icon);
+          clearBtn.classList.add('hidden');
+        }
       } else {
-        emblem.innerHTML = getDeitySvg(active.icon);
-        clearBtn.classList.add('hidden');
+        clearBtn.classList.toggle('hidden', !customPhoto);
       }
 
-      // Sanatan 5-step tracker
       if (isSanatan) {
         const labels = ['गणेश', 'शिव', 'विष्णु', 'दुर्गा', 'सूर्य'];
-        const target = Number(state.target) || 108;
         const bar = document.getElementById('sanatanStepsBar');
         bar.innerHTML = SANATAN_ORDER_IDS.map((mid, idx) => {
-          const cnt = state.sanatanStepCounts[idx] || 0;
+          const cnt = (completeHoldActive && idx === state.sanatanStep) ? target : (state.sanatanStepCounts[idx] || 0);
           const cls = cnt >= target ? 'done' : (idx === state.sanatanStep ? 'active' : '');
           return `<button type="button" class="step-card ${cls}" data-step="${idx}">
             <div>${idx + 1}. ${labels[idx]}</div>
@@ -2080,23 +2396,39 @@
         }).join('');
       }
 
-      const count = isSanatan ? (state.sanatanStepCounts[state.sanatanStep] || 0) : (state.beadCount || 0);
-      const target = Number(state.target) || 108;
-      document.getElementById('beadCountDisplay').textContent = String(count);
-      document.getElementById('beadTargetLabel').textContent = `of ${target} beads`;
-      buildBeadRingSvg();
+      const displayCount = completeHoldActive
+        ? completeHoldCount
+        : (isSanatan ? (state.sanatanStepCounts[state.sanatanStep] || 0) : (state.beadCount || 0));
 
-      // Today's pill
+      document.getElementById('beadCountDisplay').textContent = String(displayCount);
+      const qMarks = new Set(getQuarterMarks(target));
+      const subEl = document.getElementById('beadTargetLabel');
+      const hintEl = document.getElementById('beadHintLabel');
+      const tapCircle = document.getElementById('jaapTapBtn');
+
+      if (completeHoldActive) {
+        subEl.textContent = `🎉 ${target} Complete!`;
+        hintEl.textContent = 'Synced bell & haptics • Tap for next';
+        tapCircle.classList.add('is-complete');
+      } else {
+        subEl.textContent = qMarks.has(displayCount)
+          ? `of ${target} beads • Quarter ★`
+          : `of ${target} beads`;
+        hintEl.textContent = 'Tap anywhere • Space/Enter';
+        tapCircle.classList.remove('is-complete');
+      }
+
+      updateBeadRingVisual(displayCount, target, popCurrent, completeHoldActive);
+
       const today = todayKey();
-      const todaySess = state.sessions.filter(s => s.date === today);
+      const todaySess = state.sessions.filter(s => s.date === today && !s.isSanatanPack);
       const todayBeads = todaySess.reduce((a, s) => a + (Number(s.count) || 0), 0) +
-        (isSanatan ? state.sanatanStepCounts.reduce((a, b) => a + (b < target ? b : 0), 0) : (state.beadCount || 0));
+        (completeHoldActive ? 0 : (isSanatan ? state.sanatanStepCounts.reduce((a, b) => a + (b < target ? b : 0), 0) : (state.beadCount || 0)));
       const todayMalas = todaySess.length;
       document.getElementById('todayMalaPill').textContent = `Today: ${todayBeads} beads • ${todayMalas} malas`;
 
-      // Sync controls
       document.getElementById('chkHaptics').checked = !!state.hapticsEnabled;
-      document.getElementById('selHapticDuration').value = state.hapticDuration || 'long';
+      document.getElementById('selHapticDuration').value = getActiveCompleteKey();
       document.getElementById('chkBellSound').checked = !!state.bellEnabled;
       document.getElementById('selBellTone').value = state.bellTone || 'soft';
       document.getElementById('rngBellVolume').value = String(state.bellVolume);
@@ -2105,13 +2437,90 @@
       BellAudioEngine.updateStatus();
     }
 
-    function flashCompleteGlow() {
+    function finishCompleteHoldNow(skipVisualRender = false) {
+      if (!completeHoldActive) return;
+      clearSyncTimers();
       const wrap = document.getElementById('malaRingWrap');
-      if (!wrap) return;
-      wrap.classList.remove('complete-glow');
-      void wrap.offsetWidth;
-      wrap.classList.add('complete-glow');
-      setTimeout(() => wrap.classList.remove('complete-glow'), 3600);
+      if (wrap) wrap.classList.remove('complete-glow');
+      const action = completeHoldPendingAdvance;
+      completeHoldActive = false;
+      completeHoldCount = 0;
+      completeHoldPendingAdvance = null;
+
+      if (action === 'sanatan-next') {
+        state.sanatanStep = Math.min(4, state.sanatanStep + 1);
+      } else if (action === 'sanatan-done') {
+        document.getElementById('sanatanBanner').classList.remove('hidden');
+        state.sanatanStepCounts = [0, 0, 0, 0, 0];
+        state.sanatanStep = 0;
+      } else if (action === 'single') {
+        state.beadCount = 0;
+      }
+      saveState();
+      if (!skipVisualRender) {
+        setSyncStatus('Sync: Ready • Next mala', 'ok');
+        renderJaapUI();
+      }
+    }
+
+    function runSyncedSequence(kind, target, allowIosPulse = false, holdAfter = false) {
+      clearSyncTimers();
+      const pattern = triggerHaptic(kind, allowIosPulse);
+      const effKey = kind === 'complete' ? getActiveCompleteKey() : kind;
+      const refPattern = (pattern && pattern.length) ? pattern : (HAPTIC_PATTERNS[effKey] || HAPTIC_PATTERNS.tap);
+      const { onsets, totalMs } = getPatternOnsets(refPattern);
+
+      BellAudioEngine.playBell(kind, refPattern);
+
+      if (kind === 'tap') {
+        triggerPulseRing('pulse-tap');
+        return totalMs;
+      }
+
+      if (kind === 'quarter') {
+        onsets.forEach(({ at }) => {
+          if (at === 0) {
+            triggerPulseRing('pulse-quarter');
+            flareMeru(160);
+          } else {
+            syncTimers.push(setTimeout(() => {
+              triggerPulseRing('pulse-quarter');
+              flareMeru(160);
+            }, at));
+          }
+        });
+        return totalMs;
+      }
+
+      const wrap = document.getElementById('malaRingWrap');
+      if (wrap) {
+        wrap.classList.remove('complete-glow');
+        void wrap.offsetWidth;
+        wrap.classList.add('complete-glow');
+      }
+      onsets.forEach(({ at, dur }) => {
+        if (at === 0) {
+          triggerPulseRing('pulse-complete');
+          flareMeru(Math.max(180, dur));
+        } else {
+          syncTimers.push(setTimeout(() => {
+            triggerPulseRing('pulse-complete');
+            flareMeru(Math.max(180, dur));
+          }, at));
+        }
+      });
+
+      const holdMs = Math.max(1600, totalMs + 280);
+      if (holdAfter) {
+        syncTimers.push(setTimeout(() => finishCompleteHoldNow(false), holdMs));
+      } else {
+        syncTimers.push(setTimeout(() => {
+          if (wrap) wrap.classList.remove('complete-glow');
+          setSyncStatus(`Sync: ${target} beads + Haptics + Bell`, 'ok');
+          renderJaapUI();
+        }, holdMs));
+      }
+      return holdMs;
     }
 
     function logSession(mantraId, name, count, isSanatanPack = false) {
@@ -2127,6 +2536,11 @@
     }
 
     function handleBeadTap(fromLabel = false) {
+      if (completeHoldActive) {
+        BellAudioEngine.stopAll();
+        finishCompleteHoldNow(true);
+      }
+
       const tapBtn = document.getElementById('jaapTapBtn');
       if (tapBtn) {
         tapBtn.classList.add('pressed');
@@ -2135,9 +2549,7 @@
 
       const target = Number(state.target) || 108;
       const active = getActiveJaapMantra();
-      const q1 = Math.round(target * 0.25);
-      const q2 = Math.round(target * 0.5);
-      const q3 = Math.round(target * 0.75);
+      const qMarks = new Set(getQuarterMarks(target));
 
       if (state.mode === 'sanatan') {
         document.getElementById('sanatanBanner').classList.add('hidden');
@@ -2146,61 +2558,76 @@
         state.sanatanStepCounts[idx] = nextCount;
 
         if (nextCount >= target) {
-          triggerHaptic('complete', !fromLabel);
-          BellAudioEngine.playBell('complete');
-          flashCompleteGlow();
           logSession(active.id, active.name, target, false);
-
+          completeHoldActive = true;
+          completeHoldCount = target;
           if (idx < 4) {
-            state.sanatanStep = idx + 1;
+            completeHoldPendingAdvance = 'sanatan-next';
           } else {
             state.sanatanCompletions = (state.sanatanCompletions || 0) + 1;
             logSession('sanatan-jaap', 'Sanatan Jaap (5/5 Complete)', target * 5, true);
-            document.getElementById('sanatanBanner').classList.remove('hidden');
-            state.sanatanStepCounts = [0, 0, 0, 0, 0];
-            state.sanatanStep = 0;
+            completeHoldPendingAdvance = 'sanatan-done';
           }
-        } else if (nextCount === q1 || nextCount === q2 || nextCount === q3) {
-          triggerHaptic('quarter', !fromLabel);
-          BellAudioEngine.playBell('quarter');
-        } else {
-          triggerHaptic('tap', !fromLabel);
-          BellAudioEngine.playBell('tap');
+          setSyncStatus(`🎉 ${target}/${target} Synced (${getActiveCompleteKey()})`, 'ok');
+          saveState();
+          renderJaapUI({ popCurrent: false });
+          runSyncedSequence('complete', target, !fromLabel, true);
+          return;
         }
-      } else {
-        const nextCount = (state.beadCount || 0) + 1;
-        if (nextCount >= target) {
-          triggerHaptic('complete', !fromLabel);
-          BellAudioEngine.playBell('complete');
-          flashCompleteGlow();
-          logSession(active.id, active.name, target, false);
-          state.beadCount = 0;
-        } else if (nextCount === q1 || nextCount === q2 || nextCount === q3) {
-          state.beadCount = nextCount;
-          triggerHaptic('quarter', !fromLabel);
-          BellAudioEngine.playBell('quarter');
-        } else {
-          state.beadCount = nextCount;
-          triggerHaptic('tap', !fromLabel);
-          BellAudioEngine.playBell('tap');
-        }
+
+        const isQuarter = qMarks.has(nextCount);
+        setSyncStatus(
+          isQuarter ? `★ Bead #${nextCount} • Double Chime + Vib` : `Bead #${nextCount}/${target} • Synced`,
+          'ok'
+        );
+        saveState();
+        renderJaapUI({ popCurrent: true });
+        runSyncedSequence(isQuarter ? 'quarter' : 'tap', target, !fromLabel, false);
+        return;
       }
 
+      const nextCount = (state.beadCount || 0) + 1;
+      if (nextCount >= target) {
+        logSession(active.id, active.name, target, false);
+        state.beadCount = 0;
+        completeHoldActive = true;
+        completeHoldCount = target;
+        completeHoldPendingAdvance = 'single';
+        setSyncStatus(`🎉 ${target}/${target} Synced (${getActiveCompleteKey()})`, 'ok');
+        saveState();
+        renderJaapUI({ popCurrent: false });
+        runSyncedSequence('complete', target, !fromLabel, true);
+        return;
+      }
+
+      state.beadCount = nextCount;
+      const isQuarter = qMarks.has(nextCount);
+      setSyncStatus(
+        isQuarter ? `★ Bead #${nextCount} • Double Chime + Vib` : `Bead #${nextCount}/${target} • Synced`,
+        'ok'
+      );
       saveState();
-      renderJaapUI();
+      renderJaapUI({ popCurrent: true });
+      runSyncedSequence(isQuarter ? 'quarter' : 'tap', target, !fromLabel, false);
     }
 
     function initJaap() {
       document.getElementById('modeSingleBtn').addEventListener('click', () => {
+        if (completeHoldActive) finishCompleteHoldNow(true);
         state.mode = 'single';
         document.getElementById('sanatanBanner').classList.add('hidden');
         saveState(); renderJaapUI();
       });
       document.getElementById('modeSanatanBtn').addEventListener('click', () => {
+        if (completeHoldActive) finishCompleteHoldNow(true);
         state.mode = 'sanatan';
         saveState(); renderJaapUI();
       });
       document.getElementById('btnRestartSanatan').addEventListener('click', () => {
+        BellAudioEngine.stopAll();
+        clearSyncTimers();
+        completeHoldActive = false;
+        completeHoldPendingAdvance = null;
         state.sanatanStepCounts = [0, 0, 0, 0, 0];
         state.sanatanStep = 0;
         document.getElementById('sanatanBanner').classList.add('hidden');
@@ -2209,20 +2636,24 @@
       document.getElementById('sanatanStepsBar').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-step]');
         if (!btn) return;
+        if (completeHoldActive) finishCompleteHoldNow(true);
         state.sanatanStep = Number(btn.getAttribute('data-step')) || 0;
         saveState(); renderJaapUI();
       });
       document.getElementById('jaapMantraSelect').addEventListener('change', (e) => {
+        if (completeHoldActive) finishCompleteHoldNow(true);
         state.activeMantraId = e.target.value;
         saveState(); renderJaapUI();
       });
       document.getElementById('jaapTargetSelect').addEventListener('change', (e) => {
+        if (completeHoldActive) finishCompleteHoldNow(true);
         state.target = Number(e.target.value) || 108;
         state.beadCount = Math.min(state.beadCount, state.target - 1);
+        state.sanatanStepCounts = state.sanatanStepCounts.map(c => Math.min(c, state.target - 1));
+        setSyncStatus(`Sync: ${state.target} beads + Haptics + Bell`, 'ok');
         saveState(); renderJaapUI();
       });
 
-      // Primary tap button (real <label for="iosHapticSwitch"> triggers native iOS Taptic Engine!)
       const tapBtn = document.getElementById('jaapTapBtn');
       tapBtn.addEventListener('click', () => handleBeadTap(true));
       tapBtn.addEventListener('keydown', (e) => {
@@ -2231,7 +2662,6 @@
           handleBeadTap(false);
         }
       });
-      // Global Space/Enter shortcut on Jaap tab (when not typing in an input)
       document.addEventListener('keydown', (e) => {
         const jaapOpen = document.getElementById('panel-jaap').classList.contains('active');
         const tag = (e.target.tagName || '').toLowerCase();
@@ -2242,20 +2672,52 @@
       });
 
       document.getElementById('btnUndoBead').addEventListener('click', () => {
-        if (state.mode === 'sanatan') {
+        BellAudioEngine.stopAll();
+        clearSyncTimers();
+        const wrap = document.getElementById('malaRingWrap');
+        if (wrap) wrap.classList.remove('complete-glow');
+        const target = Number(state.target) || 108;
+        if (completeHoldActive) {
+          const wasSanatanDone = completeHoldPendingAdvance === 'sanatan-done';
+          completeHoldActive = false;
+          completeHoldCount = 0;
+          completeHoldPendingAdvance = null;
+          if (wasSanatanDone && state.sessions[0] && state.sessions[0].isSanatanPack) {
+            state.sessions.shift();
+            state.sanatanCompletions = Math.max(0, (state.sanatanCompletions || 0) - 1);
+          }
+          if (state.sessions[0] && !state.sessions[0].isSanatanPack && state.sessions[0].count === target) {
+            state.sessions.shift();
+          }
+          if (state.mode === 'sanatan') {
+            state.sanatanStepCounts[state.sanatanStep] = Math.max(0, target - 1);
+          } else {
+            state.beadCount = Math.max(0, target - 1);
+          }
+          setSyncStatus(`Undid bead #${target}`, 'warn');
+        } else if (state.mode === 'sanatan') {
           state.sanatanStepCounts[state.sanatanStep] = Math.max(0, (state.sanatanStepCounts[state.sanatanStep] || 0) - 1);
         } else {
           state.beadCount = Math.max(0, (state.beadCount || 0) - 1);
         }
         saveState(); renderJaapUI();
       });
+
       document.getElementById('btnResetMala').addEventListener('click', () => {
         if (!confirm('Reset current mala bead count to 0?')) return;
+        BellAudioEngine.stopAll();
+        clearSyncTimers();
+        const wrap = document.getElementById('malaRingWrap');
+        if (wrap) wrap.classList.remove('complete-glow');
+        completeHoldActive = false;
+        completeHoldCount = 0;
+        completeHoldPendingAdvance = null;
         if (state.mode === 'sanatan') {
           state.sanatanStepCounts[state.sanatanStep] = 0;
         } else {
           state.beadCount = 0;
         }
+        setSyncStatus(`Sync: ${state.target} beads ready`, 'ok');
         saveState(); renderJaapUI();
       });
 
@@ -2264,7 +2726,6 @@
         ListenEngine.play(m.id, m.text, { label: m.name, isMantra: true, btnEl: e.currentTarget });
       });
 
-      // Deity custom photo upload (resized via canvas to save localStorage space)
       document.getElementById('btnUploadDeityPhoto').addEventListener('click', () => {
         document.getElementById('deityPhotoInput').click();
       });
@@ -2297,7 +2758,6 @@
         saveState(); renderJaapUI();
       });
 
-      // Haptics & Bell controls
       document.getElementById('chkHaptics').addEventListener('change', (e) => {
         state.hapticsEnabled = e.target.checked;
         saveState(); syncIosSwitchBinding(); updateHapticStatus();
@@ -2306,14 +2766,26 @@
         state.hapticDuration = e.target.value;
         saveState(); updateHapticStatus();
       });
-      document.getElementById('btnTestTapHaptic').addEventListener('click', () => triggerHaptic('tap', true));
+      document.getElementById('btnTestTapHaptic').addEventListener('click', () => {
+        BellAudioEngine.ensureCtx();
+        setSyncStatus('Testing single bead pulse + bell', 'ok');
+        runSyncedSequence('tap', Number(state.target) || 108, true, false);
+      });
+      document.getElementById('btnTestQuarterHaptic').addEventListener('click', () => {
+        BellAudioEngine.ensureCtx();
+        setSyncStatus('Testing quarter double chime + vib', 'ok');
+        runSyncedSequence('quarter', Number(state.target) || 108, true, false);
+      });
       document.getElementById('btnTest108Haptic').addEventListener('click', () => {
-        triggerHaptic('complete', true);
-        BellAudioEngine.playBell('complete');
-        flashCompleteGlow();
+        BellAudioEngine.ensureCtx();
+        const target = Number(state.target) || 108;
+        setSyncStatus(`Testing ${target} (${getActiveCompleteKey()}) synced glow + bell + vib`, 'ok');
+        updateBeadRingVisual(target, target, false, true);
+        runSyncedSequence('complete', target, true, false);
       });
       document.getElementById('chkBellSound').addEventListener('change', (e) => {
         state.bellEnabled = e.target.checked;
+        BellAudioEngine.syncAudioSession();
         saveState(); BellAudioEngine.updateStatus();
       });
       document.getElementById('selBellTone').addEventListener('change', (e) => {
@@ -2324,7 +2796,10 @@
         state.bellVolume = Number(e.target.value);
         saveState(); BellAudioEngine.updateStatus();
       });
-      document.getElementById('btnTestBell').addEventListener('click', () => BellAudioEngine.playBell('tap'));
+      document.getElementById('btnTestBell').addEventListener('click', () => {
+        BellAudioEngine.ensureCtx();
+        BellAudioEngine.playBell('tap');
+      });
 
       renderJaapUI();
     }
