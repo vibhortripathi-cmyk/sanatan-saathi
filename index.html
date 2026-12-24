@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sanatan Saathi" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Sanatan Saathi — 108-Bead Mala Jaap with Haptics & Temple Bell, 5-Mantra Sanatan Jaap, Vedic Mantras, 19 Traditional Aartis, Shri Ram Shalaka Prashnavali, Hanuman & Durga Chalisa, Granth Tables, and Sadhana Log." />
+  <meta name="description" content="Sanatan Saathi — 108-Bead Mala Jaap with Haptics & Temple Bell, 5-Mantra Sanatan Jaap, Vedic Mantras, 19 Traditional Aartis, Shri Ram Shalaka Prashnavali, 26 Festival Greeting Cards, Hanuman & Durga Chalisa, Granth Tables, and Sadhana Log." />
   <title>Sanatan Saathi — सनातन साथी</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
@@ -178,7 +178,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
     }
@@ -187,7 +187,7 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 4px 2px;
+      padding: 4px 1px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
@@ -195,9 +195,12 @@
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      font-size: 0.66rem;
+      font-size: 0.60rem;
       font-weight: 600;
+      letter-spacing: -0.015em;
       min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
     }
     .nav-btn .ico { font-size: 1.18rem; line-height: 1.1; }
     .nav-btn.active {
@@ -855,6 +858,175 @@
     @media (min-width: 780px) {
       .now-playing { bottom: 20px; }
     }
+
+    /* Festival Greeting Cards Tab */
+    .cards-hero {
+      background: linear-gradient(135deg, rgba(230,81,0,0.12), rgba(212,175,55,0.18) 55%, rgba(122,28,28,0.10));
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .cards-hero h2 {
+      margin: 0;
+      color: var(--maroon);
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+    html.dark .cards-hero h2 { color: #FFD54F; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 680px) {
+      .cards-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    }
+    .greet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .greet-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 10 / 7;
+      background: linear-gradient(135deg, #4A0E0E, #993300);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .greet-thumb-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .greet-fav-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,224,130,0.65);
+      background: rgba(42,10,10,0.68);
+      color: #FFF8E7;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      z-index: 2;
+    }
+    .greet-body {
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .greet-title {
+      font-family: var(--font-serif);
+      font-size: 0.90rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.25;
+    }
+    html.dark .greet-title { color: #FFD54F; }
+    .greet-wish {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+    .greet-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .greet-actions .btn-sm {
+      padding: 5px 3px;
+      font-size: 0.67rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-radius: 8px;
+    }
+    @media (min-width: 680px) {
+      .greet-body { padding: 12px; gap: 8px; }
+      .greet-title { font-size: 1rem; }
+      .greet-wish { font-size: 0.78rem; }
+      .greet-actions .btn-sm { padding: 6px 8px; font-size: 0.76rem; }
+    }
+    /* Card Studio Modal */
+    .studio-preview-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .studio-preview-box canvas {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .swatch-btn {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFF;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .swatch-btn.active {
+      border-color: #FFD54F;
+      box-shadow: 0 0 0 2px var(--maroon);
+      transform: scale(1.04);
+    }
+    .toast-msg {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: linear-gradient(135deg, #166534, #15803D);
+      color: #FFF;
+      border: 1px solid #86EFAC;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-msg.open { display: block; animation: fadeIn 0.2s ease; }
     .hidden { display: none !important; }
     .mt-2 { margin-top: 8px; }
     .mt-3 { margin-top: 12px; }
@@ -889,6 +1061,7 @@
     <button type="button" class="desktop-tab-btn" data-tab="mantras" role="tab" aria-selected="false">🕉️ Vedic Mantras</button>
     <button type="button" class="desktop-tab-btn" data-tab="aarti" role="tab" aria-selected="false">🪔 Aarti Sangrah (19)</button>
     <button type="button" class="desktop-tab-btn" data-tab="shalaka" role="tab" aria-selected="false">🏹 Ram Shalaka</button>
+    <button type="button" class="desktop-tab-btn" data-tab="cards" role="tab" aria-selected="false">🪔 Festival Cards (26)</button>
     <button type="button" class="desktop-tab-btn" data-tab="granth" role="tab" aria-selected="false">📜 Granth Tables</button>
     <button type="button" class="desktop-tab-btn" data-tab="log" role="tab" aria-selected="false">📊 Sadhana Log</button>
   </nav>
@@ -1140,7 +1313,27 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: GRANTH TABLES ==================== -->
+    <!-- ==================== TAB 5: FESTIVAL GREETING CARDS ==================== -->
+    <section id="panel-cards" class="tab-panel" role="tabpanel">
+      <div class="cards-hero">
+        <h2>🪔 त्यौहार व उत्सव ग्रीटिंग कार्ड्स</h2>
+        <div style="font-weight:700;font-size:0.94rem;color:var(--saffron);margin-top:2px;">Sanatan Festival Greeting Cards (<span id="cardsCountBadge">26</span>)</div>
+        <div class="muted" style="margin-top:3px;font-size:0.78rem;">देवताओं के आशीर्वाद एवं मंगलकामनाएं • Customize Name, Photo, Download PNG &amp; Share</div>
+        <div class="row mt-2" style="justify-content:center;gap:6px;">
+          <input type="search" id="cardsSearch" class="input" placeholder="खोजें: राम नवमी, नवदुर्गा, दिवाली, शिवरात्रि, जन्माष्टमी..." style="flex:1;min-width:190px;max-width:440px;" />
+          <input type="text" id="cardsQuickSender" class="input" placeholder="आपका नाम (Your Name — saved locally)" style="flex:1;min-width:170px;max-width:250px;" />
+        </div>
+        <div class="chips" id="cardsFilterChips" style="justify-content:center;margin-bottom:2px;"></div>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <div class="card-soft mt-3" style="font-size:0.76rem;text-align:center;">
+        All greeting card artwork is drawn locally on your device via HTML5 Canvas (works offline). Custom names and optional family/deity photos remain strictly on your device and are never uploaded to any server.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: GRANTH TABLES ==================== -->
     <section id="panel-granth" class="tab-panel" role="tabpanel">
       <div class="card">
         <div class="row between">
@@ -1166,7 +1359,7 @@
       <div id="granthContainer"></div>
     </section>
 
-    <!-- ==================== TAB 6: SADHANA LOG & SETTINGS ==================== -->
+    <!-- ==================== TAB 7: SADHANA LOG & SETTINGS ==================== -->
     <section id="panel-log" class="tab-panel" role="tabpanel">
       <div class="card">
         <h2 class="section-title">📊 साधना लॉग (Sadhana Log)</h2>
@@ -1245,8 +1438,8 @@
           <div><strong>Traditional Sacred Texts:</strong> Vedic mantras, Aartis, Chalisas, <em>Ramcharitmanas</em> Chaupais, and scripture verses included in Sanatan Saathi are traditional, widely shared public-domain Hindu devotional literature. Transliterations, pronunciation guides, English summaries, and the Pujan-Vidhi overview are prepared for devotional convenience.</div>
           <div><strong>Independent App (No Third-Party Affiliation):</strong> Sanatan Saathi is an independent devotional companion and is not affiliated with, sponsored by, or endorsed by any third-party publisher, book house, or external website.</div>
           <div><strong>Shri Ram Shalaka (Faith-Based Reflection):</strong> The Ram Shalaka Prashnavali and devotional readings are offered strictly for personal faith, spiritual reflection, and cultural study. They do not guarantee specific outcomes and are not a substitute for professional medical, legal, financial, or personal advice.</div>
-          <div><strong>Audio, Visuals &amp; Fonts:</strong> Bell, ghanti, and shankh audio are synthesized locally inside the app; spoken reading uses your device's built-in text-to-speech engine. Launcher icons and vector emblems are custom-created for this app. Typography uses Google Fonts (<em>Inter</em>, <em>Noto Sans Devanagari</em>, <em>Noto Serif Devanagari</em>) when online, cached locally with system-font fallback offline.</div>
-          <div><strong>On-Device Privacy:</strong> Custom mantras, Aartis, verses, Shalaka questions, Jaap logs, and uploaded deity photos are stored exclusively on your device (<code>localStorage</code>) and are never uploaded to any developer server.</div>
+          <div><strong>Audio, Visuals &amp; Fonts:</strong> Bell, ghanti, and shankh audio are synthesized locally inside the app; spoken reading uses your device's built-in text-to-speech engine. Launcher icons, vector emblems, and all 26 festival greeting card designs are custom-created procedurally inside the app. Typography uses Google Fonts (<em>Inter</em>, <em>Noto Sans Devanagari</em>, <em>Noto Serif Devanagari</em>) when online, cached locally with system-font fallback offline.</div>
+          <div><strong>On-Device Privacy:</strong> Custom mantras, Aartis, verses, Shalaka questions, Jaap logs, saved sender names, favorite cards, and uploaded deity/card photos stay exclusively on your device (<code>localStorage</code> / browser memory) and are never uploaded to any developer server.</div>
         </div>
       </div>
     </section>
@@ -1258,6 +1451,7 @@
     <button type="button" class="nav-btn" data-tab="mantras" role="tab" aria-selected="false"><span class="ico">🕉️</span><span>Mantras</span></button>
     <button type="button" class="nav-btn" data-tab="aarti" role="tab" aria-selected="false"><span class="ico">🪔</span><span>Aarti</span></button>
     <button type="button" class="nav-btn" data-tab="shalaka" role="tab" aria-selected="false"><span class="ico">🏹</span><span>Shalaka</span></button>
+    <button type="button" class="nav-btn" data-tab="cards" role="tab" aria-selected="false"><span class="ico">🎴</span><span>Cards</span></button>
     <button type="button" class="nav-btn" data-tab="granth" role="tab" aria-selected="false"><span class="ico">📜</span><span>Granth</span></button>
     <button type="button" class="nav-btn" data-tab="log" role="tab" aria-selected="false"><span class="ico">📊</span><span>Log</span></button>
   </nav>
@@ -1395,6 +1589,85 @@
     </div>
   </div>
 
+  <!-- Toast Banner -->
+  <div class="toast-msg" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- Greeting Card Studio Modal -->
+  <div class="modal-backdrop" id="cardStudioModal" role="dialog" aria-modal="true" aria-labelledby="cardStudioTitle">
+    <div class="modal" style="max-width:620px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="cardStudioTitle" style="margin:0;color:var(--maroon);font-size:1.12rem;">✏️ ग्रीटिंग कार्ड संपादित करें (Card Studio)</h3>
+          <div id="cardStudioMeta" class="muted" style="font-size:0.78rem;"></div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close="cardStudioModal">✖ Close</button>
+      </div>
+
+      <div class="studio-preview-box">
+        <canvas id="studioCardCanvas" width="1200" height="800"></canvas>
+      </div>
+
+      <div class="row mb-2" style="justify-content:center;gap:6px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnStudioDownload">⬇ Download PNG</button>
+        <button type="button" class="btn btn-gold btn-sm" id="btnStudioShare">📲 Share Image</button>
+        <button type="button" class="btn btn-sm" id="btnStudioCopy">📋 Copy Wish</button>
+        <button type="button" class="btn btn-sm" id="btnStudioListen">🔊 सुनें</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+        <div class="row" style="gap:8px;">
+          <div style="flex:1;min-width:160px;">
+            <label for="studioToName" class="ctrl-label">प्राप्तकर्ता / To (Optional)</label>
+            <input type="text" id="studioToName" class="input" placeholder="e.g., परिवार एवं मित्रजन / Dear Friend" />
+          </div>
+          <div style="flex:1;min-width:160px;">
+            <label for="studioFromName" class="ctrl-label">प्रेषक / From (Saved Locally)</label>
+            <input type="text" id="studioFromName" class="input" placeholder="e.g., आपका नाम / Your Name" />
+          </div>
+        </div>
+
+        <div>
+          <div class="row between mb-2">
+            <span class="ctrl-label">शुभकामना संदेश (Wish Message)</span>
+            <div class="row" style="gap:4px;">
+              <button type="button" class="chip active" data-wish-lang="hi">हिंदी</button>
+              <button type="button" class="chip" data-wish-lang="en">English</button>
+              <button type="button" class="chip" data-wish-lang="bi">Bilingual</button>
+            </div>
+          </div>
+          <textarea id="studioWishText" class="textarea" rows="3"></textarea>
+        </div>
+
+        <div class="row between" style="gap:10px;align-items:flex-start;">
+          <div style="flex:1.4;min-width:200px;">
+            <div class="ctrl-label mb-2">रंग थीम (Theme Palette)</div>
+            <div class="swatch-row" id="studioThemeSwatches"></div>
+          </div>
+          <div style="flex:1;min-width:155px;">
+            <label for="studioSizeSelect" class="ctrl-label">आकार (Card Size)</label>
+            <select id="studioSizeSelect" class="select select-sm mt-2" style="width:100%;">
+              <option value="landscape" selected>Landscape 3:2 (1200×800)</option>
+              <option value="square">Square 1:1 (1080×1080)</option>
+              <option value="portrait">Status 4:5 (1080×1350)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-soft row between" style="gap:8px;padding:10px;">
+          <div class="row" style="gap:6px;">
+            <button type="button" class="btn btn-sm" id="btnStudioUploadPhoto">🖼️ Add Photo</button>
+            <input type="file" id="studioPhotoInput" accept="image/*" class="hidden" />
+            <button type="button" class="btn btn-sm btn-danger hidden" id="btnStudioClearPhoto">✖ Clear Photo</button>
+          </div>
+          <div class="row" style="gap:10px;font-size:0.78rem;font-weight:600;">
+            <label class="row" style="gap:4px;cursor:pointer;"><input type="checkbox" id="chkStudioDecor" checked /> Toran</label>
+            <label class="row" style="gap:4px;cursor:pointer;"><input type="checkbox" id="chkStudioBrand" checked /> Footer</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
   (() => {
     'use strict';
@@ -1405,6 +1678,7 @@
     const BASE_MANTRAS = [{"id": "ganesh", "name": "श्री गणेश मंत्र (Ganesh Mantra)", "deity": "गणेश", "icon": "ganesh", "text": "ॐ गं गणपतये नमः", "pron": "Om • Gaṁ • Ga-ṇa-pa-ta-ye • Na-maḥ", "meaning": "I bow to Lord Ganesha, remover of obstacles and lord of wisdom.", "sanatanOrder": 1}, {"id": "shiv", "name": "पञ्चाक्षर शिव मंत्र (Shiv Mantra)", "deity": "शिव", "icon": "shiv", "text": "ॐ नमः शिवाय", "pron": "Om • Na-maḥ • Shi-vā-ya", "meaning": "I bow to Lord Shiva, the auspicious inner self and supreme consciousness.", "sanatanOrder": 2}, {"id": "vishnu", "name": "द्वादशाक्षर विष्णु मंत्र (Namo Bhagavate)", "deity": "विष्णु", "icon": "vishnu", "text": "ॐ नमो भगवते वासुदेवाय", "pron": "Om • Na-mo • Bha-ga-va-te • Vā-su-de-vā-ya", "meaning": "I bow to Lord Vasudeva (Vishnu/Krishna), the all-pervading Supreme Lord.", "sanatanOrder": 3}, {"id": "navarna", "name": "नवार्ण मंत्र (Maa Durga / Chamunda)", "deity": "माँ दुर्गा", "icon": "durga", "text": "ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे", "pron": "Om • Aiṁ • Hrīṁ • Klīṁ • Chā-muṇ-ḍā-yai • Vic-che", "meaning": "Sacred nine-syllable Navarna mantra invoking Maa Durga (Saraswati, Lakshmi, Kali) for protection, strength, and grace.", "sanatanOrder": 4}, {"id": "surya", "name": "श्री सूर्य मंत्र (Surya Mantra)", "deity": "सूर्यदेव", "icon": "surya", "text": "ॐ सूर्याय नमः", "pron": "Om • Sūr-yā-ya • Na-maḥ", "meaning": "I bow to Lord Surya, the radiant giver of vitality, clarity, and light.", "sanatanOrder": 5}, {"id": "gayatri", "name": "गायत्री मंत्र (Gayatri Mantra)", "deity": "गायत्री / सूर्य", "icon": "surya", "text": "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्", "pron": "Om • Bhūr-bhu-vaḥ • Svaḥ • Tat-sa-vi-tur • Va-re-ṇyam • Bhar-go • De-vas-ya • Dhī-ma-hi • Dhi-yo • Yo • Naḥ • Pra-cho-da-yāt", "meaning": "We meditate upon the divine radiance of Savitr (the Sun); may that supreme light illuminate our intellect.", "sanatanOrder": 0}, {"id": "mahamrityunjaya", "name": "महामृत्युञ्जय मंत्र (Mahamrityunjaya)", "deity": "शिव", "icon": "shiv", "text": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्। उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्॥", "pron": "Om • Tryam-ba-kaṁ • Ya-jā-ma-he • Su-gan-dhiṁ • Puṣ-ṭi-var-dha-nam • Ur-vā-ru-ka-mi-va • Ban-dha-nān • Mṛt-yor • Muk-ṣī-ya • Mā-mṛ-tāt", "meaning": "We worship the three-eyed Lord Shiva, who nourishes all beings; may He liberate us from fear and mortality into immortality.", "sanatanOrder": 0}, {"id": "ram_tarak", "name": "श्रीराम तारक मंत्र (Ram Tarak Mantra)", "deity": "श्रीराम", "icon": "ram", "text": "श्री राम जय राम जय जय राम", "pron": "Shrī • Rām • Jay • Rām • Jay • Jay • Rām", "meaning": "Glory to Lord Shri Ram, embodiment of dharma, compassion, and peace.", "sanatanOrder": 0}, {"id": "hare_krishna", "name": "हरे कृष्ण महामंत्र (Maha Mantra)", "deity": "राधा-कृष्ण", "icon": "krishna", "text": "हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे। हरे राम हरे राम राम राम हरे हरे॥", "pron": "Ha-re • Kṛṣ-ṇa • Ha-re • Kṛṣ-ṇa • Kṛṣ-ṇa • Kṛṣ-ṇa • Ha-re • Ha-re • Ha-re • Rā-ma • Ha-re • Rā-ma • Rā-ma • Rā-ma • Ha-re • Ha-re", "meaning": "A joyful devotional call to the divine names of Hari, Krishna, and Rama for devotion and inner bliss.", "sanatanOrder": 0}, {"id": "shanti", "name": "शान्ति मंत्र (Shanti Mantra)", "deity": "वेद / सर्वदेव", "icon": "om", "text": "ॐ सह नाववतु। सह नौ भुनक्तु। सह वीर्यं करवावहै। तेजस्वि नावधीतमस्तु मा विद्विषावहै। ॐ शान्तिः शान्तिः शान्तिः॥", "pron": "Om • Sa-ha • Nā-va-va-tu • Sa-ha • Nau • Bhu-nak-tu • Sa-ha • Vīr-yaṁ • Ka-ra-vā-va-hai • Te-jas-vi • Nā-va-dhī-ta-mas-tu • Mā • Vid-vi-ṣā-va-hai • Om • Shān-tiḥ • Shān-tiḥ • Shān-tiḥ", "meaning": "May we be protected and nourished together, work with harmony and strength, and let peace prevail in all three realms.", "sanatanOrder": 0}];
     const BASE_AARTIS = [{"id": "ganesh-aarti", "title": "गणेश जी की आरती (जय गणेश देवा)", "deity": "गणेश", "category": "ganesh", "source": "पारम्परिक श्रीगणेश आरती एवं वन्दना", "vandana": "वक्रतुण्ड महाकाय कोटिसूर्यसमप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥", "text": "जय गणेश, जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nएक दंत दयावंत, चार भुजा धारी।\nमाथे सिंदूर सोहे, मूसे की सवारी॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nपान चढ़े फल चढ़े, और चढ़े मेवा।\nलड्डुअन का भोग लगे, संत करें सेवा॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\nअंधन को आंख देत, कोढ़िन को काया।\nबांझन को पुत्र देत, निर्धन को माया॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥\n\n'सूर' श्याम शरण आए, सफल कीजे सेवा।\nमाता जाकी पार्वती, पिता महादेवा॥\nजय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥"}, {"id": "vedic-aarti", "title": "वैदिक आरती (यजुर्वेद)", "deity": "वेद / सर्वदेव", "category": "vedic", "source": "वैदिक मन्त्र (यजुर्वेद ७।१९, ३४।३२, १९।४८)", "vandana": "", "text": "ॐ ये देवासो दिव्येकादश स्थ पृथिव्यामध्येकादश स्थ।\nअप्सुक्षितो महिनैकादश स्थ ते देवासो यज्ञमिमं जुषध्वम्॥\n(यजुर्वेद ७।१९)\n\nॐ आ रात्रि पार्थिवं रजः पितुरप्रायि धामभिः।\nदिवः सदांसि बृहती वि तिष्ठस आ त्वेषं वर्तते तमः॥\n(यजुर्वेद ३४।३२)\n\nॐ इदं हविः प्रजननं मे अस्तु दशवीरं सर्वगणं स्वस्तये।\nआत्मसनि प्रजासनि पशुसनि लोकसन्यभयसनि।\nअग्निः प्रजां बहुलां मे करोत्वन्नं पयो रेतो अस्मासु धत्त॥\n(यजुर्वेद १९।४८)"}, {"id": "ganesh-gajavadana", "title": "भगवान् श्रीगणेशजी (आरति गजवदना विनायककी)", "deity": "गणेश", "category": "ganesh", "source": "पारम्परिक श्रीगणेश आरती एवं वन्दन", "vandana": "खर्वं स्थूलतनुं गजेन्द्रवदनं लम्बोदरं सुन्दरं\nप्रस्यन्दन्मदगन्धलुब्धमधुपव्यालोलगण्डस्थलम्।\nदन्ताघातविदारितारिरुधिरैः सिन्दूरशोभाकरं\nवन्दे शैलसुतासुतं गणपतिं सिद्धिप्रदं कामदम्॥", "text": "आरति गजवदना विनायककी।\nसुर-मुनि-पूजित गणनायककी॥ टेक॥\n\nएकदंत शशिभाल गजानन,\nविघ्नविनाशक शुभगुण कानन,\nशिवसुत वन्द्यमान-चतुरानन,\nदुःखविनाशक सुखदायककी॥ सुर०॥\n\nऋद्धि-सिद्धि-स्वामी समर्थ अति,\nविमल बुद्धि दाता सुविमल-मति,\nअघ-वन-दहन, अमल अबिगत गति,\nविद्या-विनय-विभव-दायककी॥ सुर०॥\n\nपिङ्गलनयन, विशाल शुंडधर,\nलम्बोदर धूम्रवर्ण शुचि वज्रांकुश-कर,\nबाधा-विपत्ति-हर,\nसुर-वन्दित सब विधि लायककी॥ सुर०॥"}, {"id": "jagdish-aarti", "title": "भगवान् जगदीश्वर (ॐ जय जगदीश हरे)", "deity": "विष्णु / जगदीश्वर", "category": "vishnu", "source": "पारम्परिक आरती एवं हरि-वन्दन", "vandana": "यं शैवाः समुपासते शिव इति ब्रह्मेति वेदान्तिनो\nबौद्धा बुद्ध इति प्रमाणपटवः कर्तेति नैयायिकाः।\nअर्हन्नित्यथ जैनशासनरताः कर्मेति मीमांसकाः\nसोऽयं वो विदधातु वाञ्छितफलं त्रैलोक्यनाथो हरिः॥", "text": "ॐ जय जगदीश हरे, प्रभु! जय जगदीश हरे॥ टेक॥\nभक्तजनोंके संकट छिनमें दूर करे॥ ॐ॥\n\nजो ध्यावै फल पावै, दुख विनसै मनका॥ प्रभु०॥\nसुख-सम्पति घर आवै, कष्ट मिटै तनका॥ ॐ॥\n\nमात-पिता तुम मेरे, शरण गहूँ किसकी॥ प्रभु०॥\nतुम बिन और न दूजा, आस करूँ जिसकी॥ ॐ॥\n\nतुम पूरन परमात्मा, तुम अन्तर्यामी॥ प्रभु०॥\nपारब्रह्म परमेश्वर, तुम सबके स्वामी॥ ॐ॥\n\nतुम करुणाके सागर तुम पालन-कर्ता॥ प्रभु०॥\nमैं मूरख खल कामी, कृपा करो भर्ता॥ ॐ॥\n\nतुम हो एक अगोचर, सबके प्राणपती॥ प्रभु०॥\nकिस बिधि मिलूँ दयामय! मैं तुमको कुमती॥ ॐ॥\n\nदीनबन्धु दुखहर्ता तुम ठाकुर मेरे॥ प्रभु०॥\nअपने हाथ उठाओ, द्वार पड़ा तेरे॥ ॐ॥\n\nविषय-विकार मिटाओ, पाप हरो देवा॥ प्रभु०॥\nश्रद्धा-भक्ति बढ़ाओ, संतनकी सेवा॥ ॐ॥"}, {"id": "shiv-omkara", "title": "भगवान् ब्रह्मा, विष्णु, महेश (जय शिव ओंकारा)", "deity": "शिव", "category": "shiv", "source": "पारम्परिक त्रिदेव आरती एवं कर्पूरगौरं वन्दना", "vandana": "कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम्।\nसदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥", "text": "जय शिव ओंकारा, भज शिव ओंकारा।\nब्रह्मा विष्णु सदाशिव अर्द्धाङ्गी धारा॥\nॐ हर हर महादेव॥\n\nएकानन चतुरानन पञ्चानन राजै।\nहंसासन गरुडासन वृषवाहन साजै॥\nॐ हर हर महादेव॥\n\nदो भुज चारु चतुर्भुज दशभुज अति सोहै।\nतीनों रूप निरखते त्रिभुवन-जन मोहै॥\nॐ हर हर महादेव॥\n\nअक्षमाला वनमाला रुण्डमाला धारी।\nत्रिपुरारी कंसारी करमाला धारी॥\nॐ हर हर महादेव॥\n\nश्वेताम्बर पीताम्बर बाघाम्बर अंगे।\nसनकादिक गरुडादिक भूतादिक संगे॥\nॐ हर हर महादेव॥\n\nकर मध्ये सुकमण्डलु चक्र शूलधारी।\nसुखकारी दुखहारी जग-पालनकारी॥\nॐ हर हर महादेव॥\n\nब्रह्मा विष्णु सदाशिव जानत अविवेका।\nप्रणवाक्षरमें शोभित ये तीनों एका॥\nॐ हर हर महादेव॥\n\nत्रिगुणस्वामिकी आरति जो कोई नर गावै।\nभनत शिवानन्द स्वामी मनवाञ्छित पावै॥\nॐ हर हर महादेव॥"}, {"id": "satyanarayan-aarti", "title": "भगवान् श्रीसत्यनारायणजी (जय लक्ष्मीरमणा)", "deity": "विष्णु / सत्यनारायण", "category": "vishnu", "source": "पारम्परिक श्रीसत्यनारायण आरती एवं विष्णु-वन्दना", "vandana": "सशङ्खचक्रं सकिरीटकुण्डलं सपीतवस्त्रं सरसीरुहेक्षणम्।\nसहारवक्षःस्थलकौस्तुभश्रियं नमामि विष्णुं शिरसा चतुर्भुजम्॥", "text": "जय लक्ष्मीरमणा, स्वामी जय लक्ष्मीरमणा।\nसत्यनारायण स्वामी जन-पातक-हरणा॥ टेक॥\n\nरत्नजटित सिंहासन अद्भुत छबि राजै।\nनारद करत निराजन घंटा ध्वनि बाजै॥ जय०॥\n\nप्रकट भये कलि कारण, द्विजको दरस दियो।\nबूढ़े ब्राह्मण बनकर कञ्चन-महल कियो॥ जय०॥\n\nदुर्बल भील कठारो, जिनपर कृपा करी।\nचन्द्रचूड़ एक राजा, जिनकी बिपति हरी॥ जय०॥\n\nवैश्य मनोरथ पायो, श्रद्धा तज दीन्हीं।\nसो फल भोग्यो प्रभुजी फिर अस्तुति कीन्हीं॥ जय०॥\n\nभाव-भक्तिके कारण छिन-छिन रूप धस्यो।\nश्रद्धा धारण कीनी, तिनको काज सस्यो॥ जय०॥\n\nग्वाल-बाल सँग राजा वनमें भक्ति करी।\nमनवाञ्छित फल दीन्हों दीनदयालु हरी॥ जय०॥\n\nचढ़त प्रसाद सवायो कदलीफल, मेवा।\nधूप-दीप-तुलसीसे राजी सत्यदेवा॥ जय०॥\n\n(सत्य) नारायणजीकी आरति जो कोई नर गावै।\nतन-मन-सुख-सम्पति मन-वाञ्छित फल पावै॥ जय०॥"}, {"id": "lakshmi-aarti", "title": "श्रीलक्ष्मीजी (ॐ जय लक्ष्मी माता)", "deity": "लक्ष्मी / देवी", "category": "devi", "source": "पारम्परिक श्रीलक्ष्मी आरती एवं वन्दना", "vandana": "महालक्ष्मि नमस्तुभ्यं नमस्तुभ्यं सुरेश्वरि।\nहरिप्रिये नमस्तुभ्यं नमस्तुभ्यं दयानिधे॥", "text": "ॐ जय लक्ष्मी माता, (मैया) जय लक्ष्मी माता।\nतुमको निसिदिन सेवत हर-विष्णू-धाता॥ टेक॥\n\nउमा, रमा, ब्रह्माणी, तुम ही जग-माता।\nसूर्य-चन्द्रमा ध्यावत, नारद ऋषि गाता॥ ॐ जय०॥\n\nदुर्गारूप निरंजनि, सुख-सम्पति दाता।\nजो कोइ तुमको ध्यावत, ऋधि-सिधि-धन पाता॥ ॐ जय०॥\n\nतुम पाताल-निवासिनि, तुम ही शुभदाता।\nकर्म-प्रभाव-प्रकाशिनि, भवनिधिकी त्राता॥ ॐ जय०॥\n\nजिस घर तुम रहती, तहँ सब सद्गुण आता।\nसब सम्भव हो जाता, मन नहिं घबराता॥ ॐ जय०॥\n\nतुम बिन यज्ञ न होते, वस्त्र न हो पाता।\nखान-पानका वैभव सब तुमसे आता॥ ॐ जय०॥\n\nशुभ-गुण-मन्दिर सुन्दर, क्षीरोदधि-जाता।\nरत्न चतुर्दश तुम बिन कोई नहिं पाता॥ ॐ जय०॥\n\nमहालक्ष्मी (जी) की आरति, जो कोई नर गाता।\nउर आनन्द समाता, पाप उतर जाता॥ ॐ जय०॥"}, {"id": "ram-kripalu", "title": "भगवान् श्रीरामचन्द्र (श्रीरामचन्द्र कृपालु भजु मन)", "deity": "श्रीराम", "category": "ram", "source": "पारम्परिक श्रीराम स्तुति (गोस्वामी तुलसीदास)", "vandana": "श्रीरामचन्द्र रघुपुङ्गव राजवर्य राजेन्द्र राम रघुनायक राघवेश।\nराजाधिराज रघुनन्दन रामचन्द्र दासोऽहमद्य भवतः शरणागतोऽस्मि॥", "text": "श्रीरामचंद्र कृपालु भजु मन हरण भव भय दारुणम्।\nनवकंजलोचन, कंज-मुख कर-कंज पद-कंजारुणम्॥\n\nकंदर्प अगणित अमित छबि, नवनील-नीरद-सुंदरम्।\nपटपीत मानहु तड़ित रुचि शुचि नौमि जनक सुता-वरम्॥\n\nभजु दीनबंधु दिनेश दानव-दैत्यवंश-निकंदनम्।\nरघुनंद आनँदकंद कोशलचंद दशरथ-नंदनम्॥\n\nसिर मुकुट कुंडल तिलक चारु उदार अंग विभूषणम्।\nआजानुभुज शर-चाप-धर संग्राम-जित-खर-दूषणम्॥\n\nइति वदति तुलसीदास शंकर-शेष-मुनि-मन-रंजनम्।\nमम हृदय कंज निवास कुरु कामादि-खल-दल-गंजनम्॥"}, {"id": "raghuvar-aarti", "title": "भगवान् मर्यादापुरुषोत्तम (आरती कीजै श्रीरघुबरकी)", "deity": "श्रीराम", "category": "ram", "source": "पारम्परिक श्रीराम आरती", "vandana": "", "text": "आरती कीजै श्रीरघुबरकी।\nसत चित आनँद शिव सुंदरकी॥ टेक॥\n\nदशरथ-तनय कौसिला-नन्दन,\nसुर-मुनि-रक्षक दैत्य-निकन्दन,\nअनुगत-भक्त भक्त-उर-चन्दन,\nमर्यादा-पुरुषोत्तम वरकी॥ आरती कीजै०॥\n\nनिर्गुन-सगुन, अरूप-रूपनिधि,\nसकल लोक-वन्दित विभिन्न विधि,\nहरण शोक-भय, दायक सब सिधि,\nमायारहित दिव्य नर-वरकी॥ आरती कीजै०॥\n\nजानकिपति सुराधिपति जगपति,\nअखिल लोक पालक त्रिलोक गति,\nविश्ववन्द्य अनवद्य अमित-मति,\nएकमात्र गति सचराचरकी॥ आरती कीजै०॥\n\nभक्त कल्पतरु-वर असुरारी,\nनाम लेत जग पावनकारी,\nशरणागत-वत्सल-व्रतधारी,\nवानर-सखा दीन-दुख-हरकी॥ आरती कीजै०॥"}, {"id": "kunjbihari-aarti", "title": "भगवान् कुंजबिहारी (आरती कुंजबिहारीकी)", "deity": "श्रीकृष्ण", "category": "krishna", "source": "पारम्परिक श्रीकृष्ण आरती एवं वन्दन", "vandana": "वन्दे नवघनश्यामं पीतकौशेयवाससम्।\nसानन्दं सुन्दरं शुद्धं श्रीकृष्णं प्रकृतेः परम्॥", "text": "आरती कुंजबिहारीकी, श्रीगिरधर कृष्नमुरारीकी॥ टेक॥\n\nगलेमें बैजंतीमाला, बजावै मुरलि मधुर बाला।\nश्रवनमें कुण्डल झलकाला, नंदके आनँद नंदलाला।\nगगन सम अंग कांति काली, राधिका चमक रही आली,\nलतनमें ठाढ़े बनमाली, भ्रमर-सी अलक, कस्तूरी-तिलक,\nचंद्र-सी झलक, ललित छबि स्यामा प्यारीकी।\nश्रीगिरधर कृष्नमुरारीकी॥\n\nकनकमय मोर-मुकुट बिलसै, देवता दरसनकों तरसै,\nगगन सों सुमन रासि बरसै, बजे मुरचंग, मधुर मिरदंग,\nग्वालिनी संग, अतुल रति गोपकुमारीकी।\nश्रीगिरधर कृष्नमुरारीकी॥\n\nजहाँ ते प्रगट भई गंगा, सकल-मल-हारिणि श्रीगंगा,\nस्मरन ते होत मोह-भंगा, बसी सिव सीस, जटाके बीच,\nहरै अघ कीच, चरण छबि श्रीबनवारीकी।\nश्रीगिरधर कृष्नमुरारीकी॥\n\nचमकती उज्ज्वल तट रेनू, बज रही बृन्दाबन बेनू,\nचहूँ दिसि गोपि ग्वाल धेनू, हँसत मृदु मंद, चाँदनी चंद,\nकटत भव-फंद, टेर सुनु दीन दुखारीकी।\nश्रीगिरधर कृष्नमुरारीकी॥\n\nआरती कुंजबिहारीकी, श्रीगिरधर कृष्नमुरारीकी॥"}, {"id": "ambe-aarti", "title": "श्रीअम्बाजी (जय अम्बे गौरी)", "deity": "दुर्गा / अम्बाजी", "category": "devi", "source": "पारम्परिक श्रीअम्बाजी आरती एवं देवी-वन्दना", "vandana": "देवि प्रपन्नार्तिहरे प्रसीद प्रसीद मातर्जगतोऽखिलस्य।\nप्रसीद विश्वेश्वरि पाहि विश्वं त्वमीश्वरी देवि चराचरस्य॥", "text": "जय अम्बे गौरी मैया जय श्यामागौरी।\nतुमको निशिदिन ध्यावत हरि ब्रह्मा शिव री॥ जय अम्बे०॥\n\nमाँग सिंदूर विराजत टीको मृगमदको।\nउज्ज्वलसे दोउ नैना, चंद्रवदन नीको॥ जय अम्बे०॥\n\nकनक समान कलेवर रक्ताम्बर राजै।\nरक्त-पुष्प गल माला, कण्ठनपर साजै॥ जय अम्बे०॥\n\nकेहरि वाहन राजत, खड्ग खपर धारी।\nसुर-नर-मुनि-जन सेवत, तिनके दुखहारी॥ जय अम्बे०॥\n\nकानन कुण्डल शोभित, नासाग्रे मोती।\nकोटिक चंद्र दिवाकर सम राजत ज्योती॥ जय अम्बे०॥\n\nशुम्भ निशुम्भ विदारे, महिषासुर-घाती।\nधूम्रविलोचन नैना निशिदिन मदमाती॥ जय अम्बे०॥\n\nचण्ड मुण्ड संहारे, शोणितबीज हरे।\nमधु कैटभ दोउ मारे, सुर भयहीन करे॥ जय अम्बे०॥\n\nब्रह्माणी, रुद्राणी तुम कमलारानी।\nआगम-निगम-बखानी, तुम शिव पटरानी॥ जय अम्बे०॥\n\nचौंसठ योगिनि गावत, नृत्य करत भैरूँ।\nबाजत ताल मृदंगा औ बाजत डमरू॥ जय अम्बे०॥\n\nतुम ही जगकी माता, तुम ही हो भरता।\nभक्तनकी दुख हरता सुख सम्पति करता॥ जय अम्बे०॥\n\nभुजा चार अति शोभित, वर-मुद्रा धारी।\nमनवाञ्छित फल पावत, सेवत नर-नारी॥ जय अम्बे०॥\n\nकंचन थाल विराजत अगर कपूर बाती।\n(श्री) मालकेतुमें राजत कोटिरतन ज्योती॥ जय अम्बे०॥\n\n(श्री) अम्बेजीकी आरति जो कोइ नर गावै।\nकहत शिवानंद स्वामी, सुख सम्पति पावै॥ जय अम्बे०॥"}, {"id": "durga-jagjanani", "title": "श्रीदुर्गाजी (जगजननी जय जय माँ)", "deity": "दुर्गा / देवी", "category": "devi", "source": "पारम्परिक श्रीदुर्गा आरती", "vandana": "", "text": "जगजननी जय! जय! माँ! जगजननी जय! जय!\nभयहारिणि, भवतारिणि, भवभामिनि जय जय॥ टेक॥\n\nतू ही सत-चित-सुखमय शुद्ध ब्रह्मरूपा।\nसत्य सनातन सुन्दर पर-शिव सुर-भूपा॥ जग०॥\n\nआदि अनादि अनामय अविचल अविनाशी।\nअमल अनन्त अगोचर अज आनँदराशी॥ जग०॥\n\nअविकारी, अघहारी, अकल कलाधारी।\nकर्ता विधि, भर्ता हरि, हर सँहारकारी॥ जग०॥\n\nतू विधि-वधू, रमा, तू उमा, महामाया।\nमूल प्रकृति, विद्या तू, तू जननी जाया॥ जग०॥\n\nराम, कृष्ण तू, सीता, ब्रजरानी राधा।\nतू वाञ्छाकल्पद्रुम हारिणि सब बाधा॥ जग०॥\n\nदश विद्या, नव दुर्गा नाना शस्त्रकरा।\nअष्टमातृका, योगिनि, नव-नव-रूप-धरा॥ जग०॥\n\nतू परधामनिवासिनि, महाविलासिनि तू।\nतू ही श्मशानविहारिणि, ताण्डवलासिनि तू॥ जग०॥\n\nसुर-मुनि-मोहिनि सौम्या तू शोभाधारा।\nविवसन विकट-सरूपा, प्रलयमयी धारा॥ जग०॥\n\nतू ही स्नेहसुधामयि, तू अति गरलमना।\nरत्नविभूषित तू ही, तू ही अस्थि-तना॥ जग०॥\n\nमूलाधारनिवासिनि, इह-पर-सिद्धिप्रदे।\nकालातीता काली, कमला तू वरदे॥ जग०॥\n\nशक्ति शक्तिधर तू ही नित्य अभेदमयी।\nभेदप्रदर्शिनि वाणी विमले! वेदत्रयी॥ जग०॥\n\nहम अति दीन दुखी माँ! विपत-जाल घेरे।\nहैं कपूत अति कपटी, पर बालक तेरे॥ जग०॥\n\nनिज स्वभाववश जननी! दयादृष्टि कीजै।\nकरुणा कर करुणामयि! चरण-शरण दीजै॥ जग०॥"}, {"id": "surya-aarti", "title": "भगवान् सूर्य (जय कश्यप-नन्दन)", "deity": "सूर्यदेव", "category": "surya_river", "source": "पारम्परिक श्रीसूर्य आरती एवं वन्दना", "vandana": "नमो नमस्तेऽस्तु सदा विभावसो सर्वात्मने सप्तहयाय भानवे।\nअनन्तशक्तिर्मणिभूषणेन ददस्व भक्तिं मम मुक्तिमव्ययाम्॥", "text": "जय कश्यप-नन्दन, ॐ जय अदिति-नन्दन।\nत्रिभुवन-तिमिर-निकन्दन भक्त-हृदय-चन्दन॥ टेक॥\n\nसप्त-अश्वरथ राजित एक चक्रधारी।\nदुखहारी, सुखकारी, मानस-मल-हारी॥ जय०॥\n\nसुर-मुनि-भूसुर-वंदित, विमल विभवशाली।\nअघ-दल-दलन दिवाकर दिव्य किरण माली॥ जय०॥\n\nसकल-सुकर्म-प्रसविता सविता शुभकारी।\nविश्व-विलोचन मोचन भव-बंधन भारी॥ जय०॥\n\nकमल-समूह-विकासक, नाशक त्रय तापा।\nसेवत सहज हरत अति मनसिज-संतापा॥ जय०॥\n\nनेत्र-व्याधि-हर सुरवर भू-पीड़ा-हारी।\nवृष्टि-विमोचन संतत परहित-व्रतधारी॥ जय०॥\n\nसूर्यदेव करुणाकर अब करुणा कीजै।\nहर अज्ञान-मोह सब तत्त्वज्ञान दीजै॥ जय०॥"}, {"id": "hanuman-aarti", "title": "श्रीहनुमान्ललाजी (आरती कीजै हनुमानललाकी)", "deity": "हनुमान्जी", "category": "ram", "source": "पारम्परिक श्रीहनुमान आरती एवं वन्दन", "vandana": "अतुलितबलधामं हेमशैलाभदेहं\nदनुजवनकृशानुं ज्ञानिनामग्रगण्यम्।\nसकलगुणनिधानं वानराणामधीशं\nरघुपतिवरदूतं वातजातं नमामि॥", "text": "आरती कीजै हनुमानललाकी।\nदुष्टदलन रघुनाथ कलाकी॥ टेक॥\n\nजाके बलसे गिरिवर काँपै।\nरोग दोष जाके निकट न झाँपै॥\n\nअंजनिपुत्र महा बलदाई।\nसंतनके प्रभु सदा सहाई॥\n\nदे बीरा रघुनाथ पठाये।\nलंका जारि सीय सुधि लाये॥\n\nलंका-सो कोट समुद्र-सी खाई।\nजात पवनसुत बार न लाई॥\n\nलंका जारि असुर संहारे।\nसीतारामजीके काज सँवारे॥\n\nलक्ष्मण मूर्छित पड़े सकारे।\nआनि सजीवन प्रान उबारे॥\n\nपैठि पताल तोरि जम-कारे।\nअहिरावनकी भुजा उखारे॥\n\nबायें भुजा असुरदल मारे।\nदहिने भुजा संतजन तारे॥\n\nसुर नर मुनि आरती उतारे।\nजय जय जय हनुमान उचारे॥\n\nकंचन थार कपूर लौ छाई।\nआरति करत अंजना माई॥\n\nजो हनुमानजीकी आरति गावै।\nबसि बैकुंठ परम पद पावै॥"}, {"id": "ganga-aarti", "title": "श्रीगङ्गाजी (जय गङ्गा मैया)", "deity": "गङ्गाजी", "category": "surya_river", "source": "पारम्परिक श्रीगङ्गा आरती एवं वन्दन", "vandana": "पापापहारि दुरितारि तरङ्गधारि शैलप्रचारि गिरिराजगुहाविदारि।\nझङ्कारकारि हरिपादरजोऽपहारि गाङ्गं पुनातु सततं शुभकारि वारि॥", "text": "जय गङ्गा मैया-माँ जय सुरसरि मैया।\nभव-वारिधि उद्धारिणि अतिहि सुदृढ़ नैया॥\n\nहरि-पद-पद्म-प्रसूता विमल वारिधारा।\nब्रह्मद्रव भागीरथि शुचि पुण्यागारा॥\n\nशंकर-जटा बिहारिणि हारिणि त्रय-तापा।\nसगर-पुत्र-गण-तारिणि, हरणि सकल पापा॥\n\n'गङ्गा-गङ्गा' जो जन उच्चारत मुखसों।\nदूर देशमें स्थित भी तुरत तरत सुखसों॥\n\nमृतकी अस्थि तनिक तुव जल-धारा पावै।\nसो जन पावन होकर परम धाम जावै॥\n\nतव तटबासी तरुवर, जल-थल-चरप्राणी।\nपक्षी-पशु-पतंग गति पावें निर्वाणी॥\n\nमातु! दयामयि कीजै दीननपर दाया।\nप्रभु-पद-पद्म मिलाकर हरि लीजै माया॥"}, {"id": "gomata-aarti", "title": "श्रीगोमाता (आरति श्रीगैया-मैयाकी)", "deity": "गोमाता", "category": "surya_river", "source": "पारम्परिक श्रीगोमाता आरती", "vandana": "", "text": "आरति श्रीगैया-मैयाकी।\nआरति-हरनि विश्वधैयाकी॥ टेक॥\n\nअर्थकाम-सद्धर्म-प्रदायिनि।\nअविचल अमल मुक्तिपददायिनि।\nसुर-मानव सौभाग्यविधायिनि,\nप्यारी पूज्य नंद-छैयाकी॥ आरति०॥\n\nअखिल विश्व प्रतिपालिनि माता,\nमधुर अमिय दुग्धान्न प्रदाता।\nरोग-शोक-संकट परित्राता,\nभवसागर हित दृढ़ नैयाकी॥ आरति०॥\n\nआयु-ओज-आरोग्यविकाशिनि,\nदुःख-दैन्य-दारिद्रय-विनाशिनि।\nसुषमा-सौख्य-समृद्धि-प्रकाशिनि,\nविमल विवेक-बुद्धि-दैयाकी॥ आरति०॥\n\nसेवक हो, चाहे दुखदाई,\nसम पय-सुधा पियावति माई।\nशत्रु-मित्र सबको सुखदाई,\nस्नेह-स्वभाव-विश्व-जैयाकी॥ आरति०॥"}, {"id": "ramayan-aarti", "title": "श्रीरामायणजी (आरति श्रीरामायनजी की)", "deity": "श्रीरामायणजी", "category": "granth", "source": "पारम्परिक श्रीरामायण आरती", "vandana": "", "text": "आरति श्रीरामायनजी की,\nकीरति कलित ललित सिय पी की॥ टेक॥\n\nगावत ब्रह्मादिक मुनि नारद,\nबालमीक बिग्यान-बिसारद।\nसुक सनकादि शेष अरु सारद,\nबरनि पवनसुत कीरति नीकी॥ आरति०॥\n\nगावत बेद पुरान अष्टदस,\nछओ सास्त्र सब ग्रंथन को रस।\nमुनि जन धन संतन को सरबस,\nसार अंस संमत सबही की॥ आरति०॥\n\nगावत संतत संभु भवानी\nअरु घटसंभव मुनि बिग्यानी।\nब्यास आदि कबिबर्ज बखानी,\nकागभुसुंडि गरुड के ही की॥ आरति०॥\n\nकलिमल-हरनि बिषय रस फीकी,\nसुभग सिंगार मुक्ति जुबती की।\nदलन रोग भव मूरि अमी की,\nतात मात सब बिधि तुलसी की॥ आरति०॥"}, {"id": "gita-aarti", "title": "श्रीमद्भगवद्गीता (आरति श्रीभगवद्गीताकी)", "deity": "श्रीमद्भगवद्गीता", "category": "granth", "source": "पारम्परिक श्रीमद्भगवद्गीता आरती", "vandana": "", "text": "आरति श्रीभगवद्गीताकी॥ टेक॥\n\nवासुदेव-श्रीमुखकी बानी,\nआध्यात्मिक कृतियनकी रानी,\nविजय-विभूति-मुक्तिकी दानी,\nमुद-मंगलमय सुपुनीताकी॥ आरति०॥\n\nमहाभारते व्यासविगुम्फित,\nसमराङ्गणमें पार्थ प्रबोधित,\nसुर-नर-मुनि सबही सों वन्दित,\nपाप-पुञ्ज-कुञ्जर-चीताकी॥ आरति०॥\n\nमर्म त्यागको सत्य सुझावनि,\nदुरित द्वैत दुख दूरि नसावनि,\nअद्वैतामृत-धार बहावनि,\nभव-दसकन्ध सती सीताकी॥ आरति०॥\n\nउपनिषदनको सार सुहावन,\nअनासक्त शुभ काज करावन,\nमन-वच-कर्म संत-मन-भावन,\nभक्ति-ज्ञान-जुग जग-जीताकी॥ आरति०॥\n\nरवि-कर भ्रम-तम-तोम-निवारिणि,\nविमल-विवेक विश्व विस्तारिणि,\nसुमति-सुधर्म-सुराज्य प्रचारिणि,\n'दामोदर' अनुपम गीताकी॥ आरति०॥"}, {"id": "saraswati-aarti", "title": "माँ सरस्वती की आरती (जय सरस्वती माता)", "deity": "माँ सरस्वती", "category": "devi", "source": "पारम्परिक माँ सरस्वती आरती एवं वन्दन", "vandana": "या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता\nया वीणावरदण्डमण्डितकरा या श्वेतपद्मासना।\nया ब्रह्माच्युतशङ्करप्रभृतिभिर्देवैः सदा वन्दिता\nसा मां पातु सरस्वती भगवती निःशेषजाड्यापहा॥", "text": "जय सरस्वती माता, मैया जय सरस्वती माता।\nसद्गुण, वैभवशालिनि, त्रिभुवन विख्याता॥ जय०॥\n\nचन्द्रवदनि, पद्मासिनि द्युति मङ्गलकारी।\nसोहे हंस-सवारी, अतुल तेजधारी॥ जय०॥\n\nबायें कर में वीणा, दूजे कर माला।\nशीश मुकुट-मणि सोहे, गले मोतियन माला॥ जय०॥\n\nदेव शरण में आये, उनका उद्धार किया।\nपैठि मंथरा दासी, असुर-संहार किया॥ जय०॥\n\nवेद-ज्ञान-प्रदायिनि, बुद्धि-प्रकाश करो।\nमोहाज्ञान तिमिर का सत्वर नाश करो॥ जय०॥\n\nधूप-दीप-फल-मेवा—पूजा स्वीकार करो।\nज्ञान-चक्षु दे माता, सब गुण-ज्ञान भरो॥ जय०॥\n\nमाँ सरस्वती की आरती, जो कोई जन गावे।\nहितकारी, सुखकारी ज्ञान-भक्ति पावे॥ जय०॥"}];
     const BASE_GRANTH = [{"id": "hc_1", "granth": "Hanuman Chalisa", "ref": "दोहा १", "verse": "श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥", "meaning": "Cleansing the mirror of my mind with the dust of my Guru's lotus feet, I describe the pure glory of Shri Ram, bestower of the four fruits of life."}, {"id": "hc_2", "granth": "Hanuman Chalisa", "ref": "दोहा २", "verse": "बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार। बल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥", "meaning": "Knowing myself lacking in wisdom, I remember Pavan Kumar (Hanuman). Grant me strength, intellect, and knowledge, and remove all sorrows and flaws."}, {"id": "hc_3", "granth": "Hanuman Chalisa", "ref": "चौपाई १", "verse": "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥", "meaning": "Victory to Hanuman, ocean of wisdom and virtue; victory to the Lord of Vanaras, illuminator of the three worlds."}, {"id": "hc_4", "granth": "Hanuman Chalisa", "ref": "चौपाई २", "verse": "राम दूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥", "meaning": "Messenger of Ram, abode of incomparable strength, son of Anjani, known as the son of the Wind."}, {"id": "hc_5", "granth": "Hanuman Chalisa", "ref": "चौपाई ३", "verse": "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥", "meaning": "Mighty hero with a diamond-strong body; remover of evil thoughts and companion of pure intellect."}, {"id": "hc_6", "granth": "Hanuman Chalisa", "ref": "चौपाई ४", "verse": "कंचन बरन बिराज सुबेसा। कानन कुंडल कुंचित केसा॥", "meaning": "Golden-complexioned and splendidly attired, wearing earrings and with curly hair."}, {"id": "hc_7", "granth": "Hanuman Chalisa", "ref": "चौपाई ५", "verse": "हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥", "meaning": "Holding a thunderbolt mace and flag in hand, adorned with the sacred thread across your shoulder."}, {"id": "hc_8", "granth": "Hanuman Chalisa", "ref": "चौपाई ६", "verse": "संकर सुवन केसरीनंदन। तेज प्रताप महा जग बंदन॥", "meaning": "Embodiment of Shiva, son of Kesari; revered throughout the world for your brilliance and glory."}, {"id": "hc_9", "granth": "Hanuman Chalisa", "ref": "चौपाई ७", "verse": "बिद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥", "meaning": "Wise, virtuous, and supremely skillful, always eager to serve Shri Ram's mission."}, {"id": "hc_10", "granth": "Hanuman Chalisa", "ref": "चौपाई ८", "verse": "प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥", "meaning": "You delight in listening to the divine deeds of the Lord; Ram, Lakshman, and Sita dwell in your heart."}, {"id": "hc_11", "granth": "Hanuman Chalisa", "ref": "चौपाई ९", "verse": "सूक्ष्म रूप धरि सियहिं दिखावा। बिकट रूप धरि लंक जरावा॥", "meaning": "Taking a subtle form you appeared before Sita; taking a fierce form you burned Lanka."}, {"id": "hc_12", "granth": "Hanuman Chalisa", "ref": "चौपाई १०", "verse": "भीम रूप धरि असुर संहारे। रामचंद्र के काज सँवारे॥", "meaning": "Assuming a gigantic form you vanquished demons and accomplished Shri Ramchandra's mission."}, {"id": "hc_13", "granth": "Hanuman Chalisa", "ref": "चौपाई ११", "verse": "लाय सजीवन लखन जियाये। श्रीरघुबीर हरषि उर लाये॥", "meaning": "Bringing the Sanjivani herb you revived Lakshman; Shri Ram embraced you with joy."}, {"id": "hc_14", "granth": "Hanuman Chalisa", "ref": "चौपाई १२", "verse": "रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥", "meaning": "Shri Ram praised you greatly, saying you are as dear to Him as His brother Bharat."}, {"id": "hc_15", "granth": "Hanuman Chalisa", "ref": "चौपाई १३", "verse": "सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥", "meaning": "'May the thousand-headed Sheshnag sing your glory' — saying this, Shri Ram held you to His heart."}, {"id": "hc_16", "granth": "Hanuman Chalisa", "ref": "चौपाई १४", "verse": "सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥", "meaning": "Sages like Sanak, Brahma, Narad, Saraswati, and Sheshnag sing your praise."}, {"id": "hc_17", "granth": "Hanuman Chalisa", "ref": "चौपाई १५", "verse": "जम कुबेर दिगपाल जहाँ ते। कबि कोबिद कहि सके कहाँ ते॥", "meaning": "Even Yama, Kubera, and the guardians of directions — how can poets fully recount your glory?"}, {"id": "hc_18", "granth": "Hanuman Chalisa", "ref": "चौपाई १६", "verse": "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥", "meaning": "You helped Sugriva by uniting him with Shri Ram and restoring him to the throne."}, {"id": "hc_19", "granth": "Hanuman Chalisa", "ref": "चौपाई १७", "verse": "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥", "meaning": "Vibhishana heeded your counsel and became the King of Lanka, as the whole world knows."}, {"id": "hc_20", "granth": "Hanuman Chalisa", "ref": "चौपाई १८", "verse": "जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥", "meaning": "Though the Sun is thousands of yojanas away, you leaped and swallowed it thinking it a sweet fruit."}, {"id": "hc_21", "granth": "Hanuman Chalisa", "ref": "चौपाई १९", "verse": "प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥", "meaning": "Placing the Lord's signet ring in your mouth, you crossed the mighty ocean with ease."}, {"id": "hc_22", "granth": "Hanuman Chalisa", "ref": "चौपाई २०", "verse": "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥", "meaning": "All difficult tasks in the world become effortless through your grace."}, {"id": "hc_23", "granth": "Hanuman Chalisa", "ref": "चौपाई २१", "verse": "राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥", "meaning": "You are the guardian at Shri Ram's door; none can enter without your permission."}, {"id": "hc_24", "granth": "Hanuman Chalisa", "ref": "चौपाई २२", "verse": "सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥", "meaning": "All happiness is found in your refuge; with you as protector, what is there to fear?"}, {"id": "hc_25", "granth": "Hanuman Chalisa", "ref": "चौपाई २३", "verse": "आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥", "meaning": "You alone can contain your own immense radiance; all three worlds tremble at your roar."}, {"id": "hc_26", "granth": "Hanuman Chalisa", "ref": "चौपाई २४", "verse": "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥", "meaning": "No evil spirits or negative forces come near when the name of Mahavir is uttered."}, {"id": "hc_27", "granth": "Hanuman Chalisa", "ref": "चौपाई २५", "verse": "नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥", "meaning": "Disease vanishes and all pain fades when one continuously remembers the brave Hanuman."}, {"id": "hc_28", "granth": "Hanuman Chalisa", "ref": "चौपाई २६", "verse": "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥", "meaning": "Hanuman frees from every crisis those who meditate on him in thought, deed, and word."}, {"id": "hc_29", "granth": "Hanuman Chalisa", "ref": "चौपाई २७", "verse": "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥", "meaning": "Shri Ram, the ascetic King, reigns supreme over all; you accomplished all His tasks."}, {"id": "hc_30", "granth": "Hanuman Chalisa", "ref": "चौपाई २८", "verse": "और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥", "meaning": "Whoever comes to you with sincere wishes attains boundless fulfillment in life."}, {"id": "hc_31", "granth": "Hanuman Chalisa", "ref": "चौपाई २९", "verse": "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥", "meaning": "Your glory shines across all four Yugas, illuminating the entire universe."}, {"id": "hc_32", "granth": "Hanuman Chalisa", "ref": "चौपाई ३०", "verse": "साधु-संत के तुम रखवारे। असुर निकंदन राम दुलारे॥", "meaning": "Protector of saints and sages, destroyer of evil, beloved of Shri Ram."}, {"id": "hc_33", "granth": "Hanuman Chalisa", "ref": "चौपाई ३१", "verse": "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥", "meaning": "Bestower of the eight siddhis and nine nidhis — such is the boon granted by Mother Sita."}, {"id": "hc_34", "granth": "Hanuman Chalisa", "ref": "चौपाई ३२", "verse": "राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥", "meaning": "You hold the elixir of devotion to Ram; remain forever the devoted servant of Raghupati."}, {"id": "hc_35", "granth": "Hanuman Chalisa", "ref": "चौपाई ३३", "verse": "तुम्हरे भजन राम को पावै। जनम-जनम के दुख बिसरावै॥", "meaning": "By singing your praise one reaches Shri Ram and forgets the sorrows of countless births."}, {"id": "hc_36", "granth": "Hanuman Chalisa", "ref": "चौपाई ३४", "verse": "अन्तकाल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥", "meaning": "At the end of life one attains Shri Ram's abode, and is known forever as a devotee of Hari."}, {"id": "hc_37", "granth": "Hanuman Chalisa", "ref": "चौपाई ३५", "verse": "और देवता चित्त न धरई। हनुमत सेइ सर्ब सुख करई॥", "meaning": "Even without turning the mind elsewhere, serving Hanuman brings all true well-being."}, {"id": "hc_38", "granth": "Hanuman Chalisa", "ref": "चौपाई ३६", "verse": "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥", "meaning": "Calamities are cut away and all suffering ends for one who remembers mighty Hanuman."}, {"id": "hc_39", "granth": "Hanuman Chalisa", "ref": "चौपाई ३७", "verse": "जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥", "meaning": "Victory, victory, victory to Lord Hanuman! Shower grace upon me like a supreme Guru."}, {"id": "hc_40", "granth": "Hanuman Chalisa", "ref": "चौपाई ३८", "verse": "जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥", "meaning": "Whoever recites this a hundred times is freed from bondage and attains great joy."}, {"id": "hc_41", "granth": "Hanuman Chalisa", "ref": "चौपाई ३९", "verse": "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥", "meaning": "Whoever reads this Hanuman Chalisa attains spiritual fulfillment — Lord Shiva himself is witness."}, {"id": "hc_42", "granth": "Hanuman Chalisa", "ref": "चौपाई ४०", "verse": "तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥", "meaning": "Tulsidas is forever the servant of Hari; O Lord, make my heart your eternal abode."}, {"id": "hc_43", "granth": "Hanuman Chalisa", "ref": "दोहा ३ (समापन)", "verse": "पवनतनय संकट हरन, मंगल मूरति रूप। राम लखन सीता सहित, हृदय बसहु सुर भूप॥", "meaning": "O Son of the Wind, remover of troubles, embodiment of auspiciousness — dwell in my heart with Ram, Lakshman, and Sita."}, {"id": "dc_1", "granth": "Durga Chalisa", "ref": "दोहा १", "verse": "नमो नमो दुर्गे सुख करनी। नमो नमो दुर्गे दुख हरनी॥", "meaning": "Salutations to Maa Durga, bestower of happiness and remover of sorrow."}, {"id": "dc_2", "granth": "Durga Chalisa", "ref": "चौपाई १", "verse": "निरंकार है ज्योति तुम्हारी। तिहूँ लोक फैली उजियारी॥", "meaning": "Formless is your divine radiance, illuminating all three worlds."}, {"id": "dc_3", "granth": "Durga Chalisa", "ref": "चौपाई २", "verse": "शशि ललाट मुख महाविशाला। नेत्र लाल भृकुटि विकराला॥", "meaning": "Moon graces your forehead, radiant is your face, with fiery red eyes and majestic brows."}, {"id": "dc_4", "granth": "Durga Chalisa", "ref": "चौपाई ३", "verse": "रूप मातु को अधिक सुहावे। दरश करत जन अति सुख पावे॥", "meaning": "Most charming is the Mother's form; devotees attain immense joy at her darshan."}, {"id": "dc_5", "granth": "Durga Chalisa", "ref": "चौपाई ४", "verse": "तुम संसार शक्ति लै कीना। पालन हेतु अन्न धन दीना॥", "meaning": "You created the universe through Shakti and provide nourishment and abundance to sustain it."}, {"id": "dc_6", "granth": "Durga Chalisa", "ref": "चौपाई ५", "verse": "अन्नपूर्णा हुई जग पाला। तुम ही आदि सुन्दरी बाला॥", "meaning": "As Annapurna you nurture the world; you are the primordial divine beauty."}, {"id": "dc_7", "granth": "Durga Chalisa", "ref": "चौपाई ६", "verse": "प्रलयकाल सब नाशन हारी। तुम गौरी शिवशंकर प्यारी॥", "meaning": "At dissolution you withdraw all creation; you are Gauri, beloved of Lord Shiva."}, {"id": "dc_8", "granth": "Durga Chalisa", "ref": "चौपाई ७", "verse": "शिव योगी तुम्हरे गुण गावें। ब्रह्मा विष्णु तुम्हें नित ध्यावें॥", "meaning": "Shiva and yogis sing your glory; Brahma and Vishnu meditate upon you daily."}, {"id": "dc_9", "granth": "Durga Chalisa", "ref": "चौपाई ८", "verse": "रूप सरस्वती को तुम धारा। दे सुबुद्धि ऋषि मुनिन उबारा॥", "meaning": "Taking the form of Saraswati, you bestowed wisdom and uplifted sages and seers."}, {"id": "dc_10", "granth": "Durga Chalisa", "ref": "चौपाई ९", "verse": "धरयो रूप नरसिंह को अम्बा। परगट भई फाड़कर खम्बा॥", "meaning": "Manifesting as Narasimha's fierce power, you emerged splitting the pillar."}, {"id": "dc_11", "granth": "Durga Chalisa", "ref": "चौपाई १०", "verse": "रक्षा करि प्रह्लाद बचायो। हिरण्याक्ष को स्वर्ग पठायो॥", "meaning": "Protecting Prahlada, you vanquished tyranny and liberated the demon."}, {"id": "dc_12", "granth": "Durga Chalisa", "ref": "चौपाई ११", "verse": "लक्ष्मी रूप धरो जग माहीं। श्री नारायण अंग समाहीं॥", "meaning": "As Lakshmi you grace the world, ever abiding with Shri Narayana."}, {"id": "dc_13", "granth": "Durga Chalisa", "ref": "चौपाई १२", "verse": "क्षीरसिन्धु में करत विलासा। दयासिन्धु दीजै मन आसा॥", "meaning": "Dwelling in the ocean of milk, O ocean of mercy, fulfill my sincere prayers."}, {"id": "dc_14", "granth": "Durga Chalisa", "ref": "चौपाई १३", "verse": "हिंगलाज में तुम्हीं भवानी। महिमा अमित न जात बखानी॥", "meaning": "At Hinglaj you shine as Bhavani; your boundless glory cannot be fully described."}, {"id": "dc_15", "granth": "Durga Chalisa", "ref": "चौपाई १४", "verse": "मातंगी अरु धूमावति माता। भुवनेश्वरी बगला सुख दाता॥", "meaning": "You are Matangi, Dhumavati, Bhuvaneshwari, and Bagalamukhi, bestower of well-being."}, {"id": "dc_16", "granth": "Durga Chalisa", "ref": "चौपाई १५", "verse": "श्री भैरवी तारा जग तारिणी। छिन्नमस्ता भव दुख निवारिणी॥", "meaning": "You are Bhairavi, Tara, savior of the world, and Chhinnamasta, remover of worldly grief."}, {"id": "dc_17", "granth": "Durga Chalisa", "ref": "चौपाई १६", "verse": "केहरि वाहन सोह भवानी। लांगुर वीर चलत अगवानी॥", "meaning": "Majestic upon the lion you ride, O Bhavani, led forward by brave Hanuman."}, {"id": "dc_18", "granth": "Durga Chalisa", "ref": "चौपाई १७", "verse": "कर में खप्पर खड्ग विराजै। जाको देख काल डर भाजै॥", "meaning": "Holding bowl and sword in your hands, even time flees in awe before you."}, {"id": "dc_19", "granth": "Durga Chalisa", "ref": "चौपाई १८", "verse": "सोहै अस्त्र और त्रिशूला। जाते उठत शत्रु हिय शूला॥", "meaning": "Adorned with weapons and trident, striking terror into the hearts of negativity."}, {"id": "dc_20", "granth": "Durga Chalisa", "ref": "चौपाई १९", "verse": "नगरकोट में तुम्हीं विराजत। तिहुँलोक में डंका बाजत॥", "meaning": "In Nagarkot you preside; your fame resounds across the three worlds."}, {"id": "dc_21", "granth": "Durga Chalisa", "ref": "चौपाई २०", "verse": "शुम्भ निशुम्भ दानव तुम मारे। रक्तबीज शंखन संहारे॥", "meaning": "You slew Shumbha, Nishumbha, and vanquished Raktabija and his legions."}, {"id": "dc_22", "granth": "Durga Chalisa", "ref": "चौपाई २१", "verse": "महिषासुर नृप अति अभिमानी। जेहि अघ भार मही अकुलानी॥", "meaning": "The proud king Mahishasura weighed down the earth with adharma."}, {"id": "dc_23", "granth": "Durga Chalisa", "ref": "चौपाई २२", "verse": "रूप कराल कालिका धारा। सेन सहित तुम तिहि संहारा॥", "meaning": "Assuming the fierce form of Kalika, you destroyed him along with his army."}, {"id": "dc_24", "granth": "Durga Chalisa", "ref": "चौपाई २३", "verse": "परी गाढ़ संतन पर जब जब। भई सहाय मातु तुम तब तब॥", "meaning": "Whenever devotees faced grave peril, O Mother, you rushed to their aid."}, {"id": "dc_25", "granth": "Durga Chalisa", "ref": "चौपाई २४", "verse": "अमरपुरी अरु बासव लोका। तब महिमा सब रहे अशोका॥", "meaning": "In heaven and across realms, your glory keeps all beings free from sorrow."}, {"id": "dc_26", "granth": "Durga Chalisa", "ref": "चौपाई २५", "verse": "ज्वाला में है ज्योति तुम्हारी। तुम्हें सदा पूजें नर-नारी॥", "meaning": "At Jwala shines your eternal flame; men and women worship you forever."}, {"id": "dc_27", "granth": "Durga Chalisa", "ref": "चौपाई २६", "verse": "प्रेम भक्ति से जो यश गावें। दुख दारिद्र निकट नहिं आवें॥", "meaning": "Whoever sings your praise with love and devotion stays untouched by grief and poverty."}, {"id": "dc_28", "granth": "Durga Chalisa", "ref": "चौपाई २७", "verse": "ध्यावे तुम्हें जो नर मन लाई। जन्म-मरण ताकौ छुटि जाई॥", "meaning": "Those who meditate on you wholeheartedly are liberated from the cycle of birth and death."}, {"id": "dc_29", "granth": "Durga Chalisa", "ref": "चौपाई २८", "verse": "जोगी सुर मुनि कहत पुकारी। योग न हो बिन शक्ति तुम्हारी॥", "meaning": "Yogis, gods, and sages proclaim: true yoga is impossible without your Shakti."}, {"id": "dc_30", "granth": "Durga Chalisa", "ref": "चौपाई २९", "verse": "शंकर आचारज तप कीनो। काम अरु क्रोध जीति सब लीनो॥", "meaning": "Adi Shankaracharya performed deep penance, conquering desire and anger."}, {"id": "dc_31", "granth": "Durga Chalisa", "ref": "चौपाई ३०", "verse": "निशिदिन ध्यान धरो शंकर को। काहु काल नहिं सुमिरो तुमको॥", "meaning": "Absorbed in meditating upon Shiva, he forgot for a moment to invoke you."}, {"id": "dc_32", "granth": "Durga Chalisa", "ref": "चौपाई ३१", "verse": "शक्ति रूप का मरम न पायो। शक्ति गई तब मन पछतायो॥", "meaning": "He had not yet grasped the secret of Shakti; when strength waned, he understood."}, {"id": "dc_33", "granth": "Durga Chalisa", "ref": "चौपाई ३२", "verse": "शरणागत हुई कीर्ति बखानी। जय जय जय जगदम्ब भवानी॥", "meaning": "Taking refuge, he sang your glory: 'Victory, victory to Jagadamba Bhavani!'"}, {"id": "dc_34", "granth": "Durga Chalisa", "ref": "चौपाई ३३", "verse": "भई प्रसन्न आदि जगदम्बा। दई शक्ति नहिं कीन विलम्बा॥", "meaning": "Pleased, the primordial Mother restored his strength without delay."}, {"id": "dc_35", "granth": "Durga Chalisa", "ref": "चौपाई ३४", "verse": "मोको मातु कष्ट अति घेरो। तुम बिन कौन हरै दुख मेरो॥", "meaning": "O Mother, troubles surround me; who besides you can remove my pain?"}, {"id": "dc_36", "granth": "Durga Chalisa", "ref": "चौपाई ३५", "verse": "आशा तृष्णा निपट सतावें। रिपु मूरख मोह अति द्रावें॥", "meaning": "Desires, cravings, and delusion torment the restless mind."}, {"id": "dc_37", "granth": "Durga Chalisa", "ref": "चौपाई ३६", "verse": "शत्रु नाश कीजै महारानी। सुमिरौं इकचित तुम्हें भवानी॥", "meaning": "Destroy all negativity, O Empress; I remember you with single-minded devotion."}, {"id": "dc_38", "granth": "Durga Chalisa", "ref": "चौपाई ३७", "verse": "करो कृपा हे मातु दयाला। ऋद्धि-सिद्धि दै करहु निहाला॥", "meaning": "Shower mercy upon me, compassionate Mother; bless me with fulfillment and grace."}, {"id": "dc_39", "granth": "Durga Chalisa", "ref": "चौपाई ३८", "verse": "जब लगि जिऊँ दया फल पाऊँ। तुम्हरो यश मैं सदा सुनाऊँ॥", "meaning": "As long as I live, may I receive your grace and always speak your glory."}, {"id": "dc_40", "granth": "Durga Chalisa", "ref": "चौपाई ३९", "verse": "दुर्गा चालीसा जो कोई गावै। सब सुख भोग परमपद पावै॥", "meaning": "Whoever sings this Durga Chalisa attains worldly peace and the supreme state."}, {"id": "dc_41", "granth": "Durga Chalisa", "ref": "चौपाई ४०", "verse": "देवीदास शरण निज जानी। करहु कृपा जगदम्ब भवानी॥", "meaning": "Knowing Devidas seeks your shelter, shower your grace, O Jagadamba Bhavani."}, {"id": "dc_42", "granth": "Durga Chalisa", "ref": "दोहा २ (समापन)", "verse": "शरणागत रक्षिणी, भक्त वत्सला माता। जय जगदम्बे जय अम्बे, विश्व की विधाता॥", "meaning": "Protector of those who surrender, loving Mother of devotees — victory to Jagadamba, creator of the universe."}, {"id": "bg_1", "granth": "Bhagavad Gita", "ref": "अध्याय २, श्लोक ४७", "verse": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥", "meaning": "You have a right to perform your duty alone, never to its fruits; neither let the fruits motivate you nor become attached to inaction."}, {"id": "bg_2", "granth": "Bhagavad Gita", "ref": "अध्याय २, श्लोक १४", "verse": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥", "meaning": "Heat and cold, pleasure and pain come and go like passing seasons; endure them calmly, O Arjuna."}, {"id": "bg_3", "granth": "Bhagavad Gita", "ref": "अध्याय ४, श्लोक ७", "verse": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥", "meaning": "Whenever righteousness declines and unrighteousness rises, O Arjuna, I manifest Myself."}, {"id": "bg_4", "granth": "Bhagavad Gita", "ref": "अध्याय ४, श्लोक ८", "verse": "परित्राणाय साधूनां विनाशाय च दुष्कृताम्। धर्मसंस्थापनार्थाय सम्भवामि युगे युगे॥", "meaning": "To protect the virtuous, eliminate evil, and re-establish dharma, I appear age after age."}, {"id": "bg_5", "granth": "Bhagavad Gita", "ref": "अध्याय ६, श्लोक ५", "verse": "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥", "meaning": "Lift yourself by your own mind and do not degrade yourself; the mind alone is your friend and also your enemy."}, {"id": "bg_6", "granth": "Bhagavad Gita", "ref": "अध्याय ९, श्लोक २२", "verse": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते। तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥", "meaning": "For those who worship Me with undivided devotion, I personally preserve what they have and provide what they need."}, {"id": "bg_7", "granth": "Bhagavad Gita", "ref": "अध्याय १८, श्लोक ६६", "verse": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज। अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥", "meaning": "Surrender all worries unto Me alone; I shall liberate you from all sins — do not grieve."}, {"id": "sk_1", "granth": "Sundarkand", "ref": "श्लोक १", "verse": "शान्तं शाश्वतमप्रमेयमनघं निर्वाणशान्तिप्रदं ब्रह्माशम्भुफणीन्द्रसेव्यमनिशं वेदान्तवेद्यं विभुम्।", "meaning": "I bow to Shri Ram — peaceful, eternal, immeasurable, pure, giver of supreme peace, adored by Brahma, Shiva, and Sheshnag."}, {"id": "sk_2", "granth": "Sundarkand", "ref": "श्लोक ३", "verse": "अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम्। सकलगुणनिधानं वानराणामधीशं रघुपतिवरदूतं वातजातं नमामि॥", "meaning": "I bow to Hanuman, abode of matchless strength, golden-hued, foremost among the wise, repository of all virtues, and beloved messenger of Shri Ram."}, {"id": "sk_3", "granth": "Sundarkand", "ref": "प्रारम्भ चौपाई", "verse": "जामवंत के बचन सुहाए। सुनि हनुमंत हृदय अति भाए॥", "meaning": "Hearing Jambavan's encouraging words, Hanuman's heart filled with joy and resolve."}, {"id": "sk_4", "granth": "Sundarkand", "ref": "सुंदरकांड सूत्र", "verse": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥", "meaning": "Enter the city and accomplish every task, keeping the King of Ayodhya (Shri Ram) enshrined in your heart."}, {"id": "sk_5", "granth": "Sundarkand", "ref": "शरणागति चौपाई", "verse": "जो नर अरु नारी करहिं भजन रघुबीर को। तिन्ह की सदा बिपति हरत कृपासिंधु रघुबीर सो॥", "meaning": "For all who remember Shri Ram with devotion, the compassionate Lord always removes distress."}, {"id": "rc_1", "granth": "Ramcharitmanas", "ref": "बालकांड मङ्गलाचरण १", "verse": "वर्णानामर्थसंघानां रसानां छन्दसामपि। मङ्गलानां च कर्त्तारौ वन्दे वाणीविनायकौ॥", "meaning": "I bow to Goddess Saraswati and Lord Ganesha, creators of letters, meanings, sentiments, meters, and all auspiciousness."}, {"id": "rc_2", "granth": "Ramcharitmanas", "ref": "बालकांड मङ्गलाचरण २", "verse": "भवानीशङ्करौ वन्दे श्रद्धाविश्वासरूपिणौ। याभ्यां विना न पश्यन्ति सिद्धाः स्वान्तःस्थमीश्वरम्॥", "meaning": "I bow to Maa Parvati and Lord Shiva, embodiments of faith and trust, without whom even sages cannot perceive God within."}, {"id": "rc_3", "granth": "Ramcharitmanas", "ref": "बालकांड चौपाई", "verse": "मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजिर बिहारी॥", "meaning": "Abode of auspiciousness and remover of misfortune — shower your grace, O Shri Ram, who played in King Dasharatha's courtyard."}, {"id": "rc_4", "granth": "Ramcharitmanas", "ref": "बालकांड चौपाई", "verse": "होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥", "meaning": "Whatever Shri Ram has ordained will surely come to pass; why multiply anxious arguments?"}, {"id": "rc_5", "granth": "Ramcharitmanas", "ref": "उत्तरकांड दोहा", "verse": "रघुकुल रीति सदा चलि आई। प्रान जाहुँ पर बचन न जाई॥", "meaning": "Such has ever been the tradition of Raghu's clan: life may pass, yet a solemn promise is never broken."}, {"id": "ds_1", "granth": "Durga Saptashati", "ref": "या देवी सर्वभूतेषु (शक्ति)", "verse": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥", "meaning": "To the Divine Mother who abides in all beings as Power (Shakti) — salutations again and again."}, {"id": "ds_2", "granth": "Durga Saptashati", "ref": "या देवी सर्वभूतेषु (बुद्धि)", "verse": "या देवी सर्वभूतेषु बुद्धिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥", "meaning": "To the Divine Mother who abides in all beings as Wisdom (Buddhi) — salutations again and again."}, {"id": "ds_3", "granth": "Durga Saptashati", "ref": "या देवी सर्वभूतेषु (शान्ति)", "verse": "या देवी सर्वभूतेषु शान्तिरूपेण संस्थिता। नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥", "meaning": "To the Divine Mother who abides in all beings as Peace (Shanti) — salutations again and again."}, {"id": "ds_4", "granth": "Durga Saptashati", "ref": "सर्वमङ्गल माङ्गल्ये", "verse": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके। शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥", "meaning": "O auspiciousness of all auspicious things, fulfiller of all righteous goals, refuge of all, Gauri Narayani — salutations to you."}, {"id": "ds_5", "granth": "Durga Saptashati", "ref": "शरणागत दीनार्त", "verse": "शरणागतदीनार्तपरित्राणपरायणे। सर्वस्यार्तिहरे देवि नारायणि नमोऽस्तु ते॥", "meaning": "O protector of the humble and distressed who seek refuge, remover of every suffering — salutations to you, Narayani."}];
+    const FESTIVAL_CARDS = [{"id": "ram-navami", "titleHi": "शुभ राम नवमी", "titleEn": "Ram Navami", "deity": "प्रभु श्रीराम", "cat": "ram", "emblem": "bow", "motif": "rays", "theme": "saffron", "tagline": "जय श्री राम • मर्यादा पुरुषोत्तम प्रभु श्रीराम की कृपा", "wishes": {"hi": "प्रभु श्रीराम की कृपा से आपका जीवन सुख, शांति, धर्म और समृद्धि से आलोकित हो। शुभ राम नवमी!", "en": "May Lord Shri Ram bless your home with peace, dharma, courage, and boundless joy. Happy Ram Navami!", "bi": "जय श्री राम! May Prabhu Shri Ram guide every step with peace and grace. शुभ राम नवमी!"}}, {"id": "navdurga", "titleHi": "शुभ नवरात्रि - नवदुर्गा", "titleEn": "Navdurga / Navratri", "deity": "माँ दुर्गा", "cat": "devi", "emblem": "trishul_lotus", "motif": "petals", "theme": "maroon", "tagline": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता • जय माता दी", "wishes": {"hi": "माँ दुर्गा के नौ पावन स्वरूप आपके घर में शक्ति, बुद्धि, सुख-शांति और उत्तम स्वास्थ्य का वरदान दें। शुभ नवरात्रि!", "en": "May the nine divine forms of Maa Durga bless you with strength, wisdom, harmony, and good health. Happy Navratri!", "bi": "जय माता दी! May Maa Navdurga shower strength, peace & prosperity on your family. शुभ नवरात्रि!"}}, {"id": "dussehra", "titleHi": "विजयादशमी - दशहरा", "titleEn": "Dussehra (Vijayadashami)", "deity": "श्रीराम / धर्म विजय", "cat": "ram", "emblem": "arrow_sun", "motif": "fireworks", "theme": "royal", "tagline": "अधर्म पर धर्म की विजय • सत्यमेव जयते", "wishes": {"hi": "विजयादशमी का यह पावन पर्व आपके जीवन से सभी बाधाएँ दूर करे और सत्य व सफलता की नई राह खोले। शुभ दशहरा!", "en": "May truth and goodness prevail in every endeavor, bringing clarity, victory, and happiness to your home. Happy Dussehra!", "bi": "अधर्म पर धर्म की विजय! Wishing you triumph, positivity & light always. शुभ विजयादशमी!"}}, {"id": "diwali", "titleHi": "शुभ दीपावली", "titleEn": "Diwali (Deepawali)", "deity": "माँ लक्ष्मी व श्री गणेश", "cat": "diwali", "emblem": "panch_diya", "motif": "fireworks", "theme": "midnight", "tagline": "तमसो मा ज्योतिर्गमय • सुख, समृद्धि व प्रकाश", "wishes": {"hi": "माँ लक्ष्मी और श्री गणेश की कृपा से आपका घर दीपों के प्रकाश, सुख, शांति और अक्षय समृद्धि से जगमगाता रहे। शुभ दीपावली!", "en": "May Maa Lakshmi and Lord Ganesha illuminate your home with warmth, harmony, good health, and prosperity. Happy Diwali!", "bi": "शुभ दीपावली! May the light of diyas bring peace, joy & abundance to your family. Happy Diwali!"}}, {"id": "mahashivratri", "titleHi": "महाशिवरात्रि", "titleEn": "Mahashivratri", "deity": "भगवान शिव", "cat": "shiv", "emblem": "shivling", "motif": "stars", "theme": "shiva", "tagline": "ॐ नमः शिवाय • हर हर महादेव", "wishes": {"hi": "देवाधिदेव महादेव और माता पार्वती की अनुकंपा से आपके जीवन में शांति, सद्बुद्धि और सकारात्मक ऊर्जा बनी रहे। हर हर महादेव!", "en": "May Lord Shiva and Maa Parvati bless you with inner stillness, strength, wisdom, and auspicious beginnings. Happy Mahashivratri!", "bi": "ॐ नमः शिवाय! Wishing you serenity, devotion & Mahadev's grace. महाशिवरात्रि की शुभकामनाएँ!"}}, {"id": "janmashtami", "titleHi": "श्रीकृष्ण जन्माष्टमी", "titleEn": "Krishna Janmashtami", "deity": "भगवान श्रीकृष्ण", "cat": "krishna", "emblem": "bansuri", "motif": "stars", "theme": "peacock", "tagline": "जय श्री कृष्ण • हरे कृष्ण हरे कृष्ण", "wishes": {"hi": "मुरली मनोहर श्रीकृष्ण की बाँसुरी की मधुर तान आपके जीवन में प्रेम, आनंद और शांति का संचार करे। शुभ जन्माष्टमी!", "en": "May Lord Shri Krishna fill your life with devotion, love, wisdom, and joyous moments. Happy Janmashtami!", "bi": "जय श्री कृष्ण! May Kanha's blessings brighten every day with love & joy. शुभ जन्माष्टमी!"}}, {"id": "makar-sankranti", "titleHi": "मकर संक्रांति", "titleEn": "Makar Sankranti", "deity": "भगवान सूर्य देव", "cat": "surya", "emblem": "surya_kite", "motif": "kites", "theme": "sky", "tagline": "ॐ सूर्याय नमः • उत्तरायण का पावन पर्व", "wishes": {"hi": "भगवान सूर्य देव का तेज आपके जीवन में नई ऊर्जा, उत्तम आरोग्य और खुशियों की मिठास भर दे। शुभ मकर संक्रांति!", "en": "May the warmth of Surya Dev bring bright hopes, good health, and soaring happiness into your year. Happy Makar Sankranti!", "bi": "तिल-गुड़ की मिठास और सूर्य देव की कृपा बनी रहे! Warm wishes for a bright harvest season. शुभ मकर संक्रांति!"}}, {"id": "ganesh-chaturthi", "titleHi": "शुभ गणेशोत्सव", "titleEn": "Ganesh Chaturthi", "deity": "श्री गणेश", "cat": "ganesh_hanuman", "emblem": "ganesh", "motif": "petals", "theme": "saffron", "tagline": "ॐ गं गणपतये नमः • गणपति बप्पा मोरया", "wishes": {"hi": "विघ्नहर्ता श्री गणेश आपके हर कार्य को निर्विघ्न पूर्ण करें और घर में रिद्धि-सिद्धि व मंगल का वास हो। गणपति बप्पा मोरया!", "en": "May Lord Ganesha remove every obstacle and bless your home with wisdom, joy, and new beginnings. Ganpati Bappa Morya!", "bi": "गणपति बप्पा मोरया! Wishing you obstacle-free paths, wisdom & happiness. शुभ गणेश चतुर्थी!"}}, {"id": "hanuman-jayanti", "titleHi": "हनुमान जन्मोत्सव", "titleEn": "Hanuman Janmotsav", "deity": "श्री हनुमान", "cat": "ganesh_hanuman", "emblem": "gada", "motif": "rays", "theme": "saffron", "tagline": "जय बजरंगबली • बल, बुद्धि, विद्या के दाता", "wishes": {"hi": "संकट मोचन वीर हनुमान आपको अदम्य साहस, शक्ति, उत्तम स्वास्थ्य और अटूट भक्ति का आशीर्वाद दें। जय श्री राम, जय बजरंगबली!", "en": "May Lord Hanuman bless you with unwavering strength, courage, wisdom, and peace of mind. Happy Hanuman Janmotsav!", "bi": "जय बजरंगबली! May Sankat Mochan guard you with strength & serenity. हनुमान जन्मोत्सव की शुभकामनाएँ!"}}, {"id": "holi", "titleHi": "शुभ होली", "titleEn": "Holi", "deity": "राधा-कृष्ण", "cat": "krishna", "emblem": "holi", "motif": "gulal", "theme": "gulal", "tagline": "रंग, प्रेम व उमंग का पावन पर्व • राधे राधे", "wishes": {"hi": "राधा-कृष्ण के स्नेह से सजे इस रंगोत्सव में आपका जीवन सुख, स्वास्थ्य और खुशियों के इंद्रधनुषी रंगों से महक उठे। शुभ होली!", "en": "May the joyous colors of Holi fill your family with love, laughter, forgiveness, and vibrant health. Happy Holi!", "bi": "राधे राधे! Wishing you a joyful festival splashed with love, warmth & bright colors. शुभ होली!"}}, {"id": "dhanteras", "titleHi": "शुभ धनतेरस", "titleEn": "Dhanteras", "deity": "माँ लक्ष्मी, कुबेर व धन्वन्तरि", "cat": "diwali", "emblem": "kalash", "motif": "stars", "theme": "maroon", "tagline": "आरोग्य, शुभता व अक्षय समृद्धि का पर्व", "wishes": {"hi": "भगवान धन्वन्तरि, माँ लक्ष्मी और कुबेर जी की कृपा से आपके परिवार को उत्तम स्वास्थ्य और निरंतर समृद्धि प्राप्त हो। शुभ धनतेरस!", "en": "May Lord Dhanvantari, Maa Lakshmi, and Kuber bless you with vitality, peace, and lasting abundance. Happy Dhanteras!", "bi": "शुभ धनतेरस! Wishing your home health, harmony & golden prosperity. Happy Dhanteras!"}}, {"id": "bhai-dooj", "titleHi": "शुभ भाई दूज", "titleEn": "Bhai Dooj", "deity": "यमुना जी व पारिवारिक स्नेह", "cat": "diwali", "emblem": "tilak_thali", "motif": "petals", "theme": "maroon", "tagline": "भाई-बहन के अटूट स्नेह व दीर्घायु का पर्व", "wishes": {"hi": "स्नेह और विश्वास के इस पावन बंधन पर ईश्वर सभी भाई-बहनों को दीर्घायु, सुख और सदैव साथ का आशीर्वाद दें। शुभ भाई दूज!", "en": "Celebrating the timeless bond of sibling affection with prayers for health, joy, and lifelong togetherness. Happy Bhai Dooj!", "bi": "शुभ भाई दूज! Prayers for joy, protection & lifelong warmth between siblings. Happy Bhai Dooj!"}}, {"id": "dev-deepawali", "titleHi": "शुभ देव दीपावली", "titleEn": "Dev Deepawali", "deity": "महादेव व माँ गंगा", "cat": "diwali", "emblem": "ghat_diya", "motif": "stars", "theme": "midnight", "tagline": "कार्तिक पूर्णिमा • पावन घाटों पर देवताओं का दीप उत्सव", "wishes": {"hi": "कार्तिक पूर्णिमा की पावन देव दीपावली पर माँ गंगा और देवाधिदेव महादेव आपके जीवन को निर्मल प्रकाश से भर दें। शुभ देव दीपावली!", "en": "May the sacred glow of Dev Deepawali purify the heart and illuminate your home with calm and grace. Happy Dev Deepawali!", "bi": "हर हर गंगे, हर हर महादेव! May this sacred festival of lights bring peace & radiance. शुभ देव दीपावली!"}}, {"id": "basant-panchami", "titleHi": "शुभ बसंत पंचमी", "titleEn": "Basant Panchami", "deity": "माँ सरस्वती", "cat": "devi", "emblem": "veena", "motif": "petals", "theme": "lotus", "tagline": "या कुन्देन्दुतुषारहारधवला • ज्ञान, कला व विद्या", "wishes": {"hi": "वीणावादिनी माँ सरस्वती की कृपा से आपके जीवन में ज्ञान का प्रकाश, मधुर वाणी और सृजनशीलता निरंतर बढ़े। शुभ बसंत पंचमी!", "en": "May Goddess Saraswati bless you and your children with wisdom, curiosity, creativity, and gentle speech. Happy Basant Panchami!", "bi": "जय माँ सरस्वती! Wishing you knowledge, creativity & golden spring joy. शुभ बसंत पंचमी!"}}, {"id": "durga-ashtami", "titleHi": "दुर्गा अष्टमी - महानवमी", "titleEn": "Durga Ashtami / Mahanavami", "deity": "माँ महागौरी व सिद्धिदात्री", "cat": "devi", "emblem": "trishul_lotus", "motif": "petals", "theme": "maroon", "tagline": "सर्वमङ्गल माङ्गल्ये शिवे सर्वार्थसाधिके", "wishes": {"hi": "माँ महागौरी और माँ सिद्धिदात्री आपके परिवार की समस्त मनोकामनाएँ पूर्ण करें तथा सुख-समृद्धि बनाए रखें। शुभ दुर्गा अष्टमी!", "en": "May Maa Mahagauri and Siddhidatri bless your household with protection, purity, and fulfillment. Happy Durga Ashtami!", "bi": "सर्वमङ्गल माङ्गल्ये! Prayers for Mother's grace, peace & well-being. शुभ दुर्गा अष्टमी व महानवमी!"}}, {"id": "chhath-puja", "titleHi": "शुभ छठ पूजा", "titleEn": "Chhath Puja", "deity": "भगवान सूर्य व छठी मैया", "cat": "surya", "emblem": "chhath", "motif": "rays", "theme": "saffron", "tagline": "आस्था, स्वच्छता व प्रकृति उपासना का महापर्व", "wishes": {"hi": "सूर्य देव और छठी मैया की पावन कृपा से आपके परिवार में सुख, शांति, उत्तम स्वास्थ्य और समृद्धि सदैव बनी रहे। शुभ छठ पूजा!", "en": "May Surya Dev and Chhathi Maiya bless your family with purity, health, gratitude, and enduring happiness. Happy Chhath Puja!", "bi": "जय छठी मैया! Wishing you radiant health, serenity & family blessings. छठ महापर्व की शुभकामनाएँ!"}}, {"id": "ganga-dussehra", "titleHi": "शुभ गंगा दशहरा", "titleEn": "Ganga Dussehra", "deity": "माँ गंगा", "cat": "surya", "emblem": "ghat_diya", "motif": "petals", "theme": "sky", "tagline": "हर हर गंगे • पवित्रता और करुणा की धारा", "wishes": {"hi": "माँ गंगा की पावन धारा आपके मन को निर्मलता, जीवन को शांति और परिवार को शुभ आशीर्वाद प्रदान करे। हर हर गंगे!", "en": "May the serene grace of Maa Ganga wash away worries and bring clarity, peace, and renewal. Happy Ganga Dussehra!", "bi": "हर हर गंगे! May Maa Ganga bless your life with purity & calm. शुभ गंगा दशहरा!"}}, {"id": "shravan-somwar", "titleHi": "शुभ श्रावण सोमवार", "titleEn": "Shravan Somwar", "deity": "भगवान शिव", "cat": "shiv", "emblem": "shivling", "motif": "petals", "theme": "emerald", "tagline": "ॐ त्र्यम्बकं यजामहे • जय भोलेनाथ", "wishes": {"hi": "पावन श्रावण सोमवार के दिन भगवान भोलेनाथ आपके सभी मनोरथ पूर्ण करें और घर में शांति व आरोग्य का वास हो। हर हर महादेव!", "en": "On this auspicious Shravan Monday, may Lord Shiva bestow peace, good health, and spiritual strength. Har Har Mahadev!", "bi": "जय भोलेनाथ! Wishing you peace, devotion & blessings this holy Shravan. शुभ श्रावण सोमवार!"}}, {"id": "raksha-bandhan", "titleHi": "शुभ रक्षा बंधन", "titleEn": "Raksha Bandhan", "deity": "रक्षा सूत्र व पारिवारिक स्नेह", "cat": "other", "emblem": "rakhi", "motif": "petals", "theme": "maroon", "tagline": "विश्वास, प्रेम और सुरक्षा का पावन बंधन", "wishes": {"hi": "रक्षा का यह पावन सूत्र आपके संबंधों में मधुरता, विश्वास और जीवन में सदैव खुशियों की सौगात लाए। शुभ रक्षा बंधन!", "en": "May this sacred thread of Rakhi strengthen love, trust, protection, and joy across every generation. Happy Raksha Bandhan!", "bi": "शुभ रक्षा बंधन! Celebrating love, care & lifelong bonds. Happy Raksha Bandhan!"}}, {"id": "rath-yatra", "titleHi": "जगन्नाथ रथ यात्रा", "titleEn": "Rath Yatra", "deity": "प्रभु जगन्नाथ, बलभद्र व सुभद्रा", "cat": "other", "emblem": "chakra", "motif": "rays", "theme": "saffron", "tagline": "जय जगन्नाथ • करूणा और समरसता की यात्रा", "wishes": {"hi": "महाप्रभु श्री जगन्नाथ, भाई बलभद्र और माता सुभद्रा की कृपा से आपके जीवन पथ पर सदा सुख और मंगल रहे। जय जगन्नाथ!", "en": "May Lord Jagannath, Balabhadra, and Subhadra bless your life journey with peace, humility, and joy. Jay Jagannath!", "bi": "जय जगन्नाथ! Wishing you a blessed journey filled with grace & harmony. शुभ रथ यात्रा!"}}, {"id": "guru-purnima", "titleHi": "शुभ गुरु पूर्णिमा", "titleEn": "Guru Purnima", "deity": "गुरु परंपरा व महर्षि वेदव्यास", "cat": "other", "emblem": "guru_moon", "motif": "stars", "theme": "royal", "tagline": "गुरुर्ब्रह्मा गुरुर्विष्णुः • नमन एवं कृतज्ञता", "wishes": {"hi": "अज्ञान के अंधकार से ज्ञान के प्रकाश की ओर ले जाने वाले सभी गुरुजनों को कोटि-कोटि नमन। शुभ गुरु पूर्णिमा!", "en": "Offering heartfelt gratitude to every teacher and mentor who lights the path with wisdom and compassion. Happy Guru Purnima!", "bi": "गुरुजनों को सादर नमन! Gratitude to all mentors guiding us toward light. शुभ गुरु पूर्णिमा!"}}, {"id": "akshaya-tritiya", "titleHi": "शुभ अक्षय तृतीया", "titleEn": "Akshaya Tritiya", "deity": "भगवान विष्णु व माँ लक्ष्मी", "cat": "other", "emblem": "kalash", "motif": "rays", "theme": "lotus", "tagline": "अक्षय पुण्य, सुख और शुभ आरंभ का पर्व", "wishes": {"hi": "अक्षय तृतीया का यह शुभ दिन आपके जीवन में अक्षय पुण्य, सुख, स्वास्थ्य और नई उपलब्धियों की शुरुआत करे। शुभ अक्षय तृतीया!", "en": "May this auspicious day bring endless goodwill, noble beginnings, health, and lasting abundance. Happy Akshaya Tritiya!", "bi": "शुभ अक्षय तृतीया! Wishing you timeless blessings, harmony & auspicious beginnings!"}}, {"id": "tulsi-vivah", "titleHi": "तुलसी विवाह व देवउठनी एकादशी", "titleEn": "Tulsi Vivah / Ekadashi", "deity": "श्री शालिग्राम व माता तुलसी", "cat": "other", "emblem": "tulsi", "motif": "petals", "theme": "emerald", "tagline": "पावन मांगलिक उत्सव • सुख, शांति व सौभाग्य", "wishes": {"hi": "भगवान श्रीहरि और माता तुलसी की कृपा से आपके आंगन में सदा मंगल, प्रेम, शुद्धि और खुशियों की हरियाली रहे। शुभ तुलसी विवाह!", "en": "May Lord Vishnu and Maa Tulsi bless your home with purity, harmony, and joyful celebrations ahead. Happy Tulsi Vivah!", "bi": "शुभ देवउठनी एकादशी व तुलसी विवाह! May your home blossom with warmth, peace & blessings!"}}, {"id": "karwa-chauth", "titleHi": "शुभ करवा चौथ", "titleEn": "Karwa Chauth", "deity": "माँ पार्वती, शिव व चंद्र देव", "cat": "devi", "emblem": "karwa_moon", "motif": "stars", "theme": "maroon", "tagline": "अखंड सौभाग्य, प्रेम व समर्पण का पर्व", "wishes": {"hi": "चंद्र देव की शीतल किरणें और माँ पार्वती का आशीर्वाद आपके दांपत्य जीवन में सदा प्रेम, विश्वास और सुख बनाए रखे। शुभ करवा चौथ!", "en": "May the glow of the moon and Maa Parvati's blessings keep love, health, and togetherness shining brightly. Happy Karwa Chauth!", "bi": "शुभ करवा चौथ! Wishes for enduring love, peace & joyful companionship!"}}, {"id": "govardhan-puja", "titleHi": "गोवर्धन पूजा - अन्नकूट", "titleEn": "Govardhan Puja", "deity": "श्री गिरिराज जी व श्रीकृष्ण", "cat": "krishna", "emblem": "bansuri", "motif": "petals", "theme": "emerald", "tagline": "प्रकृति आभार एवं श्री गिरिराज धरण की कृपा", "wishes": {"hi": "श्री गिरिराज जी और भगवान श्रीकृष्ण आपके घर को अन्न, धन, प्रेम और प्रकृति की समृद्धि से सदैव परिपूर्ण रखें। शुभ गोवर्धन पूजा!", "en": "May Shri Krishna and Govardhan Maharaj bless your home with nourishment, gratitude, and protection. Happy Govardhan Puja!", "bi": "जय श्री गिरिराज धरण! Wishing you abundance, peace & gratitude. शुभ गोवर्धन पूजा!"}}, {"id": "sharad-purnima", "titleHi": "शुभ शरद पूर्णिमा", "titleEn": "Sharad Purnima", "deity": "चंद्र देव व माँ लक्ष्मी", "cat": "other", "emblem": "guru_moon", "motif": "moonlight", "theme": "midnight", "tagline": "शीतल चाँदनी, अमृत वर्षा एवं माँ लक्ष्मी की कृपा", "wishes": {"hi": "शरद पूर्णिमा की उज्ज्वल चाँदनी आपके मन को शांति, तन को आरोग्य और जीवन को माँ लक्ष्मी के आशीर्वाद से भर दे। शुभ शरद पूर्णिमा!", "en": "May the luminous silver moonlight of Sharad Purnima shower serenity, health, and grace upon your family. Happy Sharad Purnima!", "bi": "शुभ शरद पूर्णिमा! May calm moonlight bring wellness, peace & prosperity to all!"}}];
     const SHALAKA_CHAUPAIS = [{"id": 1, "kand": "बालकांड (Bal Kand)", "verdict": "shubh", "verdictHi": "अति शुभ (सफलता)", "verdictEn": "Very Auspicious — Wish Fulfilled", "chaupai": "सुनु सिय सत्य असीस हमारी। पूजिहि मन कामना तुम्हारी॥", "phalHi": "प्रभु और माता सीता के आशीर्वाद से आपका मनोरथ अवश्य पूर्ण होगा। कार्य को निष्ठा और श्रद्धा के साथ आगे बढ़ाएँ।", "phalEn": "Your heartfelt wish is blessed to succeed. Move forward with faith, sincerity, and steady effort.", "cells": ["सु", "नु", "सि", "य", "स", "त्", "य", "अ", "सी", "स", "ह", "मा", "री", "पू", "जि", "हि", "म", "न", "का", "म", "ना", "तु", "म्", "हा", "री"]}, {"id": 2, "kand": "सुंदरकांड (Sundar Kand)", "verdict": "shubh", "verdictHi": "शुभ (उत्तम फल)", "verdictEn": "Auspicious — Proceed with Faith", "chaupai": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥", "phalHi": "भगवान श्रीराम का स्मरण कर कार्य आरम्भ करें। सभी बाधाएँ दूर होंगी और कार्य में सफलता मिलेगी।", "phalEn": "Begin your endeavor keeping Shri Ram in your heart. Obstacles ease and the task leads to success.", "cells": ["प्र", "बि", "सि", "न", "ग", "र", "की", "जे", "स", "ब", "का", "जा", "हृ", "द", "यँ", "रा", "खि", "को", "स", "ल", "पु", "र", "रा", "जा", "॥"]}, {"id": 3, "kand": "बालकांड (Bal Kand)", "verdict": "shubh", "verdictHi": "शुभ (स्पष्टता व सुख)", "verdictEn": "Auspicious — Clarity & Relief", "chaupai": "उघरहिं बिमल बिलोचन ही के। मिटहिं दोष दुख भव रजनी के॥", "phalHi": "मन का भ्रम और संदेह दूर होगा। समस्याएँ समाप्त होंगी और अच्छा समय आरम्भ होने के संकेत हैं।", "phalEn": "Confusion clears, hidden doubts fade, and troubles begin lifting away toward brighter days.", "cells": ["उ", "घ", "र", "हिं", "बि", "म", "ल", "बि", "लो", "च", "न", "ही", "के", "मि", "ट", "हिं", "दो", "ष", "दु", "ख", "भ", "व", "रज", "नी", "के"]}, {"id": 4, "kand": "बालकांड (Bal Kand)", "verdict": "sandeh", "verdictHi": "संदेह (प्रभु पर छोड़ें)", "verdictEn": "Uncertain — Surrender & Wait", "chaupai": "होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥", "phalHi": "अधिक तर्क या चिंता न करें। जो श्रीराम की इच्छा है वही होगा — धैर्य रखें और अपना कर्तव्य करते रहें।", "phalEn": "Do not over-analyze or force the outcome. What Shri Ram has ordained will unfold — stay patient and keep doing your duty.", "cells": ["हो", "इ", "हि", "सो", "इ", "जो", "रा", "म", "र", "चि", "रा", "खा", "को", "क", "रि", "त", "र्", "क", "ब", "ढ़ा", "वै", "सा", "खा", "रा", "म"]}, {"id": 5, "kand": "बालकांड (Bal Kand)", "verdict": "sandeh", "verdictHi": "सावधानी (मिश्रित फल)", "verdictEn": "Mixed / Caution — Guard Your Values", "chaupai": "बिधि बस सुजन कुसंगत परहीं। फनि मनि सम निज गुन अनुसरहीं॥", "phalHi": "संगति और परिस्थितियों में सावधानी रखें। अपने सद्विचार, सत्य और ईमानदारी न छोड़ें — समय अनुकूल होगा।", "phalEn": "Be mindful of your surroundings and associations. Hold firmly to your integrity and values; stay calm through the test.", "cells": ["बि", "धि", "ब", "स", "सुज", "न", "कु", "संग", "त", "प", "र", "हीं", "फ", "नि", "म", "नि", "स", "म", "निज", "गु", "न", "अनु", "स", "र", "हीं"]}, {"id": 6, "kand": "बालकांड (Bal Kand)", "verdict": "shubh", "verdictHi": "शुभ (सत्संग व लाभ)", "verdictEn": "Auspicious — Harmony & Support", "chaupai": "मुद मंगलमय संत समाजू। जो जग जंगम तीरथराजू॥", "phalHi": "सज्जनों और हितैषियों के सहयोग से कार्य सिद्ध होगा। आनंद और मंगल का वातावरण बनेगा।", "phalEn": "Good company, mentors, and well-wishers support your goal. Joy, peace, and positive progress await.", "cells": ["मु", "द", "मं", "ग", "ल", "म", "य", "सं", "त", "स", "मा", "जू", "जो", "ज", "ग", "जं", "ग", "म", "ती", "र", "थ", "रा", "जू", "रा", "म"]}, {"id": 7, "kand": "सुंदरकांड (Sundar Kand)", "verdict": "shubh", "verdictHi": "अति शुभ (संकट निवारण)", "verdictEn": "Very Auspicious — Adversity Turns Friendly", "chaupai": "गरल सुधा रिपु करहिं मिताई। गोपद सिंधु अनल सितलाई॥", "phalHi": "श्रीराम की कृपा से विपरीत परिस्थितियाँ भी अनुकूल बन जाएँगी और कठिन कार्य सरल हो जाएगा।", "phalEn": "By grace, even tough odds turn favorable, opposition softens, and major hurdles become manageable.", "cells": ["ग", "र", "ल", "सु", "धा", "रि", "पु", "क", "र", "हिं", "मि", "ता", "ई", "गो", "प", "द", "सिं", "धु", "अ", "न", "ल", "सि", "त", "ला", "ई"]}, {"id": 8, "kand": "लंकाकांड (Lanka Kand)", "verdict": "ashubh", "verdictHi": "प्रतिकूल (अभी प्रतीक्षा करें)", "verdictEn": "Caution — Not the Right Time", "chaupai": "बरुन कुबेर सुरेस समीरा। रन सन्मुख धरि काहु न धीरा॥", "phalHi": "वर्तमान में इस कार्य की स्थिति अनुकूल नहीं दिख रही। जल्दबाजी न करें, ईश्वर का स्मरण करें और पुनः विचार करें।", "phalEn": "Conditions look unfavorable right now. Pause before acting, reconsider your approach, and seek guidance through prayer.", "cells": ["ब", "रु", "न", "कु", "बे", "र", "सु", "रे", "स", "स", "मी", "रा", "र", "न", "स", "न्", "मु", "ख", "ध", "रि", "का", "हु", "न", "धी", "रा"]}, {"id": 9, "kand": "बालकांड (Bal Kand)", "verdict": "shubh", "verdictHi": "अति शुभ (मनोरथ सिद्धि)", "verdictEn": "Very Auspicious — Desires Granted", "chaupai": "सुफल मनोरथ होहुँ तुम्हारे। राम लखनु सुनि भए सुखारे॥", "phalHi": "आपकी अभिलाषा पूर्ण होगी और मन में संतोष व प्रसन्नता का संचार होगा।", "phalEn": "Your sincere effort bears good fruit, bringing fulfillment, happiness, and peace of mind.", "cells": ["सु", "फ", "ल", "म", "नो", "र", "थ", "हो", "हुँ", "तु", "म्", "हा", "रे", "रा", "म", "ल", "ख", "नु", "सु", "नि", "भ", "ए", "सु", "खा", "रे"]}];
 
     const SANATAN_ORDER_IDS = ['ganesh', 'shiv', 'vishnu', 'navarna', 'surya'];
@@ -1480,7 +1754,9 @@
         customGranth: [],
         deityPhotos: {},
         sessions: [],
-        shalakaHistory: []
+        shalakaHistory: [],
+        cardSenderName: '',
+        cardFavorites: []
       };
     }
 
@@ -1500,6 +1776,8 @@
           if (!Array.isArray(state.customGranth)) state.customGranth = [];
           if (!Array.isArray(state.sessions)) state.sessions = [];
           if (!Array.isArray(state.shalakaHistory)) state.shalakaHistory = [];
+          if (!Array.isArray(state.cardFavorites)) state.cardFavorites = [];
+          if (typeof state.cardSenderName !== 'string') state.cardSenderName = '';
           if (!state.deityPhotos || typeof state.deityPhotos !== 'object') state.deityPhotos = {};
         }
       } catch (e) {
@@ -2117,7 +2395,7 @@
     // =========================================================================
     // ROCK-SOLID TAB SWITCHING (Pure CSS + Event Delegation + Global API)
     // =========================================================================
-    const VALID_TABS = ['jaap', 'mantras', 'aarti', 'shalaka', 'granth', 'log'];
+    const VALID_TABS = ['jaap', 'mantras', 'aarti', 'shalaka', 'cards', 'granth', 'log'];
 
     function switchTab(tabId) {
       const target = VALID_TABS.includes(tabId) ? tabId : 'jaap';
@@ -2130,6 +2408,7 @@
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
+      if (target === 'cards') renderCardsThumbnailsLazy();
       if (target === 'log') renderLogTab();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3183,8 +3462,1343 @@
       });
     }
 
+
     // =========================================================================
-    // TAB 5: GRANTH SANGRAH (Structured Tables + Card View + JSON Import)
+    // TAB 5: SANATAN FESTIVAL GREETING CARDS (HTML5 Canvas — 100% Offline)
+    // =========================================================================
+    const CARD_CATS = [
+      { key: 'all', label: 'सभी (All)' },
+      { key: 'fav', label: '★ पसंदीदा' },
+      { key: 'ram', label: 'राम / दशहरा' },
+      { key: 'devi', label: 'नवदुर्गा / देवी' },
+      { key: 'diwali', label: 'दीपावली' },
+      { key: 'shiv', label: 'महादेव' },
+      { key: 'krishna', label: 'कृष्ण / होली' },
+      { key: 'surya', label: 'सूर्य / छठ' },
+      { key: 'ganesh_hanuman', label: 'गणेश / हनुमान' },
+      { key: 'other', label: 'अन्य पर्व' }
+    ];
+
+    const CARD_THEMES = {
+      saffron:  { name: 'Saffron',  swatch: '#D84315', bg1: '#FF9800', bg2: '#BF360C', bg3: '#4E1205', border: '#FFE082', accent: '#FFD54F', text: '#FFF9E8', sub: '#FFE4B0', panel: 'rgba(58,14,4,0.68)', darkText: false },
+      maroon:   { name: 'Maroon',   swatch: '#7A1C1C', bg1: '#B71C1C', bg2: '#6D1111', bg3: '#2E0608', border: '#FFD54F', accent: '#FFCA28', text: '#FFF8E7', sub: '#FFE0B2', panel: 'rgba(42,6,8,0.70)', darkText: false },
+      midnight: { name: 'Midnight', swatch: '#2E1452', bg1: '#5E2B97', bg2: '#2B114D', bg3: '#0F0521', border: '#FFD54F', accent: '#FFE082', text: '#FFF8E7', sub: '#FDE68A', panel: 'rgba(18,7,36,0.72)', darkText: false },
+      shiva:    { name: 'Kailash',  swatch: '#1E3A5F', bg1: '#3F6A9A', bg2: '#1C3559', bg3: '#0B172B', border: '#E0F2FE', accent: '#BAE6FD', text: '#F8FAFC', sub: '#DBEAFE', panel: 'rgba(10,22,42,0.70)', darkText: false },
+      peacock:  { name: 'Peacock',  swatch: '#00695C', bg1: '#26A69A', bg2: '#0F4C5C', bg3: '#07222B', border: '#FFE082', accent: '#A7F3D0', text: '#FFFBEB', sub: '#D1FAE5', panel: 'rgba(7,34,43,0.72)', darkText: false },
+      sky:      { name: 'Surya Sky',swatch: '#0284C7', bg1: '#7DD3FC', bg2: '#0369A1', bg3: '#0C2D48', border: '#FEF08A', accent: '#FDE047', text: '#FFFBEB', sub: '#FEF9C3', panel: 'rgba(12,45,72,0.68)', darkText: false },
+      gulal:    { name: 'Gulal',    swatch: '#C2185B', bg1: '#EC407A', bg2: '#880E4F', bg3: '#3E0638', border: '#FFE082', accent: '#FDE047', text: '#FFF9F0', sub: '#FCE7F3', panel: 'rgba(56,6,48,0.68)', darkText: false },
+      lotus:    { name: 'Lotus',    swatch: '#B45309', bg1: '#FDE68A', bg2: '#D97706', bg3: '#78350F', border: '#FFFBEB', accent: '#FEF08A', text: '#FFFBEB', sub: '#FEF3C7', panel: 'rgba(84,36,7,0.70)', darkText: false },
+      royal:    { name: 'Royal',    swatch: '#6A1B9A', bg1: '#D84315', bg2: '#6A1B9A', bg3: '#1F062C', border: '#FFD54F', accent: '#FFCA28', text: '#FFF8E7', sub: '#FDE68A', panel: 'rgba(34,7,48,0.72)', darkText: false },
+      emerald:  { name: 'Emerald',  swatch: '#166534', bg1: '#2E7D32', bg2: '#14532D', bg3: '#072414', border: '#FFD54F', accent: '#BBF7D0', text: '#FFFBEB', sub: '#DCFCE7', panel: 'rgba(7,36,20,0.72)', darkText: false }
+    };
+
+    const CARD_SIZES = {
+      landscape: { w: 1200, h: 800 },
+      square: { w: 1080, h: 1080 },
+      portrait: { w: 1080, h: 1350 }
+    };
+
+    let cardsFilter = 'all';
+    let toastTimer = null;
+    let activeCardId = null;
+    let studioState = {
+      wishLang: 'hi',
+      wishText: '',
+      toName: '',
+      fromName: '',
+      theme: 'saffron',
+      size: 'landscape',
+      showDecor: true,
+      showBrand: true,
+      photoImg: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('open');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('open'), 2600);
+    }
+
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR, color) {
+      let rot = Math.PI / 2 * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function drawDiya(ctx, cx, cy, s, lit = true) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(s, s);
+      // Warm glow behind flame
+      if (lit) {
+        const g = ctx.createRadialGradient(0, -18, 2, 0, -18, 34);
+        g.addColorStop(0, 'rgba(255,241,118,0.85)');
+        g.addColorStop(0.5, 'rgba(255,152,0,0.35)');
+        g.addColorStop(1, 'rgba(255,152,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, -18, 34, 0, Math.PI * 2); ctx.fill();
+      }
+      // Brass/clay bowl
+      const bowl = ctx.createLinearGradient(-28, 0, 28, 16);
+      bowl.addColorStop(0, '#F59E0B');
+      bowl.addColorStop(0.5, '#B45309');
+      bowl.addColorStop(1, '#78350F');
+      ctx.fillStyle = bowl;
+      ctx.beginPath();
+      ctx.moveTo(-28, 0);
+      ctx.quadraticCurveTo(0, 24, 28, 0);
+      ctx.quadraticCurveTo(10, 6, 0, 6);
+      ctx.quadraticCurveTo(-10, 6, -28, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#FDE68A';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      // Flame
+      if (lit) {
+        ctx.fillStyle = '#FF6F00';
+        ctx.beginPath();
+        ctx.moveTo(0, -34);
+        ctx.quadraticCurveTo(13, -13, 0, 0);
+        ctx.quadraticCurveTo(-13, -13, 0, -34);
+        ctx.fill();
+        ctx.fillStyle = '#FFF59D';
+        ctx.beginPath();
+        ctx.moveTo(0, -23);
+        ctx.quadraticCurveTo(6.5, -10, 0, -2);
+        ctx.quadraticCurveTo(-6.5, -10, 0, -23);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawLotusPedestal(ctx, cx, cy, s, colorMain = '#F472B6', colorAlt = '#FBCFE8') {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(s, s);
+      // Outer petals
+      for (let i = -3; i <= 3; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.28);
+        ctx.fillStyle = (Math.abs(i) % 2 === 0) ? colorMain : colorAlt;
+        ctx.strokeStyle = 'rgba(255,224,130,0.85)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(16, -24, 0, -52);
+        ctx.quadraticCurveTo(-16, -24, 0, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawBackgroundMandala(ctx, cx, cy, R, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      // Concentric rings
+      [0.42, 0.56, 0.72, 0.88, 1.0].forEach((f, idx) => {
+        ctx.lineWidth = idx === 4 ? 2.5 : 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * f, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      // Outer lotus petals
+      const n = 20;
+      for (let i = 0; i < n; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / n);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -R * 0.56);
+        ctx.quadraticCurveTo(R * 0.10, -R * 0.76, 0, -R * 0.96);
+        ctx.quadraticCurveTo(-R * 0.10, -R * 0.76, 0, -R * 0.56);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, -R * 0.99, R * 0.018, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      // Rays
+      for (let i = 0; i < 36; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI * 2 * i) / 36);
+        ctx.beginPath();
+        ctx.moveTo(0, -R * 0.42);
+        ctx.lineTo(0, -R * 0.54);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawCornerOrnament(ctx, x, y, sx, sy, color, size) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, sy);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.9);
+      ctx.quadraticCurveTo(size * 0.15, size * 0.15, size * 0.9, 0);
+      ctx.stroke();
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.14, size * 0.65);
+      ctx.quadraticCurveTo(size * 0.24, size * 0.24, size * 0.65, size * 0.14);
+      ctx.stroke();
+      // Small diamond & dots
+      ctx.beginPath();
+      ctx.moveTo(size * 0.22, size * 0.09);
+      ctx.lineTo(size * 0.30, size * 0.17);
+      ctx.lineTo(size * 0.22, size * 0.25);
+      ctx.lineTo(size * 0.14, size * 0.17);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(size * 0.09, size * 0.22, size * 0.04, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawMarigoldToran(ctx, W, H, pad) {
+      const topY = pad + 8;
+      const span = W - pad * 2;
+      const loops = 5;
+      const lw = span / loops;
+      for (let i = 0; i < loops; i++) {
+        const x0 = pad + i * lw;
+        const x1 = x0 + lw;
+        const xm = x0 + lw / 2;
+        const sag = Math.min(H * 0.075, lw * 0.26);
+        // Mango leaves
+        for (let k = 1; k <= 5; k++) {
+          const t = k / 6;
+          const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1;
+          const by = (1 - t) * (1 - t) * topY + 2 * (1 - t) * t * (topY + sag) + t * t * topY;
+          ctx.fillStyle = '#15803D';
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.quadraticCurveTo(bx + 7, by + 18, bx, by + 28);
+          ctx.quadraticCurveTo(bx - 7, by + 18, bx, by);
+          ctx.fill();
+        }
+        // Marigold beads along arc
+        for (let k = 0; k <= 10; k++) {
+          const t = k / 10;
+          const bx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1;
+          const by = (1 - t) * (1 - t) * topY + 2 * (1 - t) * t * (topY + sag) + t * t * topY;
+          ctx.fillStyle = k % 2 === 0 ? '#FFA000' : '#FF5722';
+          ctx.beginPath();
+          ctx.arc(bx, by, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,245,157,0.6)';
+          ctx.beginPath();
+          ctx.arc(bx - 2, by - 2, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Small brass hanging bell between loops
+        if (i < loops - 1) {
+          ctx.strokeStyle = '#FFD54F';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x1, topY);
+          ctx.lineTo(x1, topY + sag * 0.65);
+          ctx.stroke();
+          ctx.fillStyle = '#FFD54F';
+          ctx.beginPath();
+          ctx.arc(x1, topY + sag * 0.65 + 7, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawMotifEffects(ctx, motif, W, H, th) {
+      ctx.save();
+      if (motif === 'fireworks') {
+        const bursts = [
+          [W * 0.16, H * 0.24, 52, '#FFD54F'],
+          [W * 0.84, H * 0.22, 58, '#FFAB40'],
+          [W * 0.13, H * 0.45, 34, '#F48FB1'],
+          [W * 0.87, H * 0.44, 36, '#80DEEA']
+        ];
+        bursts.forEach(([bx, by, r, col]) => {
+          for (let i = 0; i < 16; i++) {
+            const ang = (Math.PI * 2 * i) / 16;
+            const len = i % 2 === 0 ? r : r * 0.62;
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.68;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(bx + Math.cos(ang) * 8, by + Math.sin(ang) * 8);
+            ctx.lineTo(bx + Math.cos(ang) * len, by + Math.sin(ang) * len);
+            ctx.stroke();
+            ctx.fillStyle = '#FFFDE7';
+            ctx.beginPath();
+            ctx.arc(bx + Math.cos(ang) * len, by + Math.sin(ang) * len, 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      } else if (motif === 'stars' || motif === 'moonlight') {
+        const pts = [[0.14,0.22],[0.22,0.16],[0.86,0.20],[0.78,0.14],[0.11,0.40],[0.89,0.38],[0.28,0.31],[0.72,0.30],[0.18,0.52],[0.82,0.52]];
+        pts.forEach(([fx, fy], i) => {
+          ctx.globalAlpha = i % 2 === 0 ? 0.82 : 0.48;
+          drawStar(ctx, W * fx, H * fy, 4, i % 3 === 0 ? 11 : 6.5, i % 3 === 0 ? 3.5 : 2, '#FFFDE7');
+        });
+      } else if (motif === 'petals') {
+        const pts = [[0.13,0.28,0.4],[0.21,0.43,-0.6],[0.87,0.26,-0.5],[0.79,0.42,0.7],[0.16,0.56,0.9],[0.84,0.55,-0.8],[0.30,0.20,0.3],[0.70,0.19,-0.4]];
+        pts.forEach(([fx, fy, rot], i) => {
+          ctx.save();
+          ctx.translate(W * fx, H * fy);
+          ctx.rotate(rot);
+          ctx.globalAlpha = 0.65;
+          ctx.fillStyle = i % 2 === 0 ? '#FFD54F' : '#F48FB1';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 11, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      } else if (motif === 'kites') {
+        const kites = [[0.16,0.26,28,'#EF4444','#FDE047'],[0.84,0.23,32,'#EC4899','#38BDF8'],[0.22,0.43,22,'#22C55E','#FACC15'],[0.80,0.44,24,'#F97316','#FFFFFF']];
+        kites.forEach(([fx, fy, sz, c1, c2]) => {
+          ctx.save();
+          ctx.translate(W * fx, H * fy);
+          ctx.rotate(fx < 0.5 ? -0.35 : 0.35);
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = c1;
+          ctx.beginPath();
+          ctx.moveTo(0, -sz); ctx.lineTo(sz * 0.8, 0); ctx.lineTo(0, sz); ctx.lineTo(-sz * 0.8, 0); ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = c2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(sz * 0.8, 0); ctx.lineTo(0, sz); ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#FFFDE7';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(0, -sz); ctx.lineTo(0, sz);
+          ctx.moveTo(-sz * 0.8, 0); ctx.lineTo(sz * 0.8, 0);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(0, sz);
+          ctx.quadraticCurveTo(10, sz + 20, -6, sz + 42);
+          ctx.stroke();
+          ctx.restore();
+        });
+      } else if (motif === 'gulal') {
+        const clouds = [[0.15,0.28,90,'rgba(255,235,59,0.34)'],[0.85,0.26,95,'rgba(0,229,255,0.30)'],[0.14,0.52,80,'rgba(255,64,129,0.30)'],[0.86,0.50,86,'rgba(118,255,3,0.28)'],[0.50,0.20,110,'rgba(255,152,0,0.22)']];
+        clouds.forEach(([fx, fy, r, col]) => {
+          const g = ctx.createRadialGradient(W * fx, H * fy, 8, W * fx, H * fy, r);
+          g.addColorStop(0, col);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(W * fx, H * fy, r, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (motif === 'rays') {
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.36);
+        for (let i = 0; i < 24; i++) {
+          ctx.rotate((Math.PI * 2) / 24);
+          ctx.fillStyle = th.accent;
+          ctx.globalAlpha = 0.08;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-18, -Math.max(W, H) * 0.65);
+          ctx.lineTo(18, -Math.max(W, H) * 0.65);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawEmblem(ctx, emblem, cx, cy, R) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      const s = R / 110;
+      ctx.scale(s, s);
+
+      // Soft divine aura behind emblem
+      const aura = ctx.createRadialGradient(0, 0, 12, 0, 0, 118);
+      aura.addColorStop(0, 'rgba(255,243,196,0.55)');
+      aura.addColorStop(0.55, 'rgba(255,193,7,0.22)');
+      aura.addColorStop(1, 'rgba(255,193,7,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
+
+      // Golden ring frame
+      ctx.strokeStyle = 'rgba(255,224,130,0.85)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 96, 0, Math.PI * 2); ctx.stroke();
+
+      if (emblem === 'bow') {
+        // Temple spire silhouette behind
+        ctx.fillStyle = 'rgba(122,28,28,0.45)';
+        ctx.beginPath();
+        ctx.moveTo(-70, 56); ctx.lineTo(-52, 8); ctx.lineTo(-34, 56);
+        ctx.moveTo(-26, 56); ctx.lineTo(0, -18); ctx.lineTo(26, 56);
+        ctx.moveTo(34, 56); ctx.lineTo(52, 12); ctx.lineTo(70, 56);
+        ctx.fill();
+        // Sacred Kodanda Bow
+        ctx.strokeStyle = '#FFD54F';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-18, -74);
+        ctx.bezierCurveTo(60, -35, 60, 35, -18, 74);
+        ctx.stroke();
+        // Bowstring
+        ctx.strokeStyle = '#FFFDE7';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-18, -74); ctx.lineTo(-18, 74); ctx.stroke();
+        // Arrow
+        ctx.strokeStyle = '#FFF59D';
+        ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(-64, 0); ctx.lineTo(72, 0); ctx.stroke();
+        ctx.fillStyle = '#FFD54F';
+        ctx.beginPath(); ctx.moveTo(86, 0); ctx.lineTo(58, -12); ctx.lineTo(64, 0); ctx.lineTo(58, 12); ctx.closePath(); ctx.fill();
+        drawLotusPedestal(ctx, 0, 74, 0.72, '#FF8F00', '#FFD54F');
+      } else if (emblem === 'trishul_lotus') {
+        drawLotusPedestal(ctx, 0, 72, 1.05, '#EC407A', '#FBCFE8');
+        // Brass Trishul
+        ctx.strokeStyle = '#FFD54F';
+        ctx.lineWidth = 7.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, -68); ctx.lineTo(0, 62); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-40, -34); ctx.bezierCurveTo(-40, 20, 40, 20, 40, -34);
+        ctx.stroke();
+        // Spear tips
+        ctx.fillStyle = '#FFF59D';
+        [[0, -84, 0, -56, 10], [-40, -52, -40, -28, 7], [40, -52, 40, -28, 7]].forEach(([x1, y1, x2, y2, hw]) => {
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + hw, y2); ctx.lineTo(x1 - hw, y2); ctx.closePath(); ctx.fill();
+        });
+        // Sacred glowing flame / bindi at center
+        ctx.fillStyle = '#FF5252';
+        ctx.beginPath(); ctx.arc(0, -6, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFFDE7'; ctx.lineWidth = 2; ctx.stroke();
+      } else if (emblem === 'arrow_sun') {
+        // Radiant sun behind
+        const sg = ctx.createRadialGradient(0, -8, 10, 0, -8, 66);
+        sg.addColorStop(0, '#FFF59D');
+        sg.addColorStop(0.55, '#FF8F00');
+        sg.addColorStop(1, 'rgba(255,87,34,0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(0, -8, 66, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 12; i++) {
+          ctx.save(); ctx.translate(0, -8); ctx.rotate((Math.PI * 2 * i) / 12);
+          ctx.fillStyle = '#FFD54F';
+          ctx.beginPath(); ctx.moveTo(-5, -42); ctx.lineTo(0, -78); ctx.lineTo(5, -42); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        // Victory Arrow angled upward
+        ctx.save();
+        ctx.rotate(-0.48);
+        ctx.strokeStyle = '#FFFDE7'; ctx.lineWidth = 6.5;
+        ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(66, 0); ctx.stroke();
+        ctx.fillStyle = '#FFD54F';
+        ctx.beginPath(); ctx.moveTo(86, 0); ctx.lineTo(52, -14); ctx.lineTo(60, 0); ctx.lineTo(52, 14); ctx.closePath(); ctx.fill();
+        // Feather fletching
+        ctx.fillStyle = '#FF7043';
+        ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(-92, -14); ctx.lineTo(-56, -6); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-78, 0); ctx.lineTo(-92, 14); ctx.lineTo(-56, 6); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        // Subtle Swastik-free lotus base
+        drawLotusPedestal(ctx, 0, 74, 0.72, '#FF7043', '#FFD54F');
+      } else if (emblem === 'panch_diya') {
+        drawLotusPedestal(ctx, 0, 62, 1.0, '#F06292', '#FCE4EC');
+        drawDiya(ctx, 0, 26, 1.25, true);
+        drawDiya(ctx, -56, 48, 0.75, true);
+        drawDiya(ctx, 56, 48, 0.75, true);
+        drawDiya(ctx, -32, -26, 0.56, true);
+        drawDiya(ctx, 32, -26, 0.56, true);
+      } else if (emblem === 'shivling') {
+        // Kailash mountain silhouette
+        ctx.fillStyle = 'rgba(224,242,254,0.34)';
+        ctx.beginPath();
+        ctx.moveTo(-88, 56); ctx.lineTo(-34, -22); ctx.lineTo(14, 34); ctx.lineTo(44, -4); ctx.lineTo(88, 56); ctx.closePath();
+        ctx.fill();
+        // Crescent Moon
+        ctx.fillStyle = '#FFFDE7';
+        ctx.beginPath(); ctx.arc(46, -48, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1E3A5F';
+        ctx.beginPath(); ctx.arc(52, -52, 15, 0, Math.PI * 2); ctx.fill();
+        // Shiva Lingam
+        ctx.fillStyle = '#1E293B';
+        ctx.strokeStyle = '#93C5FD';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-26, 36); ctx.lineTo(-26, -12); ctx.arc(0, -12, 26, Math.PI, 0); ctx.lineTo(26, 36); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Tripundra lines + red tilak
+        ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        [-14, -6, 2].forEach(yy => { ctx.beginPath(); ctx.moveTo(-14, yy); ctx.lineTo(14, yy); ctx.stroke(); });
+        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(0, -6, 4.2, 0, Math.PI * 2); ctx.fill();
+        // Yonipatta base
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#BAE6FD'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 42, 62, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Belpatra leaf trio at crown
+        ctx.fillStyle = '#22C55E';
+        [[0, -48], [-12, -38], [12, -38]].forEach(([bx, by]) => {
+          ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (emblem === 'bansuri') {
+        // Peacock feather (Morpankh)
+        ctx.save();
+        ctx.translate(-22, -24);
+        ctx.rotate(-0.42);
+        const fg = ctx.createRadialGradient(0, -8, 4, 0, -8, 48);
+        fg.addColorStop(0, '#0F172A');
+        fg.addColorStop(0.28, '#2563EB');
+        fg.addColorStop(0.55, '#10B981');
+        fg.addColorStop(0.85, '#FACC15');
+        fg.addColorStop(1, 'rgba(250,204,21,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath(); ctx.ellipse(0, -8, 34, 48, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(0, 74); ctx.lineTo(0, -24); ctx.stroke();
+        ctx.restore();
+        // Golden Bansuri flute
+        ctx.save();
+        ctx.translate(4, 24);
+        ctx.rotate(-0.32);
+        const bg = ctx.createLinearGradient(0, -10, 0, 10);
+        bg.addColorStop(0, '#FFF59D'); bg.addColorStop(0.5, '#F59E0B'); bg.addColorStop(1, '#B45309');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.roundRect(-78, -9, 156, 18, 8); ctx.fill();
+        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#451A03';
+        [-42, -24, -6, 12, 30, 48].forEach(hx => { ctx.beginPath(); ctx.arc(hx, 0, 3.6, 0, Math.PI * 2); ctx.fill(); });
+        // Silk ribbon tie
+        ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(-60, -11); ctx.lineTo(-60, 11); ctx.stroke();
+        ctx.restore();
+        // Small white jasmine blooms
+        [[-52, 42], [58, -14], [48, 52]].forEach(([x, y]) => {
+          ctx.fillStyle = '#FFFBEB';
+          ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (emblem === 'surya_kite') {
+        // Water waves bottom
+        ctx.strokeStyle = 'rgba(224,242,254,0.7)'; ctx.lineWidth = 3;
+        [46, 58, 70].forEach(yy => {
+          ctx.beginPath();
+          for (let x = -72; x <= 72; x += 12) {
+            const wy = yy + Math.sin(x * 0.14 + yy) * 4;
+            if (x === -72) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+          }
+          ctx.stroke();
+        });
+        // Radiant Sun
+        for (let i = 0; i < 16; i++) {
+          ctx.save(); ctx.translate(0, -12); ctx.rotate((Math.PI * 2 * i) / 16);
+          ctx.fillStyle = i % 2 === 0 ? '#FFD54F' : '#FF8F00';
+          ctx.beginPath(); ctx.moveTo(-7, -34); ctx.lineTo(0, i % 2 === 0 ? -74 : -60); ctx.lineTo(7, -34); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        const sg = ctx.createRadialGradient(-8, -18, 6, 0, -12, 38);
+        sg.addColorStop(0, '#FFFDE7'); sg.addColorStop(0.65, '#FACC15'); sg.addColorStop(1, '#EA580C');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(0, -12, 38, 0, Math.PI * 2); ctx.fill();
+        // Ornate center mark
+        ctx.fillStyle = '#9A3412';
+        ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, -9);
+      } else if (emblem === 'ganesh') {
+        drawLotusPedestal(ctx, 0, 74, 1.05, '#FB8C00', '#FFE082');
+        // Sacred crown arch
+        ctx.fillStyle = '#FFD54F';
+        ctx.beginPath(); ctx.moveTo(-34, -36); ctx.lineTo(-22, -62); ctx.lineTo(-6, -46); ctx.lineTo(0, -76); ctx.lineTo(6, -46); ctx.lineTo(22, -62); ctx.lineTo(34, -36); ctx.closePath(); ctx.fill();
+        // Medallion crest with गं / ॐ
+        const mg = ctx.createRadialGradient(0, -6, 10, 0, 2, 48);
+        mg.addColorStop(0, '#B71C1C'); mg.addColorStop(1, '#4A0E0E');
+        ctx.fillStyle = mg;
+        ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 6, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFE082';
+        ctx.font = 'bold 50px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('गं', 0, 10);
+        drawDiya(ctx, -64, 52, 0.56, true);
+        drawDiya(ctx, 64, 52, 0.56, true);
+      } else if (emblem === 'gada') {
+        // Blazing saffron sun halo
+        for (let i = 0; i < 16; i++) {
+          ctx.save(); ctx.rotate((Math.PI * 2 * i) / 16);
+          ctx.fillStyle = 'rgba(255,213,79,0.55)';
+          ctx.beginPath(); ctx.moveTo(-4, -38); ctx.lineTo(0, -86); ctx.lineTo(4, -38); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        // Flying sacred Dhwaj flag behind
+        ctx.fillStyle = '#EA580C';
+        ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(4, -56); ctx.lineTo(74, -32); ctx.lineTo(4, -8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Golden Gada (Mace)
+        ctx.save();
+        ctx.rotate(-0.35);
+        const gg = ctx.createRadialGradient(-8, -28, 6, 0, -24, 34);
+        gg.addColorStop(0, '#FFFDE7'); gg.addColorStop(0.55, '#F59E0B'); gg.addColorStop(1, '#92400E');
+        ctx.fillStyle = gg;
+        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, -24, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFD54F';
+        ctx.fillRect(-6, 6, 12, 62);
+        ctx.strokeRect(-6, 6, 12, 62);
+        ctx.beginPath(); ctx.arc(0, 72, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillRect(-10, -64, 20, 10);
+        ctx.beginPath(); ctx.moveTo(-7, -64); ctx.lineTo(0, -80); ctx.lineTo(7, -64); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (emblem === 'holi') {
+        const blobs = [[-36,-22,42,'#FF4081'],[34,-18,40,'#00E5FF'],[-26,28,38,'#FFEA00'],[32,26,38,'#76FF03'],[0,0,36,'#FF9100']];
+        blobs.forEach(([x,y,r,col]) => {
+          ctx.fillStyle = col; ctx.globalAlpha = 0.86;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        // Brass bowl/thali of gulal
+        ctx.fillStyle = '#FFFDE7';
+        ctx.font = 'bold 46px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('होली', 0, 2);
+        [[-64,-42,'#FFEA00'],[66,-36,'#FF4081'],[-62,48,'#00E5FF'],[64,46,'#FFD54F']].forEach(([x,y,c])=>{
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (emblem === 'kalash') {
+        // Mango leaves
+        ctx.fillStyle = '#16A34A';
+        [-0.75, -0.38, 0, 0.38, 0.75].forEach(ang => {
+          ctx.save(); ctx.translate(0, -28); ctx.rotate(ang);
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(14, -26, 0, -48); ctx.quadraticCurveTo(-14, -26, 0, 0); ctx.fill();
+          ctx.restore();
+        });
+        // Coconut
+        ctx.fillStyle = '#92400E';
+        ctx.beginPath(); ctx.arc(0, -34, 21, 0, Math.PI * 2); ctx.fill();
+        // Golden Kalash pot
+        const kg = ctx.createLinearGradient(-42, 0, 42, 0);
+        kg.addColorStop(0, '#B45309'); kg.addColorStop(0.38, '#FDE047'); kg.addColorStop(0.75, '#F59E0B'); kg.addColorStop(1, '#78350F');
+        ctx.fillStyle = kg; ctx.strokeStyle = '#78350F'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 22, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(-20, -20, 40, 14); ctx.strokeRect(-20, -20, 40, 14);
+        ctx.fillStyle = '#7A1C1C';
+        ctx.font = 'bold 34px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, 25);
+        // Scattered gold coins
+        [[-52, 58], [52, 58], [-38, 66], [38, 66]].forEach(([x,y]) => {
+          ctx.fillStyle = '#FACC15'; ctx.strokeStyle = '#92400E'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      } else if (emblem === 'veena') {
+        drawLotusPedestal(ctx, 0, 74, 1.0, '#FFFFFF', '#E2E8F0');
+        ctx.save();
+        ctx.rotate(-0.55);
+        const vg = ctx.createLinearGradient(-8, 0, 8, 0);
+        vg.addColorStop(0, '#FDE047'); vg.addColorStop(0.5, '#D97706'); vg.addColorStop(1, '#78350F');
+        ctx.fillStyle = vg;
+        ctx.beginPath(); ctx.arc(-44, 0, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(-26, -6, 98, 12);
+        ctx.beginPath(); ctx.arc(64, 16, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFFDE7'; ctx.lineWidth = 1.3;
+        [-3, 0, 3].forEach(sy => { ctx.beginPath(); ctx.moveTo(-44, sy); ctx.lineTo(64, sy); ctx.stroke(); });
+        ctx.restore();
+        ctx.fillStyle = '#FEF08A';
+        ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ॐ', 48, -38);
+      } else if (emblem === 'ghat_diya') {
+        // Temple ghat silhouette
+        ctx.fillStyle = 'rgba(42,14,10,0.58)';
+        ctx.beginPath();
+        ctx.moveTo(-88, 22); ctx.lineTo(-64, 22); ctx.lineTo(-48, -42); ctx.lineTo(-32, 22);
+        ctx.lineTo(-20, 22); ctx.lineTo(0, -56); ctx.lineTo(20, 22);
+        ctx.lineTo(32, 22); ctx.lineTo(48, -38); ctx.lineTo(64, 22); ctx.lineTo(88, 22);
+        ctx.lineTo(88, 36); ctx.lineTo(-88, 36); ctx.closePath();
+        ctx.fill();
+        // Water reflections
+        ctx.strokeStyle = 'rgba(255,224,130,0.55)'; ctx.lineWidth = 2;
+        [44, 58, 72].forEach(yy => {
+          ctx.beginPath();
+          for (let x = -76; x <= 76; x += 12) {
+            const wy = yy + Math.sin(x * 0.12 + yy) * 3;
+            if (x === -76) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+          }
+          ctx.stroke();
+        });
+        // Floating diyas
+        drawDiya(ctx, -46, 48, 0.56, true);
+        drawDiya(ctx, 0, 56, 0.72, true);
+        drawDiya(ctx, 48, 46, 0.56, true);
+        // Glowing moon
+        ctx.fillStyle = '#FFFDE7';
+        ctx.beginPath(); ctx.arc(54, -52, 16, 0, Math.PI * 2); ctx.fill();
+      } else if (emblem === 'chhath') {
+        // Shimmering water horizon
+        ctx.fillStyle = 'rgba(180,83,9,0.45)';
+        ctx.fillRect(-88, 12, 176, 62);
+        const sg = ctx.createRadialGradient(0, 6, 8, 0, 6, 62);
+        sg.addColorStop(0, '#FFFDE7'); sg.addColorStop(0.55, '#FACC15'); sg.addColorStop(1, '#EA580C');
+        ctx.fillStyle = sg;
+        ctx.beginPath(); ctx.arc(0, 6, 52, Math.PI, 0); ctx.fill();
+        // Sun reflection bars on water
+        ctx.fillStyle = 'rgba(254,240,138,0.65)';
+        [18, 28, 40, 52].forEach((yy, idx) => {
+          const w = 68 - idx * 12;
+          ctx.fillRect(-w / 2, yy, w, 4);
+        });
+        drawDiya(ctx, -38, 46, 0.62, true);
+        drawDiya(ctx, 38, 46, 0.62, true);
+      } else if (emblem === 'rakhi') {
+        // Silk cords sweeping horizontally
+        ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(90, 0); ctx.stroke();
+        ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(-90, 0); ctx.lineTo(90, 0); ctx.stroke();
+        // Side pearls
+        [-64, -46, 46, 64].forEach(px => {
+          ctx.fillStyle = '#FFFBEB'; ctx.beginPath(); ctx.arc(px, 0, 7.5, 0, Math.PI * 2); ctx.fill();
+        });
+        // Central Rakhi mandala medallion
+        drawLotusPedestal(ctx, 0, 4, 0.85, '#F59E0B', '#FDE047');
+        ctx.fillStyle = '#B71C1C'; ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFDE7';
+        for (let i = 0; i < 12; i++) {
+          const a = (Math.PI * 2 * i) / 12;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * 26, Math.sin(a) * 26, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
+        drawStar(ctx, 0, 0, 8, 16, 8, '#FFD54F');
+      } else if (emblem === 'chakra') {
+        // Chariot wheel
+        ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.arc(0, 0, 68, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 52, 0, Math.PI * 2); ctx.stroke();
+        for (let i = 0; i < 16; i++) {
+          const a = (Math.PI * 2 * i) / 16;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 68, Math.sin(a) * 68); ctx.stroke();
+        }
+        ctx.fillStyle = '#B71C1C'; ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFDE7';
+        ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+      } else if (emblem === 'guru_moon') {
+        const mg = ctx.createRadialGradient(-10, -24, 6, 0, -14, 52);
+        mg.addColorStop(0, '#FFFFFF'); mg.addColorStop(0.75, '#FEF08A'); mg.addColorStop(1, 'rgba(254,240,138,0.2)');
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(0, -14, 50, 0, Math.PI * 2); ctx.fill();
+        drawLotusPedestal(ctx, 0, 74, 0.92, '#F59E0B', '#FDE68A');
+        ctx.fillStyle = '#7A1C1C';
+        ctx.font = 'bold 40px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, -12);
+      } else if (emblem === 'tulsi') {
+        // Sacred leaves
+        ctx.fillStyle = '#22C55E';
+        [[-16,-48,-0.5],[0,-56,0],[16,-48,0.5],[-26,-28,-0.9],[26,-28,0.9],[0,-34,0]].forEach(([x,y,r])=>{
+          ctx.save(); ctx.translate(x,y); ctx.rotate(r);
+          ctx.beginPath(); ctx.ellipse(0, 0, 10, 20, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+        // Tulsi Vrindavan pot
+        ctx.fillStyle = '#C2410C'; ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-36, -10); ctx.lineTo(36, -10); ctx.lineTo(28, 56); ctx.lineTo(-28, 56); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#9A3412';
+        ctx.fillRect(-42, -16, 84, 12); ctx.strokeRect(-42, -16, 84, 12);
+        ctx.fillStyle = '#FFE082';
+        ctx.font = 'bold 28px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, 26);
+        drawDiya(ctx, 0, 56, 0.65, true);
+      } else if (emblem === 'tilak_thali') {
+        ctx.fillStyle = '#D4AF37'; ctx.strokeStyle = '#78350F'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 4, 68, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFF3C4';
+        ctx.beginPath(); ctx.arc(0, 4, 54, 0, Math.PI * 2); ctx.fill();
+        drawDiya(ctx, 0, -14, 0.9, true);
+        // Roli & Akshat bowls
+        ctx.fillStyle = '#DC2626'; ctx.beginPath(); ctx.arc(-26, 28, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#92400E'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.arc(26, 28, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (emblem === 'karwa_moon') {
+        // Moon
+        ctx.fillStyle = '#FFFDE7';
+        ctx.beginPath(); ctx.arc(38, -42, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(122,28,28,0.85)';
+        ctx.beginPath(); ctx.arc(46, -46, 22, 0, Math.PI * 2); ctx.fill();
+        // Ornate Karwa pot
+        ctx.fillStyle = '#DC2626'; ctx.strokeStyle = '#FFD54F'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(-16, 20, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillRect(-32, -24, 32, 12); ctx.strokeRect(-32, -24, 32, 12);
+        // Spout
+        ctx.beginPath(); ctx.moveTo(16, 8); ctx.lineTo(42, -8); ctx.lineTo(46, 0); ctx.lineTo(18, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+        drawDiya(ctx, 42, 48, 0.68, true);
+      } else {
+        ctx.fillStyle = '#FFD54F';
+        ctx.font = 'bold 72px "Noto Serif Devanagari", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('ॐ', 0, 4);
+      }
+      ctx.restore();
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split('\n');
+      const lines = [];
+      paragraphs.forEach(p => {
+        const words = p.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return;
+        let cur = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = cur + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = words[i];
+          }
+        }
+        lines.push(cur);
+      });
+      return lines;
+    }
+
+    function drawFestivalCard(canvas, card, opts = {}) {
+      if (!canvas || !card) return;
+      const isThumb = !!opts.isThumb;
+      const szKey = isThumb ? 'landscape' : (opts.size || 'landscape');
+      const dim = isThumb ? { w: 600, h: 420 } : (CARD_SIZES[szKey] || CARD_SIZES.landscape);
+      if (canvas.width !== dim.w) canvas.width = dim.w;
+      if (canvas.height !== dim.h) canvas.height = dim.h;
+
+      const ctx = canvas.getContext('2d');
+      const W = dim.w, H = dim.h;
+      const th = CARD_THEMES[opts.theme || card.theme] || CARD_THEMES.saffron;
+      const scale = W / 1200; // base design normalized cleanly
+
+      ctx.save();
+      // 1. Rich atmospheric radial background
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.36, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      bg.addColorStop(0, th.bg1);
+      bg.addColorStop(0.55, th.bg2);
+      bg.addColorStop(1, th.bg3);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Subtle decorative background mandala
+      drawBackgroundMandala(ctx, W * 0.5, H * (szKey === 'portrait' ? 0.38 : 0.39), Math.min(W, H) * 0.42, 'rgba(255,224,130,0.16)');
+
+      // 3. Festival motifs (fireworks, stars, kites, gulal, rays, petals)
+      if (opts.showDecor !== false) {
+        drawMotifEffects(ctx, card.motif, W, H, th);
+      }
+
+      // 4. Ornamental double border + corners
+      const pad = Math.round((isThumb ? 22 : 34) * scale);
+      ctx.strokeStyle = th.border;
+      ctx.lineWidth = Math.max(2, 4 * scale);
+      ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+      ctx.lineWidth = Math.max(1, 1.8 * scale);
+      ctx.globalAlpha = 0.75;
+      ctx.strokeRect(pad + 10 * scale, pad + 10 * scale, W - (pad + 10 * scale) * 2, H - (pad + 10 * scale) * 2);
+      ctx.globalAlpha = 1;
+
+      const cSz = 56 * scale;
+      drawCornerOrnament(ctx, pad + 12 * scale, pad + 12 * scale, 1, 1, th.border, cSz);
+      drawCornerOrnament(ctx, W - pad - 12 * scale, pad + 12 * scale, -1, 1, th.border, cSz);
+      drawCornerOrnament(ctx, pad + 12 * scale, H - pad - 12 * scale, 1, -1, th.border, cSz);
+      drawCornerOrnament(ctx, W - pad - 12 * scale, H - pad - 12 * scale, -1, -1, th.border, cSz);
+
+      // 5. Marigold toran garland along top (full cards & festive thumbnails)
+      if (opts.showDecor !== false) {
+        drawMarigoldToran(ctx, W, H, pad + 8 * scale);
+      }
+
+      // 6. Centerpiece Sacred Emblem OR User Photo inside Golden Medallion
+      const isPort = szKey === 'portrait';
+      const isSq = szKey === 'square';
+      const emY = H * (isPort ? 0.35 : (isSq ? 0.34 : 0.35));
+      const emR = Math.min(W, H) * (isPort ? 0.19 : (isSq ? 0.18 : 0.21));
+
+      if (opts.photoImg) {
+        ctx.save();
+        // Glowing ring aura
+        const a = ctx.createRadialGradient(W * 0.5, emY, emR * 0.6, W * 0.5, emY, emR * 1.25);
+        a.addColorStop(0, 'rgba(255,224,130,0.65)');
+        a.addColorStop(1, 'rgba(255,193,7,0)');
+        ctx.fillStyle = a;
+        ctx.beginPath(); ctx.arc(W * 0.5, emY, emR * 1.25, 0, Math.PI * 2); ctx.fill();
+
+        // Circular clipped photo
+        ctx.beginPath();
+        ctx.arc(W * 0.5, emY, emR, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        const img = opts.photoImg;
+        const sc = Math.max((emR * 2) / img.width, (emR * 2) / img.height);
+        const dw = img.width * sc, dh = img.height * sc;
+        ctx.drawImage(img, W * 0.5 - dw / 2, emY - dh / 2, dw, dh);
+        ctx.restore();
+
+        // Double gold rim
+        ctx.strokeStyle = th.border;
+        ctx.lineWidth = Math.max(3, 6 * scale);
+        ctx.beginPath(); ctx.arc(W * 0.5, emY, emR, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = Math.max(1, 2 * scale);
+        ctx.beginPath(); ctx.arc(W * 0.5, emY, emR + 6 * scale, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        drawEmblem(ctx, card.emblem, W * 0.5, emY, emR);
+      }
+
+      // 7. Bottom frosted scrim card for crisp high-contrast Devanagari typography
+      const panelTop = H * (isPort ? 0.56 : (isSq ? 0.55 : 0.58));
+      const panelBottom = H - pad - (opts.showBrand === false ? 18 : 44) * scale;
+      const panelX = pad + 26 * scale;
+      const panelW = W - panelX * 2;
+      const panelH = Math.max(80, panelBottom - panelTop);
+
+      ctx.fillStyle = th.panel;
+      ctx.beginPath();
+      ctx.roundRect(panelX, panelTop, panelW, panelH, 22 * scale);
+      ctx.fill();
+      ctx.strokeStyle = th.border;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = Math.max(1, 1.8 * scale);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Text metrics
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      let curY = panelTop + (isThumb ? 28 : 42) * scale;
+
+      // Optional "To / प्रिये" line (full card only)
+      const toClean = (opts.toName || '').trim();
+      if (!isThumb && toClean) {
+        ctx.fillStyle = th.accent;
+        ctx.font = `600 ${Math.round(24 * scale)}px "Noto Sans Devanagari", "Inter", sans-serif`;
+        ctx.fillText(`प्रिये ${toClean}`, W * 0.5, curY);
+        curY += 32 * scale;
+      }
+
+      // Festival Headline
+      const titleFont = Math.round((isThumb ? 62 : (isPort ? 56 : 54)) * scale);
+      ctx.font = `700 ${titleFont}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+      ctx.fillStyle = th.accent;
+      ctx.shadowColor = 'rgba(0,0,0,0.48)';
+      ctx.shadowBlur = 10 * scale;
+      ctx.fillText(card.titleHi, W * 0.5, curY + titleFont * 0.35, panelW - 36 * scale);
+      ctx.shadowBlur = 0;
+      curY += titleFont * 0.95 + (isThumb ? 12 : 18) * scale;
+
+      // Tagline / Mantra
+      ctx.fillStyle = th.sub;
+      const tagSize = Math.round((isThumb ? 27 : 23) * scale);
+      ctx.font = `600 ${tagSize}px "Noto Sans Devanagari", "Inter", sans-serif`;
+      ctx.fillText(card.tagline, W * 0.5, curY, panelW - 44 * scale);
+      curY += tagSize + (isThumb ? 12 : 20) * scale;
+
+      // Wish Body (full card)
+      if (!isThumb) {
+        const wish = (opts.wishText || card.wishes.hi || '').trim();
+        const wishSize = Math.round((isPort ? 27 : 24) * scale);
+        ctx.font = `500 ${wishSize}px "Noto Sans Devanagari", "Inter", sans-serif`;
+        ctx.fillStyle = th.text;
+        const lines = wrapCanvasText(ctx, wish, panelW - 68 * scale).slice(0, isPort ? 5 : 3);
+        const lineH = wishSize * 1.48;
+        lines.forEach((ln, i) => {
+          ctx.fillText(ln, W * 0.5, curY + i * lineH, panelW - 48 * scale);
+        });
+        curY += lines.length * lineH + 14 * scale;
+
+        // Sender "From / प्रेषक" golden pill
+        const fromClean = (opts.fromName || '').trim();
+        if (fromClean) {
+          const fromTxt = `शुभेच्छुक: ${fromClean}`;
+          const fSize = Math.round(23 * scale);
+          ctx.font = `700 ${fSize}px "Noto Sans Devanagari", "Inter", sans-serif`;
+          const tw = Math.min(panelW - 60 * scale, ctx.measureText(fromTxt).width + 44 * scale);
+          const pillH = fSize * 1.65;
+          const py = Math.min(panelBottom - pillH - 10 * scale, Math.max(curY, panelBottom - pillH - 14 * scale));
+          ctx.fillStyle = 'rgba(255,213,79,0.22)';
+          ctx.strokeStyle = th.accent;
+          ctx.lineWidth = Math.max(1.2, 2 * scale);
+          ctx.beginPath();
+          ctx.roundRect(W * 0.5 - tw / 2, py, tw, pillH, pillH / 2);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = th.accent;
+          ctx.fillText(fromTxt, W * 0.5, py + pillH / 2 + 1, tw - 24 * scale);
+        }
+      }
+
+      // Subtle footer branding
+      if (opts.showBrand !== false) {
+        ctx.fillStyle = 'rgba(255,232,178,0.82)';
+        ctx.font = `600 ${Math.round((isThumb ? 22 : 18) * scale)}px "Noto Sans Devanagari", "Inter", sans-serif`;
+        ctx.fillText('ॐ सनातन साथी • Sanatan Saathi', W * 0.5, H - pad - 18 * scale);
+      }
+
+      ctx.restore();
+    }
+
+    function filteredCards() {
+      const q = (document.getElementById('cardsSearch').value || '').trim().toLowerCase();
+      const favs = new Set(state.cardFavorites || []);
+      return FESTIVAL_CARDS.filter(c => {
+        const matchCat = cardsFilter === 'all' ||
+          (cardsFilter === 'fav' ? favs.has(c.id) : c.cat === cardsFilter);
+        const matchQ = !q || (c.titleHi + ' ' + c.titleEn + ' ' + c.deity + ' ' + c.tagline + ' ' + c.wishes.hi + ' ' + c.wishes.en).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderCardsChips() {
+      const box = document.getElementById('cardsFilterChips');
+      if (!box) return;
+      box.innerHTML = CARD_CATS.map(c =>
+        `<button type="button" class="chip ${cardsFilter === c.key ? 'active' : ''}" data-ccat="${c.key}">${esc(c.label)}</button>`
+      ).join('');
+    }
+
+    function renderCardsGrid() {
+      const box = document.getElementById('cardsGrid');
+      if (!box) return;
+      document.getElementById('cardsCountBadge').textContent = String(FESTIVAL_CARDS.length);
+      const list = filteredCards();
+      if (!list.length) {
+        box.innerHTML = '<div class="card muted" style="grid-column:1/-1;text-align:center;">No festival greeting cards match this filter.</div>';
+        return;
+      }
+      const favs = new Set(state.cardFavorites || []);
+      box.innerHTML = list.map(c => {
+        const isFav = favs.has(c.id);
+        return `<div class="greet-card">
+          <div class="greet-thumb-wrap" data-edit-card="${esc(c.id)}" role="button" tabindex="0" aria-label="Customize ${esc(c.titleEn)} card">
+            <canvas id="thumb-card-${esc(c.id)}" width="600" height="420"></canvas>
+            <button type="button" class="greet-fav-btn" data-fav-card="${esc(c.id)}" title="Save favorite" aria-label="Favorite">${isFav ? '❤️' : '🤍'}</button>
+          </div>
+          <div class="greet-body">
+            <div>
+              <div class="greet-title">${esc(c.titleHi)}</div>
+              <div class="greet-wish">${esc(c.wishes.hi)}</div>
+            </div>
+            <div class="greet-actions">
+              <button type="button" class="btn btn-sm" data-edit-card="${esc(c.id)}">✏️ नाम</button>
+              <button type="button" class="btn btn-gold btn-sm" data-share-card="${esc(c.id)}">📲 शेयर</button>
+              <button type="button" class="btn btn-primary btn-sm" data-dl-card="${esc(c.id)}">⬇ PNG</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      renderCardsThumbnailsLazy();
+    }
+
+    let thumbRenderToken = 0;
+    function renderCardsThumbnailsLazy() {
+      const token = ++thumbRenderToken;
+      const list = filteredCards();
+      let idx = 0;
+      function step() {
+        if (token !== thumbRenderToken) return;
+        const end = Math.min(list.length, idx + 4);
+        for (; idx < end; idx++) {
+          const c = list[idx];
+          const cv = document.getElementById(`thumb-card-${c.id}`);
+          if (cv) drawFestivalCard(cv, c, { isThumb: true, theme: c.theme, showDecor: true, showBrand: true });
+        }
+        if (idx < list.length) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function exportCardCanvasToBlob(card, opts) {
+      const off = document.createElement('canvas');
+      drawFestivalCard(off, card, opts);
+      return new Promise(resolve => off.toBlob(blob => resolve(blob), 'image/png'));
+    }
+
+    async function downloadFestivalCard(card, opts) {
+      const blob = await exportCardCanvasToBlob(card, opts);
+      if (!blob) { showToast('Could not generate PNG.'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sanatan-saathi-${card.id}.png`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+      showToast(`⬇ Downloaded ${card.titleEn} PNG!`);
+    }
+
+    async function shareFestivalCard(card, opts) {
+      const wishLine = (opts.wishText || card.wishes.hi || '').trim();
+      const fromPart = (opts.fromName || '').trim() ? `\n— ${opts.fromName.trim()}` : '';
+      const shareText = `${card.titleHi}\n${wishLine}${fromPart}\n\nॐ सनातन साथी`;
+      try {
+        const blob = await exportCardCanvasToBlob(card, opts);
+        if (blob && navigator.canShare && typeof File === 'function') {
+          const file = new File([blob], `sanatan-saathi-${card.id}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: card.titleHi, text: shareText, files: [file] });
+            showToast('📲 Shared greeting card!');
+            return;
+          }
+        }
+        if (navigator.share) {
+          await navigator.share({ title: card.titleHi, text: shareText });
+          showToast('📲 Shared blessing message!');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      // Graceful fallback: download PNG + copy wish text
+      await downloadFestivalCard(card, opts);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(() => {});
+      }
+      showToast('PNG downloaded & wish text copied!');
+    }
+
+    function renderStudioSwatches() {
+      const box = document.getElementById('studioThemeSwatches');
+      if (!box) return;
+      box.innerHTML = Object.entries(CARD_THEMES).map(([key, th]) =>
+        `<button type="button" class="swatch-btn ${studioState.theme === key ? 'active' : ''}" data-theme-key="${key}" style="background:${th.swatch};">${esc(th.name)}</button>`
+      ).join('');
+    }
+
+    function renderStudioCanvas() {
+      const card = FESTIVAL_CARDS.find(c => c.id === activeCardId);
+      const cv = document.getElementById('studioCardCanvas');
+      if (!card || !cv) return;
+      drawFestivalCard(cv, card, {
+        isThumb: false,
+        size: studioState.size,
+        theme: studioState.theme,
+        wishText: studioState.wishText,
+        toName: studioState.toName,
+        fromName: studioState.fromName,
+        showDecor: studioState.showDecor,
+        showBrand: studioState.showBrand,
+        photoImg: studioState.photoImg
+      });
+    }
+
+    function openCardStudio(id) {
+      const card = FESTIVAL_CARDS.find(c => c.id === id);
+      if (!card) return;
+      activeCardId = card.id;
+      studioState.wishLang = 'hi';
+      studioState.wishText = card.wishes.hi;
+      studioState.fromName = state.cardSenderName || '';
+      studioState.theme = card.theme;
+      studioState.photoImg = null;
+      document.getElementById('cardStudioTitle').textContent = `✏️ ${card.titleHi} (${card.titleEn})`;
+      document.getElementById('cardStudioMeta').textContent = `${card.deity} • Customize, Download & Share`;
+      document.getElementById('studioToName').value = studioState.toName || '';
+      document.getElementById('studioFromName').value = studioState.fromName;
+      document.getElementById('studioWishText').value = studioState.wishText;
+      document.getElementById('studioSizeSelect').value = studioState.size;
+      document.getElementById('chkStudioDecor').checked = studioState.showDecor;
+      document.getElementById('chkStudioBrand').checked = studioState.showBrand;
+      document.getElementById('btnStudioClearPhoto').classList.add('hidden');
+      document.querySelectorAll('[data-wish-lang]').forEach(ch => {
+        ch.classList.toggle('active', ch.getAttribute('data-wish-lang') === 'hi');
+      });
+      renderStudioSwatches();
+      openModal('cardStudioModal');
+      renderStudioCanvas();
+    }
+
+    function initCards() {
+      const quickSender = document.getElementById('cardsQuickSender');
+      if (quickSender) {
+        quickSender.value = state.cardSenderName || '';
+        quickSender.addEventListener('input', (e) => {
+          state.cardSenderName = e.target.value;
+          saveState();
+        });
+      }
+      renderCardsChips();
+      renderCardsGrid();
+
+      // Redraw thumbnails once Devanagari webfonts finish loading
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (document.getElementById('panel-cards').classList.contains('active')) {
+            renderCardsThumbnailsLazy();
+          }
+          if (document.getElementById('cardStudioModal').classList.contains('open')) {
+            renderStudioCanvas();
+          }
+        }).catch(() => {});
+      }
+
+      document.getElementById('cardsSearch').addEventListener('input', renderCardsGrid);
+      document.getElementById('cardsFilterChips').addEventListener('click', (e) => {
+        const ch = e.target.closest('[data-ccat]');
+        if (!ch) return;
+        cardsFilter = ch.getAttribute('data-ccat');
+        renderCardsChips();
+        renderCardsGrid();
+      });
+
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const favBtn = e.target.closest('[data-fav-card]');
+        if (favBtn) {
+          e.stopPropagation();
+          const id = favBtn.getAttribute('data-fav-card');
+          const idx = state.cardFavorites.indexOf(id);
+          if (idx >= 0) state.cardFavorites.splice(idx, 1);
+          else state.cardFavorites.push(id);
+          saveState();
+          renderCardsGrid();
+          return;
+        }
+        const editEl = e.target.closest('[data-edit-card]');
+        if (editEl) { openCardStudio(editEl.getAttribute('data-edit-card')); return; }
+        const shareBtn = e.target.closest('[data-share-card]');
+        if (shareBtn) {
+          const c = FESTIVAL_CARDS.find(x => x.id === shareBtn.getAttribute('data-share-card'));
+          if (c) shareFestivalCard(c, { size: 'landscape', theme: c.theme, wishText: c.wishes.hi, fromName: state.cardSenderName || '', showDecor: true, showBrand: true });
+          return;
+        }
+        const dlBtn = e.target.closest('[data-dl-card]');
+        if (dlBtn) {
+          const c = FESTIVAL_CARDS.find(x => x.id === dlBtn.getAttribute('data-dl-card'));
+          if (c) downloadFestivalCard(c, { size: 'landscape', theme: c.theme, wishText: c.wishes.hi, fromName: state.cardSenderName || '', showDecor: true, showBrand: true });
+        }
+      });
+
+      // Studio Modal Events
+      document.getElementById('studioToName').addEventListener('input', (e) => {
+        studioState.toName = e.target.value; renderStudioCanvas();
+      });
+      document.getElementById('studioFromName').addEventListener('input', (e) => {
+        studioState.fromName = e.target.value;
+        state.cardSenderName = e.target.value;
+        if (quickSender) quickSender.value = e.target.value;
+        saveState();
+        renderStudioCanvas();
+      });
+      document.getElementById('studioWishText').addEventListener('input', (e) => {
+        studioState.wishText = e.target.value; renderStudioCanvas();
+      });
+      document.querySelectorAll('[data-wish-lang]').forEach(ch => {
+        ch.addEventListener('click', () => {
+          const lang = ch.getAttribute('data-wish-lang');
+          const c = FESTIVAL_CARDS.find(x => x.id === activeCardId);
+          if (!c) return;
+          studioState.wishLang = lang;
+          studioState.wishText = c.wishes[lang] || c.wishes.hi;
+          document.getElementById('studioWishText').value = studioState.wishText;
+          document.querySelectorAll('[data-wish-lang]').forEach(o => o.classList.toggle('active', o === ch));
+          renderStudioCanvas();
+        });
+      });
+      document.getElementById('studioThemeSwatches').addEventListener('click', (e) => {
+        const sw = e.target.closest('[data-theme-key]');
+        if (!sw) return;
+        studioState.theme = sw.getAttribute('data-theme-key');
+        renderStudioSwatches();
+        renderStudioCanvas();
+      });
+      document.getElementById('studioSizeSelect').addEventListener('change', (e) => {
+        studioState.size = e.target.value; renderStudioCanvas();
+      });
+      document.getElementById('chkStudioDecor').addEventListener('change', (e) => {
+        studioState.showDecor = e.target.checked; renderStudioCanvas();
+      });
+      document.getElementById('chkStudioBrand').addEventListener('change', (e) => {
+        studioState.showBrand = e.target.checked; renderStudioCanvas();
+      });
+      document.getElementById('btnStudioUploadPhoto').addEventListener('click', () => {
+        document.getElementById('studioPhotoInput').click();
+      });
+      document.getElementById('studioPhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            // Downscale in-memory to max 640px for fast crisp 1080p export
+            const maxDim = 640;
+            const sc = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const off = document.createElement('canvas');
+            off.width = Math.max(1, Math.round(img.width * sc));
+            off.height = Math.max(1, Math.round(img.height * sc));
+            off.getContext('2d').drawImage(img, 0, 0, off.width, off.height);
+            const scaled = new Image();
+            scaled.onload = () => {
+              studioState.photoImg = scaled;
+              document.getElementById('btnStudioClearPhoto').classList.remove('hidden');
+              renderStudioCanvas();
+              showToast('Photo added inside sacred frame (local only)');
+            };
+            scaled.src = off.toDataURL('image/jpeg', 0.88);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('btnStudioClearPhoto').addEventListener('click', () => {
+        studioState.photoImg = null;
+        document.getElementById('btnStudioClearPhoto').classList.add('hidden');
+        renderStudioCanvas();
+      });
+      document.getElementById('btnStudioDownload').addEventListener('click', () => {
+        const c = FESTIVAL_CARDS.find(x => x.id === activeCardId);
+        if (c) downloadFestivalCard(c, studioState);
+      });
+      document.getElementById('btnStudioShare').addEventListener('click', () => {
+        const c = FESTIVAL_CARDS.find(x => x.id === activeCardId);
+        if (c) shareFestivalCard(c, studioState);
+      });
+      document.getElementById('btnStudioCopy').addEventListener('click', () => {
+        const c = FESTIVAL_CARDS.find(x => x.id === activeCardId);
+        if (!c) return;
+        const fromPart = studioState.fromName.trim() ? `\n— ${studioState.fromName.trim()}` : '';
+        const txt = `${c.titleHi}\n${studioState.wishText.trim()}${fromPart}\n\nॐ सनातन साथी`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('📋 Wish copied!')).catch(() => showToast('Copy blocked by browser'));
+        } else {
+          showToast('Copy not supported in this browser');
+        }
+      });
+      document.getElementById('btnStudioListen').addEventListener('click', (e) => {
+        const c = FESTIVAL_CARDS.find(x => x.id === activeCardId);
+        if (c) ListenEngine.play(`card-${c.id}`, `${c.titleHi}। ${studioState.wishText}`, { label: c.titleHi, btnEl: e.currentTarget });
+      });
+    }
+
+    // =========================================================================
+    // TAB 6: GRANTH SANGRAH (Structured Tables + Card View + JSON Import)
     // =========================================================================
     let granthCat = 'Hanuman Chalisa';
     let granthView = 'table';
@@ -3298,7 +4912,7 @@
     }
 
     // =========================================================================
-    // TAB 6: SADHANA LOG, STREAK & BACKUP
+    // TAB 7: SADHANA LOG, STREAK & BACKUP
     // =========================================================================
     function computeStreak() {
       const days = new Set(state.sessions.map(s => s.date));
@@ -3466,6 +5080,7 @@
       safeRun('initMantras', initMantras);
       safeRun('initAartis', initAartis);
       safeRun('initShalaka', initShalaka);
+      safeRun('initCards', initCards);
       safeRun('initGranth', initGranth);
       safeRun('initLog', initLog);
       safeRun('initialTab', () => switchTab('jaap'));
