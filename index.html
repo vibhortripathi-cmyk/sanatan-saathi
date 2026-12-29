@@ -490,14 +490,21 @@
       transform: scale(1.32);
       filter: drop-shadow(0 0 7px rgba(255, 213, 79, 1));
     }
-    /* Hidden iOS native switch for Taptic Engine */
-    #iosHapticSwitch {
+    /* In-viewport visually hidden native iOS Safari Taptic switch */
+    #iosHapticTrigger {
       position: fixed;
-      width: 1px;
-      height: 1px;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 2px;
       opacity: 0.001;
-      pointer-events: none;
-      left: -9999px;
+      overflow: hidden;
+      z-index: -1;
+    }
+    #iosHapticSwitch {
+      appearance: auto;
+      -webkit-appearance: auto;
+      margin: 0;
     }
     .tap-circle {
       position: relative;
@@ -1034,8 +1041,10 @@
   </style>
 </head>
 <body>
-  <!-- Visually hidden native iOS Safari Taptic switch -->
-  <input type="checkbox" id="iosHapticSwitch" switch aria-hidden="true" tabindex="-1" />
+  <!-- In-viewport visually hidden native iOS Safari Taptic switch -->
+  <label id="iosHapticTrigger" for="iosHapticSwitch" aria-hidden="true">
+    <input type="checkbox" id="iosHapticSwitch" switch tabindex="-1" />
+  </label>
 
   <!-- Top Bar -->
   <header class="topbar">
@@ -1150,6 +1159,7 @@
             </div>
             <span class="pill" id="hapticStatusPill" style="font-size:0.7rem;">Haptics: Checking...</span>
             <span class="pill pill-ok" id="syncStatusPill" style="font-size:0.7rem;">Sync: 108 beads + Haptics + Bell</span>
+            <div id="iosHapticNote" class="muted hidden" style="font-size:0.69rem;line-height:1.35;"></div>
           </div>
 
           <div class="ctrl-box">
@@ -1856,6 +1866,15 @@
 
     function updateHapticStatus() {
       const pill = document.getElementById('hapticStatusPill');
+      const note = document.getElementById('iosHapticNote');
+      if (note) {
+        if (isIOS && typeof navigator.vibrate !== 'function') {
+          note.textContent = 'iOS web apps cannot run multi-second 108 vibration (Apple blocks Vibration API). At most 1 light switch tick fires per tap — enable Settings → Sounds & Haptics → System Haptics. Full 108 bell + ring glow still play.';
+          note.classList.remove('hidden');
+        } else {
+          note.classList.add('hidden');
+        }
+      }
       if (!pill) return;
       if (!state.hapticsEnabled) {
         pill.textContent = 'Haptics: Off';
@@ -1867,8 +1886,8 @@
         pill.textContent = `Haptics: Android Vib Ready (${getActiveCompleteKey()})`;
         pill.className = 'pill pill-ok';
       } else if (isIOS) {
-        pill.textContent = 'Haptics: iOS Taptic Switch Active';
-        pill.className = 'pill pill-ok';
+        pill.textContent = 'Haptics: iOS single tick only (no long 108 buzz)';
+        pill.className = 'pill pill-warn';
       } else {
         pill.textContent = 'Haptics: Not supported on this browser';
         pill.className = 'pill pill-warn';
@@ -1895,8 +1914,11 @@
           navigator.vibrate(pattern);
         } catch (_) {}
       } else if (isIOS && allowIosPulse) {
+        const lbl = document.getElementById('iosHapticTrigger');
         const sw = document.getElementById('iosHapticSwitch');
-        if (sw) {
+        if (lbl) {
+          try { lbl.click(); } catch (_) {}
+        } else if (sw) {
           try { sw.click(); } catch (_) {}
         }
       }
@@ -3058,7 +3080,7 @@
       document.getElementById('btnTest108Haptic').addEventListener('click', () => {
         BellAudioEngine.ensureCtx();
         const target = Number(state.target) || 108;
-        setSyncStatus(`Testing ${target} (${getActiveCompleteKey()}) synced glow + bell + vib`, 'ok');
+        setSyncStatus(isIOS && typeof navigator.vibrate !== 'function' ? `Testing ${target} glow + bell (iOS: 1-tick web limit)` : `Testing ${target} (${getActiveCompleteKey()}) synced glow + bell + vib`, 'ok');
         updateBeadRingVisual(target, target, false, true);
         runSyncedSequence('complete', target, true, false);
       });
